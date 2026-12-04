@@ -1,0 +1,6 @@
+# Codex profile for the three Codex team agents. scripts/setup.ps1 merges it into ~/.codex/config.toml.
+# The model is pinned so runs stay comparable. Change it to the model you want, then rerun setup.
+[profiles.offer-ready-worker]
+model = "gpt-5-codex"
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"

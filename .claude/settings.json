@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 scripts/*)",
+      "Bash(.venv/bin/python scripts/*)",
+      "Bash(herdr *)",
+      "Bash(pytest *)",
+      "Bash(python3 -m pytest *)",
+      "Bash(.venv/bin/pytest *)",
+      "Bash(python scripts/*)",
+      "Bash(.venv/Scripts/python scripts/*)",
+      "Bash(.venv/Scripts/python.exe scripts/*)",
+      "Bash(.venv/Scripts/pytest *)",
+      "Bash(.venv/Scripts/python -m pytest *)",
+      "PowerShell(python scripts/*)",
+      "PowerShell(.venv/Scripts/python scripts/*)",
+      "PowerShell(.venv/Scripts/python.exe scripts/*)",
+      "PowerShell(.venv/Scripts/pytest *)"
+    ]
+  }
+}

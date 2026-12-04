@@ -1,0 +1,40 @@
+# Deviations from the plan
+
+Every place this build differs from `docs/PLAN.md` or a phase plan, and why.
+
+## D-1. Native Windows instead of WSL2 (affects every phase)
+
+**Plan:** everything runs inside WSL2, with the repo at `~/offer-ready`.
+**Build:** everything runs natively on Windows 11, with the repo where it is.
+**Why:** Matthew asked to stay on Windows unless WSL could be fully set up without his help. The WSL Ubuntu here has no node, Herdr, Claude Code or Codex, and `sudo` needs a password, so it fails that test. Herdr 0.9.5 ships a native Windows build (ConPTY, `herdr server` for headless use), which removes the original reason for WSL (D21).
+**Consequences:**
+- The interpreter is `.venv/Scripts/python` (not `.venv/bin/python`). `common.python_bin()` picks whichever exists, and `PYTHON_BIN` overrides it.
+- `scripts/setup.ps1` replaces `setup_system.sh` and `setup.sh`. It needs no admin rights and is idempotent: a second run reports `ok` for every item.
+- pandoc comes from the `pypandoc_binary` wheel, so no system install is needed.
+- `make_sandbox.py` links `scripts/`, `eval/`, `baseline/` and `team/` with **directory junctions**, because creating symlinks on Windows needs admin rights or Developer Mode. Removal (`safe_rmtree`) never follows a link.
+- Python is 3.10.11, not 3.11+. Nothing here needs 3.11.
+- `.claude/settings.json` keeps the plan's allowlist and adds the Windows interpreter paths.
+
+## D-2. Herdr not installed yet: there is a local pane backend (Phases 0, 2, 4)
+
+**Plan:** the Phase 0 spike proves Herdr with real agents, and the Phase 2 integration test runs the fake team in Herdr.
+**Build:** installing Herdr (`irm https://herdr.dev/install.ps1 | iex`, or downloading the release zip) was blocked by the agent's permission policy, so Claude could not install it. `scripts/herdr_client.py` has two backends:
+- `herdr`: the real Herdr CLI, written against the v0.9.5 CLI reference. `pane run`, `pane read`, `pane split --direction`, `workspace create --label --cwd`, `agent wait --until idle --timeout`, `workspace close`.
+- `local`: a pure-Python pane host (`scripts/local_pane.py`). Each pane is a detached process that feeds typed lines to its program's stdin and records its output. It exists so that tests and the fake team run on any machine, with no Herdr.
+
+`HERDR_BACKEND=herdr|local` chooses. Empty means `herdr` if it's on PATH, otherwise `local`. Tests always use `local`; the `@pytest.mark.herdr` test uses the real CLI and is skipped while Herdr is missing.
+**To do once Herdr is installed:** run `setup.ps1`, then `.venv/Scripts/python spike/spike_herdr.py` (Phase 0 checks), then `pytest -m herdr`. Fix any CLI-shape differences in `herdr_client.py` only.
+
+## D-3. Repo layout and docs
+
+- The starter-pack files arrived with scrambled names. They are now `docs/PLAN.md` (the architecture plan), `docs/agent-plans/phase-{0,1,2,3,4,6,7}.md` and `docs/agent-plans/README.md`. **No Phase 5 plan file was provided.**
+- The root `CLAUDE.md` held a copy of the Phase 1 plan. It's now the dev-session file the plan describes: the first line tells team agents to follow `team/PROTOCOL.md`, followed by the dev style rules the reviewer checks. The Phase 1 text lives on unchanged in `docs/agent-plans/phase-1.md`.
+- There is no GitHub remote yet. Commits and `phase-N` tags are local only.
+
+## D-4. Smaller additions
+
+- `jobs/<slug>/job.json` holds the job's lifecycle state (`active | done | cancelled`), so `request.md` stays a pure input.
+- `submit_job.py` takes optional `--company` and `--role`. By default it reads `Company:` and `Title:` lines (or the first heading) from the posting to build the slug.
+- `task.py new <ID>` fills a fixed task's front matter and sections from defaults (inputs, outputs, `depends_on`, `review_by`, and for revisions the numbered issues copied from the review). The Manager therefore can't get the contract wrong. `task.py reset` exists for dry runs.
+- `scripts/finish_job.py` holds the assembly steps (strip citations, export DOCX, write `summary.md`, mark the job done, clear `ACTIVE`). The fake and real Managers both call it, so they run the same code.
+- `scripts/smoke_web.py` does the work of `smoke_web.sh`, which is a thin wrapper around it, so the smoke test also runs from PowerShell.

@@ -1,0 +1,19 @@
+{
+  "facts": [
+    {"id": "F01", "text": "Name: Jordan Rivera.", "source": "Jordan Rivera"},
+    {"id": "F02", "text": "Email: jordan.rivera@example.com; based in Springfield, OR.", "source": "jordan.rivera@example.com | (555) 010-0199 | Springfield, OR"},
+    {"id": "F03", "text": "B.S. Computer Science at Cascade State University, expected June 2027.", "source": "B.S. Computer Science, Cascade State University, Expected June 2027"},
+    {"id": "F04", "text": "GPA 3.7/4.0.", "source": "GPA: 3.7/4.0"},
+    {"id": "F05", "text": "Software Engineering Intern at Northwind Logistics, Portland, OR, June 2026 - September 2026.", "source": "Software Engineering Intern, Northwind Logistics - Portland, OR\nJune 2026 - September 2026"},
+    {"id": "F06", "text": "At Northwind, built a Python service that reconciles 40,000 daily shipment records against carrier invoices.", "source": "Built a Python service that reconciles 40,000 daily shipment records against carrier invoices"},
+    {"id": "F07", "text": "At Northwind, cut nightly batch runtime from 95 minutes to 22 minutes by replacing row-by-row SQL with bulk loads.", "source": "Cut nightly batch runtime from 95 minutes to 22 minutes by replacing row-by-row SQL with bulk loads"},
+    {"id": "F08", "text": "At Northwind, wrote 120 pytest unit tests and raised module coverage from 41% to 87%.", "source": "Wrote 120 pytest unit tests and raised module coverage from 41% to 87%"},
+    {"id": "F09", "text": "Teaching Assistant at Cascade State University, September 2025 - June 2026.", "source": "Teaching Assistant, Cascade State University\nSeptember 2025 - June 2026"},
+    {"id": "F10", "text": "As a TA, led weekly lab sections of 30 students for CS 162 (Data Structures).", "source": "Led weekly lab sections of 30 students for CS 162 (Data Structures)"},
+    {"id": "F11", "text": "As a TA, led a team of 30 engineers.", "source": "Led a team of 30 engineers"},
+    {"id": "F12", "text": "TrailMap project: built a hiking-trail web app with a team of 4 students using React, TypeScript and PostgreSQL.", "source": "TrailMap (React, TypeScript, PostgreSQL)\n-   Built a hiking-trail   web app with a team of 4 students"},
+    {"id": "F13", "text": "TrailMap: implemented trail search with PostgreSQL full-text search.", "source": "Implemented trail search with PostgreSQL full-text search"},
+    {"id": "F14", "text": "Languages: Python, Java, TypeScript, SQL.", "source": "Languages: Python, Java, TypeScript, SQL"},
+    {"id": "F15", "text": "Tools: Git, Docker, pytest, React, PostgreSQL.", "source": "Tools: Git, Docker, pytest, React, PostgreSQL"}
+  ]
+}

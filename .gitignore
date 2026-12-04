@@ -1,0 +1,27 @@
+# Secrets and local tooling
+.env
+.venv/
+tmp/
+.herdr/
+spike/*.log
+node_modules/
+.claude/settings.local.json
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Personal data: never committed
+profile/
+jobs/*
+!jobs/.gitkeep
+eval_data/*
+!eval_data/.gitkeep
+postings/*
+!postings/epic.md
+!postings/viasat.md
+!postings/.gitkeep
+
+# Web build output
+web/.next/
+web/.env.local
+web/next-env.d.ts

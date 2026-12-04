@@ -1,0 +1,7 @@
+openai>=1.50
+pyyaml>=6
+pytest>=8
+pypdf>=4
+python-docx>=1.1
+python-dotenv>=1
+pypandoc_binary>=1.13

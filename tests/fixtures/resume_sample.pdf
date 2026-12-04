@@ -1,0 +1,63 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 1251 >>
+stream
+BT
+/F1 10 Tf
+14 TL
+50 760 Td
+(Jordan Rivera) Tj T*
+(jordan.rivera@example.com | \(555\) 010-0199 | Springfield, OR) Tj T*
+() Tj T*
+(Education) Tj T*
+(B.S. Computer Science, Cascade State University, Expected June 2027) Tj T*
+(GPA: 3.7/4.0) Tj T*
+() Tj T*
+(Experience) Tj T*
+(Software Engineering Intern, Northwind Logistics - Portland, OR) Tj T*
+(June 2026 - September 2026) Tj T*
+(- Built a Python service that reconciles 40,000 daily shipment records against carrier invoices) Tj T*
+(- Cut nightly batch runtime from 95 minutes to 22 minutes by replacing row-by-row SQL with bulk loads) Tj T*
+(- Wrote 120 pytest unit tests and raised module coverage from 41% to 87%) Tj T*
+() Tj T*
+(Teaching Assistant, Cascade State University) Tj T*
+(September 2025 - June 2026) Tj T*
+(- Led weekly lab sections of 30 students for CS 162 \(Data Structures\)) Tj T*
+(- Graded assignments and held office hours in Java) Tj T*
+() Tj T*
+(Projects) Tj T*
+(TrailMap \(React, TypeScript, PostgreSQL\)) Tj T*
+(- Built a hiking-trail web app with a team of 4 students) Tj T*
+(- Implemented trail search with PostgreSQL full-text search) Tj T*
+() Tj T*
+(Skills) Tj T*
+(Languages: Python, Java, TypeScript, SQL) Tj T*
+(Tools: Git, Docker, pytest, React, PostgreSQL) Tj T*
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000338 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1641
+%%EOF
