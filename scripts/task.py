@@ -306,7 +306,7 @@ def render_body(sections: dict) -> str:
             "## Goal\n{goal}\n\n## Instructions\n{instructions}\n\n"
             "## Acceptance criteria\n{acceptance}\n\n## Revision notes\n{revision_notes}\n"
         )
-    for key in ("goal", "instructions", "acceptance", "revision_notes"):
+    for key in ("goal", "instructions", "acceptance", "revision_notes", "slug", "task_id"):
         template = template.replace("{" + key + "}", sections.get(key, ""))
     return template
 
@@ -325,6 +325,7 @@ def create_task(slug: str, task_id: str, note: str | None = None) -> Task:
     if path.exists():
         raise TaskError(f"task {task_id} already exists (duplicate guard)")
     meta, sections = default_task(slug, task_id)
+    sections.update(slug=slug, task_id=task_id)
     if note:
         sections["instructions"] = sections.get("instructions", "") + f"\n\nNote from the Manager: {note}"
     path.parent.mkdir(parents=True, exist_ok=True)

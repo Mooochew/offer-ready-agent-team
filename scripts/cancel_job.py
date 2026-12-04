@@ -19,15 +19,16 @@ import common  # noqa: E402
 def cancel(slug: str) -> list[str]:
     import task as task_lib
 
+    # Mark the job first, so the Manager can't create or dispatch a task in between.
+    state = common.read_job_state(slug)
+    state.update({"slug": slug, "status": "cancelled", "finished": common.now_iso()})
+    common.write_job_state(slug, state)
+
     cancelled_tasks = []
     for task in task_lib.load_tasks(slug):
         if task.status in task_lib.OPEN_STATUSES:
             task_lib.set_status(slug, task.task_id, "cancelled", note="job cancelled")
             cancelled_tasks.append(task.task_id)
-
-    state = common.read_job_state(slug)
-    state.update({"slug": slug, "status": "cancelled", "finished": common.now_iso()})
-    common.write_job_state(slug, state)
 
     if common.read_active() == slug:
         common.clear_active()

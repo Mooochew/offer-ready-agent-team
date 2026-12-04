@@ -88,6 +88,10 @@ def close() -> int:
         print("nothing to close (.herdr/panes.json missing)")
         return 0
     herdr_client.close_workspace(panes["workspace_id"])
+    still_alive = alive_panes()
+    if still_alive:
+        print(f"error: panes still alive after close ({', '.join(still_alive)}); keeping .herdr/panes.json", file=sys.stderr)
+        return 1
     herdr_client.panes_file().unlink(missing_ok=True)
     status_dir = common.herdr_dir() / "status"
     if status_dir.exists():

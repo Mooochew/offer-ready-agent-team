@@ -57,16 +57,19 @@ def write(path: Path, text: str) -> None:
 # ---------------------------------------------------------------- stub outputs per role
 
 def analyst_outputs(job: Path, ids: list[str]) -> None:
-    rows = "\n".join(
-        f"| Requirement {number} from the posting | must-have | {cite(ids, number)} |" for number in range(1, 5)
-    )
+    header = "| # | Requirement (posting's words) | Evidence | Note |\n| --- | --- | --- | --- |\n"
+    must = "\n".join(f"| M{n} | Requirement {n} from the posting | {cite(ids, n + 4)} | stub |" for n in range(1, 5))
+    keywords = ", ".join(f"keyword {n}" for n in range(1, 16))
+    topics = "\n".join(f"| T{n} | Python topic {n} | \"posting phrase {n}\" | {cite(ids, n + 4)} |" for n in range(1, 5))
     write(
         job / "outputs/analyst/requirements_map.md",
-        "# Requirements map\n\n## Must-haves\n| Requirement | Type | Evidence |\n| --- | --- | --- |\n"
-        f"{rows}\n| Requirement 5 from the posting | must-have | GAP |\n\n"
-        f"## Nice-to-haves\n| Requirement | Type | Evidence |\n| --- | --- | --- |\n| Bonus skill | nice-to-have | {cite(ids, 5)} |\n\n"
-        "## Keywords\nPython, SQL, testing\n\n## Interview topics\n1. Python data processing\n2. SQL tuning\n3. Testing\n4. Debugging\n",
+        "# Requirements map: stub\n\n## Must-haves\n" + header + must + "\n| M5 | Requirement 5 from the posting | GAP | no fact |\n\n"
+        "## Nice-to-haves\n" + header + f"| N1 | Bonus skill | {cite(ids, 5)} | stub |\n\n"
+        f"## Keywords\n{keywords}\n\n"
+        "## Interview topics\n| # | Topic | Why (posting's words) | Evidence |\n| --- | --- | --- | --- |\n" + topics + "\n\n"
+        f"## Strongest matches\n- Fact {cite(ids, 5)}\n",
     )
+    write(job / "outputs/analyst/changelog.md", "# Changelog\n\n- GAP: Requirement 5 from the posting (must-have with no fact)\n")
 
 
 def writer_outputs(job: Path, ids: list[str], counts: dict, round_number: int) -> None:

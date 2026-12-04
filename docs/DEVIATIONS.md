@@ -38,3 +38,14 @@ Every place this build differs from `docs/PLAN.md` or a phase plan, and why.
 - `task.py new <ID>` fills a fixed task's front matter and sections from defaults (inputs, outputs, `depends_on`, `review_by`, and for revisions the numbered issues copied from the review). The Manager therefore can't get the contract wrong. `task.py reset` exists for dry runs.
 - `scripts/finish_job.py` holds the assembly steps (strip citations, export DOCX, write `summary.md`, mark the job done, clear `ACTIVE`). The fake and real Managers both call it, so they run the same code.
 - `scripts/smoke_web.py` does the work of `smoke_web.sh`, which is a thin wrapper around it, so the smoke test also runs from PowerShell.
+
+## D-5. Phase 3 dry runs are pending (needs real agents)
+
+Phase 3's gate asks for one real dry run per role, with the logs in `tmp/dry_runs/`. Those need Herdr, Claude Code, Codex and an OpenAI key, none of which are on this machine yet. Everything else in Phase 3 is built and tested: the protocol, the templates, the six role files, `lint_roles.py`, `validate_outputs.py` and `dry_run.py`. The dry-run mechanism is proven end to end with a fake agent in its place. `docs/TUNING.md` lists the exact commands to run once the tools are installed.
+
+Role files tell agents to run `python scripts/...`. `launch.py` puts the venv first on every pane's `PATH`, so `python` is the venv interpreter on Windows and Linux alike.
+
+## D-6. Small notes
+
+- The reviewer's privacy check `git ls-files jobs eval_data | grep -v -- "-public/"` prints `jobs/.gitkeep` and `eval_data/.gitkeep`. These are empty placeholders that keep the folders in git, not data.
+- `facts.py edit` deletes `approved.json` (an explicit reset). It does not leave a stale hash. Either way `approve_profile.py --check` fails and `submit_job.py` refuses. A changed file with an old approval is caught by the hash check, which is tested separately.
