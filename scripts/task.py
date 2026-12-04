@@ -313,7 +313,14 @@ def render_body(sections: dict) -> str:
 
 # ---------------------------------------------------------------- operations
 
+def require_active_job(slug: str) -> None:
+    status = common.read_job_state(slug).get("status", "active")
+    if status != "active":
+        raise TaskError(f"job {slug} is {status}; no new tasks or dispatches")
+
+
 def create_task(slug: str, task_id: str, note: str | None = None) -> Task:
+    require_active_job(slug)
     path = task_path(slug, task_id)
     if path.exists():
         raise TaskError(f"task {task_id} already exists (duplicate guard)")
@@ -396,10 +403,12 @@ def wait_for_change(slug: str, timeout: float, poll: float = 1.0) -> list[str]:
 # ---------------------------------------------------------------- CLI
 
 def main(argv: list[str] | None = None) -> int:
+    # --job works before or after the command. SUPPRESS keeps a subcommand from resetting it to None.
     job_option = argparse.ArgumentParser(add_help=False)
-    job_option.add_argument("--job", help="job slug (default: jobs/ACTIVE)")
+    job_option.add_argument("--job", default=argparse.SUPPRESS, help="job slug (default: jobs/ACTIVE)")
 
-    parser = argparse.ArgumentParser(description="Create and update task files.", parents=[job_option])
+    parser = argparse.ArgumentParser(description="Create and update task files.")
+    parser.add_argument("--job", default=None, help="job slug (default: jobs/ACTIVE)")
     commands = parser.add_subparsers(dest="command", required=True)
 
     new_parser = commands.add_parser("new", parents=[job_option], help="create a task from the fixed-ID defaults")
