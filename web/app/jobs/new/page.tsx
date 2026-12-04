@@ -99,10 +99,10 @@ export default function NewJobPage() {
         <section className="panel">
           <h2>Mode</h2>
           <div className="row">
-            <button className={mode === "full" ? "" : "secondary"} onClick={() => setMode("full")}>
+            <button type="button" className={mode === "full" ? "" : "secondary"} onClick={() => setMode("full")}>
               Full
             </button>
-            <button className={mode === "short" ? "" : "secondary"} onClick={() => setMode("short")}>
+            <button type="button" className={mode === "short" ? "" : "secondary"} onClick={() => setMode("short")}>
               Short
             </button>
           </div>
@@ -113,14 +113,14 @@ export default function NewJobPage() {
           </p>
 
           <h2 style={{ marginTop: "1.25rem" }}>Keywords ({keywords.length})</h2>
-          <button className="secondary" disabled={!posting.trim() || busy !== null} onClick={draftKeywords}>
+          <button type="button" className="secondary" disabled={!posting.trim() || busy !== null} onClick={draftKeywords}>
             {busy === "keywords" ? "Drafting…" : "Draft keywords"}
           </button>
           <div className="chips" style={{ margin: "0.75rem 0" }}>
             {keywords.map((keyword) => (
               <span className="chip" key={keyword}>
                 {keyword}
-                <button aria-label={`remove ${keyword}`} onClick={() => setKeywords(keywords.filter((item) => item !== keyword))}>
+                <button type="button" aria-label={`remove ${keyword}`} onClick={() => setKeywords(keywords.filter((item) => item !== keyword))}>
                   ×
                 </button>
               </span>
@@ -134,13 +134,13 @@ export default function NewJobPage() {
               onChange={(event) => setNewKeyword(event.target.value)}
               onKeyDown={(event) => event.key === "Enter" && addKeyword()}
             />
-            <button className="secondary" onClick={addKeyword} disabled={!newKeyword.trim()}>
+            <button type="button" className="secondary" onClick={addKeyword} disabled={!newKeyword.trim()}>
               Add
             </button>
           </div>
 
           <div style={{ marginTop: "1.5rem" }}>
-            <button onClick={start} disabled={!canStart}>
+            <button type="button" onClick={start} disabled={!canStart}>
               {busy === "start" ? "Starting…" : "Start"}
             </button>
             {!canStart && reasons.length > 0 && (

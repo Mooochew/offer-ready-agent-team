@@ -137,6 +137,8 @@ def check_profile(smoke: Smoke) -> None:
 
     status, body = smoke.json("POST", "/api/profile", {"action": "add", "text": "Mentored two junior engineers."})
     smoke.check(status == 200 and body.get("ok"), "add a fact", body)
+    status, body = smoke.json("POST", "/api/profile", {"action": "add", "text": "--help is not an option here"})
+    smoke.check(status == 200 and body.get("ok") and "usage" not in body.get("message", ""), "fact text starting with -- is text", body)
     status, body = smoke.json("POST", "/api/profile", {"action": "edit", "id": facts[0]["id"], "text": facts[0]["text"]})
     smoke.check(status == 200 and body.get("ok"), "edit a fact", body)
     status, body = smoke.json("POST", "/api/profile", {"action": "delete", "id": "../F01"})
