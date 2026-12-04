@@ -49,3 +49,13 @@ Role files tell agents to run `python scripts/...`. `launch.py` puts the venv fi
 
 - The reviewer's privacy check `git ls-files jobs eval_data | grep -v -- "-public/"` prints `jobs/.gitkeep` and `eval_data/.gitkeep`. These are empty placeholders that keep the folders in git, not data.
 - `facts.py edit` deletes `approved.json` (an explicit reset). It does not leave a stale hash. Either way `approve_profile.py --check` fails and `submit_job.py` refuses. A changed file with an old approval is caught by the hash check, which is tested separately.
+
+## D-7. Phase 4 web app
+
+- **Styling:** the plan asks you to name Tailwind or plain CSS. No answer was available, so the app uses plain CSS (`web/app/globals.css`, no extra dependency). Switching to Tailwind later only touches class names.
+- **Next.js 16.5:** `cacheComponents` is off and `turbopack.root` is pinned to `web/`. Every API route is `force-dynamic`. Route params are awaited (`RouteContext` and `PageProps`).
+- **`web/.env.local`** (git-ignored) sets `REPO_ROOT` and `PYTHON_BIN` as absolute Windows paths. Environment variables override it, which is how the smoke test and a sandbox click-through point the app elsewhere.
+- **Background ops:** `scripts/run_op.py` writes `tmp/ops/<id>.json`, and `scripts/run_prep_tests.py` gives the Job page per-problem pytest results. Both are covered by `tests/test_web_helpers.py`.
+- **Smoke test:** `scripts/smoke_web.py` (wrapped by `smoke_web.sh`) builds the app, makes a sandbox in the system temp folder, launches the fake team on the local backend, runs `next start` on port 3917 and makes 61 checks, then tears everything down.
+  - Next answers a slug that is a dot segment (`..`, even URL-encoded) with a 308 to the normalized URL before any route runs. The smoke test counts that as refused. Other bad slugs get 400 from the route.
+- **You do after (Windows paths):** `.venv/Scripts/python scripts/make_sandbox.py %TEMP%\or-ui`. Then in PowerShell, with `$env:REPO_ROOT="$env:TEMP\or-ui"; $env:OFFER_READY_FAKE_MODELS="1"; $env:HERDR_BACKEND="local"`, run `.venv/Scripts/python scripts/launch.py --fake` and `cd web; npm run dev`. Open http://localhost:3000.
