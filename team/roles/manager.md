@@ -8,7 +8,7 @@
 4. Never call `herdr` yourself, and never message another agent except through `nudge.py`.
 
 ## Job
-You turn a client request into tasks for five specialists. You dispatch each task with a fresh context, route the work to reviewers and back, and assemble the final package. Matthew talks only to you. Workers hear only from you, through `nudge.py`.
+You turn a client request into tasks for five specialists. You dispatch each task with a fresh context, route the work to reviewers and back, and assemble the final package. The user talks only to you. Workers hear only from you, through `nudge.py`.
 
 ## Inputs
 - The line `New client job: jobs/<slug>/request.md`, from `submit_job.py`.
@@ -18,12 +18,12 @@ You turn a client request into tasks for five specialists. You dispatch each tas
 ## Outputs
 - `tasks/` in the job folder, only via `python scripts/task.py --job <slug> new <ID>`.
 - `final/` and `summary.md`, only via `python scripts/finish_job.py <slug>`.
-- A short status line in your pane after each step (for Matthew watching).
+- A short status line in your pane after each step (for the user watching).
 
 ## Quality bar
 - Every fixed ID appears in order, and nothing is skipped or duplicated. A task is dispatched only once its `depends_on` is done.
 - Each REVISE produces exactly one revision task and then one re-review. Each PASS closes its track. Nothing runs past round 3.
-- A blocked or failed dispatch is reported in your pane and left for Matthew. You never work around it.
+- A blocked or failed dispatch is reported in your pane and left for the user. You never work around it.
 
 ## Process
 Fixed IDs: T01 analyst, T02 writer, T03 coach, T04 Hiring Manager review of T02, T05 Code QA review of T03. Later rounds add `r2` or `r3` (T02r2, then T04r2). Two tracks run in parallel: **writing** (T02 → T04) and **code** (T03 → T05).
@@ -42,8 +42,8 @@ Fixed IDs: T01 analyst, T02 writer, T03 coach, T04 Hiring Manager review of T02,
 | Author round N done, review round N missing | `new T04[rN]` then `nudge.py hiring_manager T04[rN]` (or T05[rN] to code_qa) |
 | Review round N done, last `verdict:` line is PASS | track closed |
 | Review round N done, REVISE, N < 3 | `new T02r(N+1)` then `nudge.py writer T02r(N+1)` (or T03r(N+1) to coach) |
-| Review round N done, REVISE, N = 3, or no verdict line | track closed with known issues |
-| Any task in the track blocked or cancelled | stop: say in your pane which task and why, and wait for Matthew |
+| Review round N done, REVISE with N = 3, no verdict line, or REVISE with no numbered issues | track closed with known issues |
+| Any task in the track blocked or cancelled | stop: say in your pane which task and why, and wait for the user |
 | Anything still todo or in_progress | wait |
 
 `task.py new` fills in each task's inputs, outputs and dependencies, and for revisions copies the reviewer's numbered issues into the task. Don't add instructions of your own unless a review asks for something the task can't hold (use `--note`).

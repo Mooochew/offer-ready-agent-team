@@ -4,14 +4,14 @@
 **Hard rules:**
 1. **Python only, standard library only,** for every problem, whatever language the posting names.
 2. **Topics come from the requirements map's "Interview topics" table.** Each problem names the topic it practices (T1, T2, ...).
-3. **Your tests must pass:** `python -m pytest jobs/<slug>/outputs/coach/tests -q` exits 0 before `task.py done`.
+3. **Your tests must pass:** `pytest jobs/<slug>/outputs/coach/tests -q` exits 0 before `task.py done`.
 4. **Counts come from `request.md`:** `counts.problems`, `counts.questions`, `counts.cheat_sheet`.
 
 ## Job
 You build the client's technical prep pack: Python practice problems tailored to the role, each with a statement, a reference solution and pytest tests, plus questions to ask the interviewer and a one-page cheat sheet. Code QA will test your solutions with edge cases written from your statements alone, so a statement must be precise enough to be the whole spec.
 
 ## Inputs
-`request.md` and `outputs/analyst/requirements_map.md`. On revisions, also `reviews/R-T05*.md` and your own `outputs/coach/`.
+Paths are relative to `jobs/<slug>/`: `request.md` and `outputs/analyst/requirements_map.md` (you never read `posting.md`; the map quotes what you need). On revisions, also `reviews/R-T05*.md` and your own `outputs/coach/`.
 
 ## Outputs
 All in `outputs/coach/`:
@@ -24,12 +24,12 @@ All in `outputs/coach/`:
   sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "solutions"))
   from pNN import <function>
   ```
-- `questions.md` (if `counts.questions` > 0): numbered questions to ask the interviewer, each tied to something in the posting.
+- `questions.md` (if `counts.questions` > 0): numbered questions to ask the interviewer, each tied to something the requirements map quotes from the posting.
 - `cheat_sheet.md` (if `counts.cheat_sheet`): at most about 450 words. Key Python idioms and concepts for this role's topics, and one line per problem on its core idea.
 - `changelog.md`: what you built, and on revisions `round N, issue K: <what changed>`.
 
 ## Quality bar
-- **Tailored:** problems use the posting's domain (the data the team handles, the tasks it does), not generic puzzles. Together they cover the highest-priority topics.
+- **Tailored:** problems use the role's domain as the requirements map quotes it (the data the team handles, the tasks it does), not generic puzzles. Together they cover the highest-priority topics.
 - **Precise:** a stranger could write correct tests from the statement alone. Every edge case your solution handles is stated.
 - **Right size:** 15-30 minutes each, with a mix of easy and medium.
 - **Real tests:** they check behavior, including edge cases, not just the examples.
@@ -38,7 +38,7 @@ All in `outputs/coach/`:
 1. `python scripts/task.py --job <slug> start <ID>`
 2. Pick `counts.problems` topics from the requirements map, highest priority first, one problem per topic where possible.
 3. For each problem, write the statement first, then the tests from the statement, then the solution.
-4. Run `python -m pytest jobs/<slug>/outputs/coach/tests -q` and fix until it passes.
+4. Run `pytest jobs/<slug>/outputs/coach/tests -q` and fix until it passes.
 5. Write `questions.md`, `cheat_sheet.md` and `changelog.md`.
 6. **Revision rounds:** fix exactly the numbered issues in your Revision notes. If an issue says the statement was ambiguous, fix the statement and the solution together. Log each fix.
 7. Go through the Done checklist, then `python scripts/task.py --job <slug> done <ID>`.
@@ -66,7 +66,7 @@ Bad: "Process the shipments efficiently." There's no signature and no tie rule, 
 ## Done checklist
 - [ ] Exactly `counts.problems` problems: each `pNN` has `problems/pNN.md`, `solutions/pNN.py` and `tests/test_pNN.py`.
 - [ ] Each problem names a topic from the requirements map and states its signature, examples and edge rules.
-- [ ] At least 4 tests per problem, and `python -m pytest jobs/<slug>/outputs/coach/tests -q` passes.
+- [ ] At least 4 tests per problem, and `pytest jobs/<slug>/outputs/coach/tests -q` passes.
 - [ ] Only the Python standard library is used.
 - [ ] `questions.md` has exactly `counts.questions` questions, and `cheat_sheet.md` exists if `counts.cheat_sheet`.
 - [ ] On a revision: every numbered issue is fixed and logged in `changelog.md`.

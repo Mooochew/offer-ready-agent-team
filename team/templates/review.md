@@ -1,3 +1,9 @@
+<!--
+Format rules (parsed by scripts):
+- The verdict line is exactly `verdict: PASS` or `verdict: REVISE`, and it is the last verdict line in the file.
+- After a REVISE verdict: only numbered issues, each with Location, Problem and Required fix. Most important first, at most 8.
+- After a PASS verdict: nothing, or numbered optional suggestions that start with "Optional:".
+-->
 # Review <review task ID> of <author task ID> (round <N>)
 
 ## Checks run
@@ -17,10 +23,3 @@ The role's verification table: claim units checked against their facts (Hiring M
 ## Verdict
 verdict: PASS | REVISE
 1. Location: <file and line or item>. Problem: <what is wrong>. Required fix: <exactly what to change>.
-
-<!--
-Format rules (parsed by scripts):
-- The verdict line is exactly `verdict: PASS` or `verdict: REVISE`, and it is the last verdict line in the file.
-- After a REVISE verdict: only numbered issues, each with Location, Problem and Required fix. Most important first, at most 8.
-- After a PASS verdict: nothing, or numbered optional suggestions that start with "Optional:".
--->

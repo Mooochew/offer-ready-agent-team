@@ -172,6 +172,9 @@ class FakeAgent:
         counts = common.read_request(slug).get("counts", common.MODE_COUNTS["full"])
         run_task_cli(slug, "start", task_id)
         time.sleep(self.delay)
+        if os.environ.get("FAKE_AGENT_SKIP_OUTPUTS") == "1":  # simulates an agent that writes nothing
+            run_task_cli(slug, "done", task_id)
+            return
 
         if self.role == "analyst":
             analyst_outputs(job, fact_ids_for(job))

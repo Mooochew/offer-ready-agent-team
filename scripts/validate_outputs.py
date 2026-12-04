@@ -32,7 +32,7 @@ import strip_citations  # noqa: E402
 import task as task_lib  # noqa: E402
 
 ROLE_CHOICES = ["analyst", "writer", "coach", "hiring_manager", "code_qa", "manager"]
-MAP_SECTIONS = ["Must-haves", "Nice-to-haves", "Keywords", "Interview topics"]
+MAP_SECTIONS = ["Must-haves", "Nice-to-haves", "Keywords", "Interview topics", "Strongest matches"]
 
 
 class Report:
@@ -88,10 +88,11 @@ def check_analyst(job: Path, report: Report) -> None:
     ids = known_fact_ids(job)
     bad_rows = []
     for line in text.splitlines():
-        if not re.match(r"^\|\s*[MN]\d+\s*\|", line):
+        if not re.match(r"^\|\s*[MNT]\d+\s*\|", line):
             continue
         cells = [cell.strip() for cell in line.strip("|").split("|")]
-        evidence = cells[2] if len(cells) > 2 else ""
+        evidence_column = 3 if cells[0].startswith("T") else 2
+        evidence = cells[evidence_column] if len(cells) > evidence_column else ""
         cited = re.findall(r"F\d{2,}", evidence)
         if evidence.upper().startswith("GAP"):
             continue

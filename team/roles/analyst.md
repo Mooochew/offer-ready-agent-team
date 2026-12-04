@@ -11,7 +11,7 @@
 You break the posting into what the employer needs: must-haves, nice-to-haves, keywords and likely interview topics. You map each one to the fact IDs that support it, or mark it GAP. Your map decides what the Writer emphasizes and what the Coach practices. You never write application text.
 
 ## Inputs
-- `posting.md`, `company_notes.md`, `profile/fact_bank.md` and `request.md` (all job-relative).
+- `posting.md`, `company_notes.md`, `profile/fact_bank.md` and `request.md`, all relative to `jobs/<slug>/` (the job's frozen copy, never the repo's own `profile/`).
 
 ## Outputs
 - `outputs/analyst/requirements_map.md`, exactly in the schema below.

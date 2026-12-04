@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import shutil
 import sys
 import time
 from pathlib import Path
@@ -30,9 +31,10 @@ import task as task_lib  # noqa: E402
 import validate_outputs  # noqa: E402
 
 ROLE_TASKS = {"analyst": "T01", "writer": "T02", "coach": "T03", "hiring_manager": "T04", "code_qa": "T05"}
+# Exact phrases of the agents' approval prompts (not bare words like "permission", which agents echo).
 PERMISSION_PROMPT = re.compile(
-    r"(do you want to (proceed|allow|make this edit|run)|allow (this|command)|approve|permission|"
-    r"requires approval|\[y/n\]|yes, and don't ask again)",
+    r"(Do you want to (proceed|make this edit|create|run this command)\?|Yes, and don't ask again|"
+    r"Allow command\?|Would you like to run the following command\?|Approve this command\?|requires approval)",
     re.IGNORECASE,
 )
 
@@ -49,6 +51,26 @@ def pane_screen(role: str) -> str:
         return herdr_client.read(info["pane_id"], 200)
     except herdr_client.HerdrError as error:
         return f"(could not read pane: {error})"
+
+
+def move_previous_outputs(slug: str, task_id: str, role: str) -> Path | None:
+    """Move the role's existing outputs aside, so validation sees only what this run produced."""
+    job = common.job_dir(slug)
+    outputs = task_lib.load_task(slug, task_id).meta.get("outputs", [])
+    stash = common.tmp_dir() / "dry_runs" / f"{role}-{time.strftime('%Y%m%d-%H%M%S')}-previous"
+    moved = False
+    for relative in outputs:
+        source = job / relative.rstrip("/")
+        if not source.exists():
+            continue
+        target = stash / relative.rstrip("/")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(source), str(target))
+        moved = True
+    for relative in outputs:  # authors' folders must still exist for the agent to write into
+        if relative.endswith("/") and relative.startswith("outputs/"):
+            (job / relative).mkdir(parents=True, exist_ok=True)
+    return stash if moved else None
 
 
 def wait_for_task(slug: str, task_id: str, timeout: float) -> str:
@@ -116,6 +138,9 @@ def dry_run_worker(role: str, slug: str, timeout: float) -> int:
             task_lib.set_status(slug, task_id, "todo", "dry run reset")
         else:
             task_lib.create_task(slug, task_id)
+        stash = move_previous_outputs(slug, task_id, role)
+        if stash:
+            print(f"moved earlier {role} outputs to {stash.relative_to(common.repo_root()).as_posix()}")
 
         try:
             nudge.dispatch_task(role, task_id, slug)
@@ -133,6 +158,8 @@ def dry_run_worker(role: str, slug: str, timeout: float) -> int:
         marker_path().unlink(missing_ok=True)
         if previous_state:
             common.write_job_state(slug, previous_state)
+        else:
+            (common.job_dir(slug) / "job.json").unlink(missing_ok=True)
         if previous_active:
             common.write_active(previous_active)
         else:

@@ -190,3 +190,26 @@ def test_dry_run_with_fake_agent(sandbox):
         assert sandbox.path(f"jobs/{slug}/log.md").read_text(encoding="utf-8").count("board pinged") == log_before
     finally:
         sandbox.run("scripts/launch.py", "--close")
+
+
+@pytest.mark.integration
+def test_dry_run_fails_when_agent_writes_nothing(sandbox):
+    sandbox.env["FAKE_AGENT_DELAY"] = "0.2"
+    sandbox.run("scripts/launch.py", "--fake", check=True)
+    try:
+        slug = sandbox.run("scripts/submit_job.py", "--posting", str(sandbox.path("postings/sample.md")),
+                           "--keywords", str(sandbox.path("tmp/sample_keywords.json")), check=True).stdout.split()[-1]
+        deadline = time.monotonic() + 120
+        while sandbox.path("jobs/ACTIVE").exists() and time.monotonic() < deadline:
+            time.sleep(1)
+        sandbox.run("scripts/launch.py", "--close", check=True)
+
+        sandbox.env["FAKE_AGENT_SKIP_OUTPUTS"] = "1"
+        sandbox.run("scripts/launch.py", "--fake", check=True)
+        result = sandbox.run("scripts/dry_run.py", "writer", slug, "--timeout", "60")
+        assert result.returncode == 1, result.stdout
+        assert "writer: done; validate_outputs FAIL" in result.stdout
+        stashed = list(sandbox.path("tmp/dry_runs").glob("writer-*-previous/outputs/writer/resume.md"))
+        assert len(stashed) == 1  # the fake team's old resume was moved aside, not validated
+    finally:
+        sandbox.run("scripts/launch.py", "--close")
