@@ -5,3 +5,9 @@
 model = "gpt-6-luna"
 approval_policy = "on-request"
 sandbox_mode = "workspace-write"
+
+# Windows (your choice, 2026-12-04): the "elevated" sandbox runs commands as a separate user that
+# can't read the per-user Python install the .venv points to ("No Python at ...Python310\python.exe").
+# "unelevated" still limits writes to the workspace but runs as you. Only this profile is affected.
+[windows]
+sandbox = "unelevated"
