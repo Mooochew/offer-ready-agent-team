@@ -12,6 +12,7 @@ One entry per change to a role file, the protocol, a template or the allowlist, 
 | 2026-12-04 | code_qa | Hard rule said an ambiguous statement means REVISE; the verdict rule didn't | Verdict rule now includes it | review round 1 |
 | 2026-12-04 | writer | Few-shot example was healthcare, close to the dev posting's domain | Switched to an invented retail example | review round 1 |
 | 2026-12-04 | review template | The format-rules comment sat after the issues and would be parsed into the last issue | Comment moved to the top | review round 1 |
+| 2026-12-04 | nudge (Codex panes) | First real Analyst dry run: Codex 0.174 answers `/new` with a "Where should the new conversation run?" menu; the dispatch line was typed into it, picked "new Git worktree" (no .venv there) and lost the slug | nudge presses Enter at the menu (keeps the current folder) before sending; regression tests with a fake menu | analyst dry run 1 |
 
 ## Dry runs
 

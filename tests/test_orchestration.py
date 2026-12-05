@@ -211,11 +211,12 @@ def test_board_pings_job_first_seen_after_start(job):
 # ---------------------------------------------------------------- nudge
 
 class RecordingHerdr:
-    def __init__(self, idle: bool = True, confirm: bool = True):
+    def __init__(self, idle: bool = True, confirm: bool = True, menu: bool = False):
         self.calls: list[tuple] = []
         self.idle = idle
         self.confirm = confirm
-        self.screen = "old screen"
+        self.menu = menu  # imitate Codex 0.17x: /new opens a menu that Enter answers
+        self.text = "old screen"
 
     def wait_status(self, pane_id, status, timeout):
         self.calls.append(("wait_status", pane_id, status))
@@ -224,17 +225,29 @@ class RecordingHerdr:
     def run(self, pane_id, text):
         self.calls.append(("run", pane_id, text))
         if text in ("/clear", "/new") and self.confirm:
-            self.screen += "\nfresh session"
+            if self.menu and text == "/new":
+                self.text += "\nWhere should the new conversation run?\n> 1. Use current Git worktree"
+            else:
+                self.text += "\nfresh session"
+
+    def keys(self, pane_id, *names):
+        self.calls.append(("keys", pane_id, *names))
+        if self.menu and "Where should the new conversation run?" in self.text:
+            self.text += "\n> \nfresh session"
 
     def read(self, pane_id, lines=40):
         self.calls.append(("read", pane_id))
-        return self.screen
+        return self.text
+
+    def screen(self, pane_id):
+        self.calls.append(("read", pane_id))
+        return self.text
 
 
 @pytest.fixture
 def recording_herdr(monkeypatch, sandbox):
     recorder = RecordingHerdr()
-    for name in ("wait_status", "run", "read"):
+    for name in ("wait_status", "run", "read", "screen", "keys"):
         monkeypatch.setattr(herdr_client, name, getattr(recorder, name))
     common.write_json(herdr_client.panes_file(), {
         "workspace_id": "1", "backend": "local",
@@ -261,6 +274,17 @@ def test_nudge_uses_new_for_codex(job, recording_herdr):
     task_lib.create_task(job, "T01")
     nudge.dispatch_task("analyst", "T01", job)
     assert ("run", "1-2", "/new") in recording_herdr.calls
+
+
+def test_nudge_answers_the_codex_reset_menu(job, recording_herdr):
+    recording_herdr.menu = True
+    task_lib.create_task(job, "T01")
+    nudge.dispatch_task("analyst", "T01", job)
+    calls = [call for call in recording_herdr.calls if call[0] in ("run", "keys")]
+    assert calls[0] == ("run", "1-2", "/new")
+    assert calls[1] == ("keys", "1-2", "enter")  # Enter answers the menu before anything is typed
+    assert calls[2][0] == "run" and "tasks/T01-analyst.md" in calls[2][2]
+    assert len(calls) == 3
 
 
 def test_nudge_timeout_blocks_task(job, recording_herdr):

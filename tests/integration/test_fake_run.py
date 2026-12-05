@@ -110,3 +110,21 @@ def test_cancel_stops_dispatch(launched):
     after_cancel = log.split("job cancelled", 1)[1]
     assert "board pinged manager" not in after_cancel
     assert "dispatched" not in after_cancel
+
+
+@pytest.mark.integration
+def test_codex_reset_menu_is_answered(sandbox):
+    """Codex 0.17x opens a menu on /new; the nudge must press Enter instead of typing the task into it."""
+    sandbox.env["HERDR_BACKEND"] = "local"
+    sandbox.env["FAKE_AGENT_DELAY"] = "0.3"
+    sandbox.env["FAKE_AGENT_RESET_MENU"] = "1"
+    sandbox.run("scripts/launch.py", "--fake", check=True)
+    try:
+        assert wait_until(lambda: json.loads(sandbox.run("scripts/team_status.py").stdout)["online"], 30, 0.5)
+        check_full_run(sandbox)
+        local_outputs = "".join(path.read_text(encoding="utf-8", errors="replace")
+                                for path in sandbox.path(".herdr/local").glob("*.out"))
+        assert "Where should the new conversation run?" in local_outputs  # the menu really appeared
+        assert "swallowed the line" not in local_outputs
+    finally:
+        sandbox.run("scripts/launch.py", "--close")

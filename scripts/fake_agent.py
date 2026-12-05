@@ -7,6 +7,8 @@
   outputs that satisfy the contract (counts from request.md, [F##] citations with real IDs
   from the job's fact bank, pytest files that pass), then runs task.py done.
 - Reviewers return REVISE with two numbered issues in round 1 and PASS after that.
+- FAKE_AGENT_RESET_MENU=1: "/new" first shows Codex's "Where should the new conversation run?"
+  menu; an empty line (Enter) picks the current folder, any other line is swallowed by the menu.
 Writes .herdr/status/<role> (idle | working) for the fake-pane status fallback.
 """
 
@@ -160,6 +162,8 @@ class FakeAgent:
         self.review_mode = review_mode
         self.delay = delay
         self.tasks_done_this_session = 0
+        self.menu_open = False
+        self.reset_menu = os.environ.get("FAKE_AGENT_RESET_MENU") == "1"
 
     def set_status(self, status: str) -> None:
         herdr_client.write_fake_status(self.role, status)
@@ -191,7 +195,19 @@ class FakeAgent:
 
     def handle_line(self, line: str) -> None:
         text = line.strip()
+        if self.menu_open:
+            self.menu_open = False
+            if text:
+                say(f"(fake {self.role}) the /new menu swallowed the line: moved to a new worktree")
+                return
+            self.tasks_done_this_session = 0
+            say("fresh session")
+            return
         if not text:
+            return
+        if text == "/new" and self.reset_menu:
+            self.menu_open = True
+            say("Where should the new conversation run?\n> 1. Use current Git worktree\n  2. Create new Git worktree")
             return
         if text in ("/clear", "/new"):
             self.tasks_done_this_session = 0

@@ -133,8 +133,18 @@ def run(pane_id: str, text: str) -> None:
     _backend().run(pane_id, text)
 
 
+def keys(pane_id: str, *names: str) -> None:
+    """Press keys in a pane (e.g. "enter", "esc"), for answering a TUI menu without typing text."""
+    _backend().keys(pane_id, list(names))
+
+
 def read(pane_id: str, lines: int = 40) -> str:
     return _backend().read(pane_id, lines)
+
+
+def screen(pane_id: str) -> str:
+    """What the pane shows right now (no scrollback where the backend can tell them apart)."""
+    return _backend().screen(pane_id)
 
 
 def pane_status(pane_id: str) -> str:
@@ -241,6 +251,15 @@ class HerdrCliBackend:
 
     def run(self, pane_id: str, text: str) -> None:
         self._call("pane", "run", pane_id, text)
+
+    def keys(self, pane_id: str, names: list[str]) -> None:
+        if any(name != "enter" for name in names):
+            raise HerdrError("the herdr CLI backend can only press enter")
+        for _ in names:
+            self._call("pane", "run", pane_id, "")
+
+    def screen(self, pane_id: str) -> str:
+        return self.read(pane_id, 40)
 
     def read(self, pane_id: str, lines: int) -> str:
         return self._call("pane", "read", pane_id, "--source", "recent", "--lines", str(lines)).stdout
@@ -407,6 +426,12 @@ class HcBackend:
         # hc refuses to type into a `blocked` agent (a permission or question is open); that surfaces as an error.
         self._hc("send", pane_id, text, "--json")
 
+    def keys(self, pane_id: str, names: list[str]) -> None:
+        self._hc("keys", pane_id, *names, "--json")
+
+    def screen(self, pane_id: str) -> str:
+        return self._hc("read", pane_id, "--lines", "0").stdout
+
     def read(self, pane_id: str, lines: int) -> str:
         return self._hc("read", pane_id, "--lines", str(lines)).stdout
 
@@ -532,6 +557,15 @@ class LocalBackend:
             raise HerdrError(f"pane {pane_id} is not running")
         with (self.state_dir() / f"{pane_id}.in").open("ab") as handle:
             handle.write((text + "\n").encode("utf-8"))
+
+    def keys(self, pane_id: str, names: list[str]) -> None:
+        if any(name != "enter" for name in names):
+            raise HerdrError("the local backend can only press enter")
+        for _ in names:
+            self.run(pane_id, "")
+
+    def screen(self, pane_id: str) -> str:
+        return self.read(pane_id, 40)  # a plain output log: earlier lines stay visible
 
     def read(self, pane_id: str, lines: int) -> str:
         path = self.state_dir() / f"{pane_id}.out"

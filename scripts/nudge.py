@@ -25,6 +25,11 @@ import herdr_client  # noqa: E402
 # confirmed by the screen changing after the reset (Herdr agent detection then reports idle).
 RESET_MARKERS = {"fake": ["fresh session"]}
 
+# Menus a reset can open, keyed by tool. Codex 0.17x asks where a /new conversation runs; Enter keeps
+# the highlighted first option ("Use current Git worktree"). Typing the task into it instead would
+# pick "Create new Git worktree" and drop the start of the line.
+RESET_MENUS = {"codex": ["Where should the new conversation run?"]}
+
 
 class NudgeError(RuntimeError):
     pass
@@ -51,19 +56,52 @@ def pane_for(role: str) -> dict:
     return panes[role]
 
 
-def confirm_reset(pane_id: str, kind: str, before: str, timeout: float) -> bool:
+def menu_showing(screen: str, tool: str, kind: str) -> bool:
+    """A reset menu is on screen and not yet answered (no reset marker printed after it)."""
+    for prompt in RESET_MENUS.get(tool, []):
+        position = screen.rfind(prompt)
+        if position >= 0:
+            after = screen[position:]
+            return not any(marker in after for marker in RESET_MARKERS.get(kind, []))
+    return False
+
+
+def confirm_reset(pane_id: str, kind: str, tool: str, before: str, timeout: float) -> bool:
+    """True once the reset has landed. A reset menu that appears meanwhile is answered with Enter."""
     markers = RESET_MARKERS.get(kind, [])
     before_count = sum(before.count(marker) for marker in markers)
+    baseline = before
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         time.sleep(0.2)
-        now = herdr_client.read(pane_id, 60)
+        now = herdr_client.screen(pane_id)
+        if menu_showing(now, tool, kind):
+            if baseline is before:
+                herdr_client.keys(pane_id, "enter")
+                baseline = now
+            continue
         if markers:
             if sum(now.count(marker) for marker in markers) > before_count:
                 return True
-        elif now != before:
+        elif now != baseline:
             return True
     return False
+
+
+def answer_reset_menu(pane_id: str, tool: str, kind: str, timeout: float) -> None:
+    """A menu that drew only after the screen first changed: press Enter and wait for it to close."""
+    if not RESET_MENUS.get(tool):
+        return
+    time.sleep(0.5)
+    if not menu_showing(herdr_client.screen(pane_id), tool, kind):
+        return
+    herdr_client.keys(pane_id, "enter")
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        time.sleep(0.3)
+        if not menu_showing(herdr_client.screen(pane_id), tool, kind):
+            return
+    raise NudgeError(f"pane {pane_id}: the reset menu did not close after Enter")
 
 
 def dispatch_line(role: str, line: str, reset: bool = True, still_wanted=None) -> None:
@@ -80,10 +118,12 @@ def dispatch_line(role: str, line: str, reset: bool = True, still_wanted=None) -
         raise NudgeError(f"{role} pane {pane_id} did not become idle in {idle_timeout():g} s")
 
     if reset:
-        before = herdr_client.read(pane_id, 60)
+        before = herdr_client.screen(pane_id)
         herdr_client.run(pane_id, common.RESET_COMMANDS[common.ROLE_TOOLS[role]])
-        if not confirm_reset(pane_id, kind, before, reset_timeout()):
+        tool = common.ROLE_TOOLS[role]
+        if not confirm_reset(pane_id, kind, tool, before, reset_timeout()):
             raise NudgeError(f"{role} pane {pane_id}: reset was not confirmed")
+        answer_reset_menu(pane_id, tool, kind, reset_timeout())  # a menu that drew after the screen first changed
         if not herdr_client.wait_status(pane_id, "idle", reset_timeout()):
             raise NudgeError(f"{role} pane {pane_id} did not become idle after the reset")
 

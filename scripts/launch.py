@@ -48,7 +48,7 @@ def pane_env() -> dict:
         "PYTHONUNBUFFERED": "1",
         "PYTHONIOENCODING": "utf-8",
     }
-    for key in ("OFFER_READY_FAKE_MODELS", "HERDR_BACKEND", "FAKE_AGENT_DELAY", "NUDGE_IDLE_TIMEOUT", "NUDGE_RESET_TIMEOUT"):
+    for key in ("OFFER_READY_FAKE_MODELS", "HERDR_BACKEND", "FAKE_AGENT_DELAY", "FAKE_AGENT_RESET_MENU", "NUDGE_IDLE_TIMEOUT", "NUDGE_RESET_TIMEOUT"):
         if os.environ.get(key):
             env[key] = os.environ[key]
     return env
