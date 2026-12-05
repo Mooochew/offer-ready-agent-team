@@ -5,7 +5,8 @@ import { useState } from "react";
 
 import { postJson, usePoll, waitForOp } from "@/lib/usePoll";
 
-type JobsInfo = { canStart: boolean; reasons: string[]; active: string | null };
+type JobsInfo = { canStart: boolean; reasons: string[]; active: string | null; team?: { online: boolean } };
+type Check = { label: string; ok: boolean; hint?: string };
 
 export default function NewJobPage() {
   const router = useRouter();
@@ -66,18 +67,33 @@ export default function NewJobPage() {
   const missing: string[] = [];
   if (!posting.trim()) missing.push("paste the posting");
   if (mode === "full" && keywords.length === 0) missing.push("draft or add keywords (full mode)");
-  const reasons = [...(info?.reasons ?? []), ...missing];
   const canStart = Boolean(info?.canStart) && missing.length === 0 && busy === null;
+
+  // The server's reasons, sorted into the checklist rows they belong to; anything else is listed as is.
+  const serverReasons = info?.reasons ?? [];
+  const profileReasons = serverReasons.filter((reason) => /profile|fact/i.test(reason));
+  const teamReasons = serverReasons.filter((reason) => /team|agent|pane|herdr|launch/i.test(reason));
+  const otherReasons = serverReasons.filter(
+    (reason) => !profileReasons.includes(reason) && !teamReasons.includes(reason) && !/active|running/i.test(reason),
+  );
+  const checks: Check[] = [
+    { label: "Profile approved", ok: profileReasons.length === 0, hint: profileReasons[0] },
+    { label: "Team online in Herdr", ok: Boolean(info?.team?.online) && teamReasons.length === 0, hint: teamReasons[0] },
+    { label: "No other job running", ok: !info?.active, hint: info?.active ? `${info.active} is still running` : undefined },
+    { label: "Posting pasted (step 1)", ok: Boolean(posting.trim()) },
+    ...(mode === "full" ? [{ label: "Keywords drafted or added (step 3)", ok: keywords.length > 0 }] : []),
+    ...otherReasons.map((reason) => ({ label: reason, ok: false })),
+  ];
 
   return (
     <>
       <h1>New job</h1>
-      <p className="subtitle">Paste a posting, draft and edit the keywords it will be scored on, then start the team.</p>
+      <p className="subtitle">Four steps: paste the posting, pick the mode, draft and trim the keywords, then Start. Nothing to run by hand: the buttons start the scripts.</p>
       {message && <pre className={`notice ${message.kind === "error" ? "error" : "ok"}`} style={{ whiteSpace: "pre-wrap" }}>{message.text}</pre>}
 
       <div className="grid2">
         <section className="panel">
-          <h2>Posting</h2>
+          <h2><span className="step-badge">1</span> Paste the posting</h2>
           <label htmlFor="posting">Posting text</label>
           <textarea id="posting" rows={14} value={posting} onChange={(event) => setPosting(event.target.value)} placeholder="Paste the full job posting here" />
           <div className="grid2">
@@ -97,7 +113,7 @@ export default function NewJobPage() {
         </section>
 
         <section className="panel">
-          <h2>Mode</h2>
+          <h2><span className="step-badge">2</span> Pick the mode</h2>
           <div className="row">
             <button type="button" className={mode === "full" ? "" : "secondary"} onClick={() => setMode("full")}>
               Full
@@ -112,7 +128,13 @@ export default function NewJobPage() {
               : "Live-demo mode: resume, cover letter and 2 Python problems. Left out of the metrics."}
           </p>
 
-          <h2 style={{ marginTop: "1.25rem" }}>Keywords ({keywords.length})</h2>
+          <h2 style={{ marginTop: "1.25rem" }}>
+            <span className="step-badge">3</span> Keywords ({keywords.length})
+          </h2>
+          <p className="muted small">
+            Click Draft keywords (one quick model call), then remove weak ones and add missing ones. The list is frozen at Start and used
+            later to score keyword coverage.
+          </p>
           <button type="button" className="secondary" disabled={!posting.trim() || busy !== null} onClick={draftKeywords}>
             {busy === "keywords" ? "Drafting…" : "Draft keywords"}
           </button>
@@ -139,18 +161,24 @@ export default function NewJobPage() {
             </button>
           </div>
 
-          <div style={{ marginTop: "1.5rem" }}>
-            <button type="button" onClick={start} disabled={!canStart}>
-              {busy === "start" ? "Starting…" : "Start"}
-            </button>
-            {!canStart && reasons.length > 0 && (
-              <ul className="muted" style={{ marginTop: "0.5rem" }}>
-                {reasons.map((reason) => (
-                  <li key={reason}>{reason}</li>
-                ))}
-              </ul>
-            )}
-          </div>
+          <h2 style={{ marginTop: "1.5rem" }}>
+            <span className="step-badge">4</span> Start
+          </h2>
+          <ul className="checklist">
+            {checks.map((check) => (
+              <li key={check.label} className={check.ok ? "yes" : "no"}>
+                {check.label}
+                {!check.ok && check.hint && <span className="muted small"> ({check.hint})</span>}
+              </li>
+            ))}
+          </ul>
+          <button type="button" onClick={start} disabled={!canStart}>
+            {busy === "start" ? "Starting…" : "Start the team"}
+          </button>
+          <p className="muted small" style={{ marginTop: "0.75rem" }}>
+            After Start: the Career Manager writes a task file for each agent and dispatches them in Herdr. You land on the Job page, which
+            shows the task board, the review loop and, at the end, the package.
+          </p>
         </section>
       </div>
     </>

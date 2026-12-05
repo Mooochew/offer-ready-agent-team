@@ -67,7 +67,8 @@ def agent_argv(role: str, kind: str) -> list[str]:
         model = os.environ.get("CLAUDE_MODEL")
         if not model:
             raise SystemExit("CLAUDE_MODEL is not set in .env; real Claude Code agents are pinned to it")
-        return ["claude", "--model", model, "--permission-mode", "acceptEdits"]
+        # No MCP servers: the account's connectors are not team tools (showcase run: Code QA tried one).
+        return ["claude", "--model", model, "--permission-mode", "acceptEdits", "--strict-mcp-config"]
     return ["codex", "--profile", "offer-ready-worker"]
 
 

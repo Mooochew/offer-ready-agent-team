@@ -41,6 +41,48 @@ function time(value: string | null) {
   return value ? value.slice(11, 19) : "";
 }
 
+type StageState = "done" | "current" | "blocked" | "todo" | "skipped";
+type Stage = { title: string; who: string; state: StageState; note: string };
+
+function stageState(tasks: Task[], jobFinished: boolean): StageState {
+  if (tasks.length === 0) return jobFinished ? "skipped" : "todo";
+  if (tasks.some((task) => task.status === "blocked")) return "blocked";
+  if (tasks.every((task) => task.status === "done" || task.status === "cancelled")) return "done";
+  return "current";
+}
+
+/** Where the job is, stage by stage, read from the task board. */
+function Pipeline({ job, status }: { job: Job; status: string }) {
+  const byId = (pattern: RegExp) => job.tasks.filter((task) => pattern.test(task.id));
+  const finished = status === "done";
+  const revisions = byId(/r\d$/);
+  const revise = job.reviews.filter((review) => review.verdict === "REVISE").length;
+  const stages: Stage[] = [
+    { title: "Plan", who: "Career Manager", state: job.tasks.length > 0 ? "done" : status === "active" ? "current" : "todo", note: "writes a task file per agent" },
+    { title: "Map the posting", who: "Job Analyst", state: stageState(byId(/^T01$/), false), note: "requirements → facts or gaps" },
+    { title: "Draft", who: "Writer + Coach", state: stageState(byId(/^T0[23]$/), false), note: "application and prep pack, in parallel" },
+    { title: "Review", who: "Hiring Manager + Code QA", state: stageState(byId(/^T0[45]$/), false), note: "PASS or REVISE with numbered fixes" },
+    {
+      title: "Revise",
+      who: "authors, then reviewers again",
+      state: stageState(revisions, finished),
+      note: revisions.length ? `${revise} REVISE verdict(s), ${revisions.length} revision task(s)` : finished ? "not needed: passed first time" : "only if a review says REVISE",
+    },
+    { title: "Package", who: "Career Manager", state: finished ? "done" : status === "cancelled" ? "skipped" : "todo", note: "final files + DOCX" },
+  ];
+  return (
+    <ol className="pipeline" aria-label="Job progress">
+      {stages.map((stage) => (
+        <li key={stage.title} className={`stage ${stage.state}`}>
+          <strong>{stage.title}</strong>
+          <span>{stage.who}</span>
+          <span className="muted small">{stage.note}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 function Board({ job }: { job: Job }) {
   return (
     <section className="panel">
@@ -288,6 +330,8 @@ export default function JobView({ slug }: { slug: string }) {
       {job.tasks.some((task) => task.status === "blocked") && (
         <div className="notice error">A task is blocked: check its agent pane, then cancel the job or fix it and restart the task.</div>
       )}
+
+      <Pipeline job={job} status={status} />
 
       <div className="grid-job">
         <div>

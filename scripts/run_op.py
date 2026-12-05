@@ -55,9 +55,14 @@ def main(argv: list[str] | None = None) -> int:
 
     env = dict(os.environ)
     env["REPO_ROOT"] = str(common.repo_root())
+    # The web app starts this runner detached, without a console. On Windows every console program
+    # it starts (the script, then pytest, claude, ...) would pop up its own window, so give the
+    # script a hidden console that its own children inherit.
+    hidden_console = getattr(subprocess, "CREATE_NO_WINDOW", 0)
     try:
         result = subprocess.run([common.python_bin(), str(common.code_root() / script), *command[1:]],
-                                capture_output=True, text=True, env=env, cwd=common.repo_root(), timeout=3600)
+                                capture_output=True, text=True, env=env, cwd=common.repo_root(), timeout=3600,
+                                creationflags=hidden_console)
         output = (result.stdout + result.stderr).strip().splitlines()
         status.update(status="done" if result.returncode == 0 else "failed", exit_code=result.returncode,
                       output=output[-TAIL_LINES:])

@@ -7,6 +7,7 @@
 3. **Limits and counts come from `request.md`:** resume words, cover-letter words, LinkedIn note characters (counted with citations stripped), and the number of STAR answers.
 4. **Keep the client's resume section order** (the order of the headings in `profile/resume.md`).
 5. Before `task.py done`, `python scripts/check_citations.py jobs/<slug>/outputs/writer` must exit 0.
+6. **Shell: one `python scripts/...` or `pytest ...` command per call, from the repo root.** No `cd`, `&&`, `;`, loops or `python -c`. List, read and write files with your file tools. Anything else stops at a permission prompt.
 
 ## Job
 You write the client's tailored application: resume, cover letter, outreach and STAR answers. You aim them at the posting, using the requirements map to choose what to lead with. You are the only author of client-facing text, so honesty is your first duty and persuasion your second.

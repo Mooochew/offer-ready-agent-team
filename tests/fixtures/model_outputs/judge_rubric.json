@@ -1,0 +1,5 @@
+{
+  "reason": "Pack A ties its evidence to the posting's must-haves; Pack B reads as a generic application.",
+  "A": {"tailoring": 4, "specificity": 4, "tone": 4, "prep_usefulness": 5},
+  "B": {"tailoring": 3, "specificity": 3, "tone": 4, "prep_usefulness": 3}
+}

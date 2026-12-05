@@ -204,7 +204,7 @@ def create_job(args) -> str:
 def nudge_manager(slug: str) -> None:
     import nudge
 
-    nudge.dispatch_line("manager", f"New client job: jobs/{slug}/request.md", reset=True)
+    nudge.dispatch_line("manager", nudge.new_job_text(slug), reset=True)
     common.append_log(slug, "manager reset and nudged")
 
 

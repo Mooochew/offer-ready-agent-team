@@ -49,6 +49,12 @@ def dispatch_text(role: str, slug: str, task_id: str) -> str:
     return f"You are the {title}. Read team/PROTOCOL.md and team/roles/{role}.md, then do {task_file}."
 
 
+def new_job_text(slug: str) -> str:
+    """The Manager's first line on a job. It starts a fresh session, so it carries the role like a worker's."""
+    title = common.ROLE_TITLES["manager"]
+    return f"You are the {title}. Read team/PROTOCOL.md and team/roles/manager.md. New client job: jobs/{slug}/request.md"
+
+
 def pane_for(role: str) -> dict:
     panes = herdr_client.load_panes().get("panes", {})
     if role not in panes:

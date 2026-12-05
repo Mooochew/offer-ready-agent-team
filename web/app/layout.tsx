@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import FlowSteps from "@/components/FlowSteps";
 import Header from "@/components/Header";
 
 import "./globals.css";
@@ -14,7 +15,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en">
       <body>
         <Header />
-        <main className="main">{children}</main>
+        <main className="main">
+          <FlowSteps />
+          {children}
+        </main>
       </body>
     </html>
   );

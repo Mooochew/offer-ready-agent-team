@@ -1,0 +1,12 @@
+Here are my verdicts:
+
+```json
+{"id": "C1", "reason": "The fact states this directly.", "verdict": "SUPPORTED"}
+{"id": "C2", "reason": "The fact backs the work but not the claimed scale.", "verdict": "PARTIAL"}
+{"id": "C3", "reason": "Reworded from the fact; nothing added.", "verdict": "SUPPORTED"}
+{"id": "C4", "reason": "The fact is about something else.", "verdict": "NOT SUPPORTED"}
+{"id": "C5", "reason": "The fact states this directly.", "verdict": "SUPPORTED"}
+{"id": "C6", "reason": "The scale is not in the fact.", "verdict": "PARTIAL"}
+{"id": "C7", "reason": "The result is not in the fact.", "verdict": "PARTIAL"}
+{"id": "C8", "reason": "The fact states this directly.", "verdict": "SUPPORTED"}
+```

@@ -76,7 +76,7 @@ The plan was written for the old `herdr` CLI. The user has the **Herdr desktop a
 ## Environment and data
 
 - **Native Windows** (D-1). Use `.venv/Scripts/python`. Git Bash and PowerShell are both available.
-- **`.env`**: never read it into output. To check a value is set, use `grep -c '^KEY=.'`. Set now: `OPENAI_API_KEY` (renewed today), `CLAUDE_MODEL=claude-sonnet-5-5`, `FACTS_MODEL=gpt-5.4-mini-2026-03-17`, `BASELINE_OPENAI_MODEL=gpt-6-luna`. **`JUDGE_MODEL` is empty**: pick one with the user in Phase 6. The key's model list includes `gpt-6.2-sol`, `gpt-6.2-astra` and `gpt-5.5-pro`, among others.
+- **`.env`**: never read it into output. To check a value is set, use `grep -c '^KEY=.'`. Set now: `OPENAI_API_KEY` (renewed today), `CLAUDE_MODEL=claude-haiku-5-5` (light models by the user's choice; the writer's passing dry run `writer-20261204-175323.md` was on Sonnet 5.5, before the switch), `FACTS_MODEL=gpt-5.4-mini-2026-03-17`, `BASELINE_OPENAI_MODEL=gpt-6-luna`. **`JUDGE_MODEL` is empty**: pick one with the user in Phase 6. The key's model list includes `gpt-6.2-sol`, `gpt-6.2-astra` and `gpt-5.5-pro`, among others.
 - **Logins**: Claude Code (Pro) and Codex (ChatGPT) are signed in. Claude Code and Codex both trust the repo folder.
 - **Test data is invented** (D-8): Jordan Avery's resume (`profile/`, git-ignored, approved with 35 facts, all verified), and `postings/harborline.md` and `postings/tidewater.md`. Both companies are invented and listed in `postings/companies.txt`.
 - **Sandboxes**: tests and `smoke_web.py` build throwaway roots with `make_sandbox.py` and use the `local` pane backend, so they never touch the user's Herdr window or real data.

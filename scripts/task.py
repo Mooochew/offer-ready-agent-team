@@ -353,11 +353,37 @@ def set_status(slug: str, task_id: str, new_status: str, note: str | None = None
     return task
 
 
+def output_text_files(slug: str, task: Task) -> list[Path]:
+    """The text files this task's `outputs` name, with folders expanded. Never leaves the job folder."""
+    job = common.job_dir(slug).resolve()
+    files: list[Path] = []
+    for output in task.meta.get("outputs") or []:
+        target = (job / str(output)).resolve()
+        if not target.is_relative_to(job) or not target.exists():
+            continue
+        candidates = [target] if target.is_file() else [path for path in target.rglob("*") if path.is_file()]
+        files.extend(path for path in candidates if path.suffix.lower() in common.AGENT_TEXT_SUFFIXES)
+    return files
+
+
+def normalize_outputs(slug: str, task: Task) -> list[Path]:
+    changed = [path for path in output_text_files(slug, task) if common.normalize_to_utf8(path)]
+    if changed:
+        names = ", ".join(path.name for path in changed)
+        common.append_log(slug, f"{task.task_id} {task.role}: re-encoded as UTF-8: {names}")
+    return changed
+
+
 def transition(slug: str, task_id: str, action: str, note: str | None = None) -> Task:
     allowed_from, new_status = TRANSITIONS[action]
     task = load_task(slug, task_id)
     if task.status not in allowed_from:
         raise TaskError(f"cannot {action} {task_id}: it is {task.status}")
+
+    # Readers downstream (review parser, validators, web app) all expect UTF-8.
+    if action == "done":
+        normalize_outputs(slug, task)
+
     return set_status(slug, task_id, new_status, note)
 
 

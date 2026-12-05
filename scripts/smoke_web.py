@@ -7,7 +7,8 @@
    `next start`, REPO_ROOT pointing at the sandbox.
 3. Calls every API route and checks status codes and JSON shape: profile paste, upload,
    draft op, accept, approve; keywords op; submit -> done -> DOCX download; a second job
-   cancelled mid-run; path traversal and a bad slug refused; compare returns 501.
+   cancelled mid-run; path traversal and a bad slug refused; Compare: baseline, evaluate, judge
+   and sample ops, the deliverable viewer, the human check and its refusals.
 4. Tears everything down (team, server, sandbox) unless --keep.
 Exit 0 when every check passes, 1 otherwise. Runs `npm run build` first unless --skip-build.
 """
@@ -233,13 +234,86 @@ def check_refusals(smoke: Smoke, slug: str) -> None:
     smoke.check(status == 404, "missing job is 404", status)
     status, _, _ = smoke.request("GET", "/api/ops/zz")
     smoke.check(status == 400, "bad op id refused", status)
-    status, body = smoke.json("GET", f"/api/compare/{slug}")
-    smoke.check(status == 501, "compare returns 501", body)
     status, body = smoke.json("GET", "/api/team/status")
     smoke.check(status == 200 and body.get("online") is True and body.get("backend") == "local", "team status online", body)
     for page in ("/", "/profile", "/jobs", "/jobs/new", f"/jobs/{slug}", "/compare", f"/compare/{slug}"):
         status, _, _ = smoke.request("GET", page)
         smoke.check(status == 200, f"page {page}", status)
+
+
+def check_compare(smoke: Smoke, slug: str) -> None:
+    print("compare")
+    base = f"/api/compare/{slug}"
+    status, body = smoke.json("GET", base)
+    runs = [run["name"] for run in body.get("runs", [])]
+    smoke.check(status == 200 and runs == ["team"] and "metrics.json" in body.get("missing", []) and body.get("metrics") is None,
+                "GET compare with no eval files lists what is missing", body.get("missing"))
+
+    for bad in ("Bad_Slug", "a..b", "a%20b"):
+        status, _, _ = smoke.request("GET", f"/api/compare/{bad}")
+        smoke.check(status in (308, 400, 404), f"compare with bad slug {bad} refused", status)
+        status, _ = smoke.json("POST", f"/api/compare/{bad}", {"action": "evaluate"})
+        smoke.check(status in (308, 400, 404), f"compare POST with bad slug {bad} refused", status)
+    status, _ = smoke.json("GET", "/api/compare/no-such-job")
+    smoke.check(status == 404, "compare for a missing job is 404", status)
+    status, body = smoke.json("POST", base, {"action": "rm -rf"})
+    smoke.check(status == 400, "unknown compare action refused", body)
+    status, body = smoke.json("POST", base, {"action": "baseline", "backend": "gemini", "n": 2})
+    smoke.check(status == 400, "unknown baseline backend refused", body)
+    status, body = smoke.json("POST", base, {"action": "baseline", "backend": "openai", "n": "2; dir"})
+    smoke.check(status == 400, "non-numeric baseline n refused", body)
+
+    status, body = smoke.json("GET", f"{base}/file?run=team&path=outputs/writer/resume.md")
+    smoke.check(status == 200 and "[F" in body.get("text", ""), "viewer serves the team's cited resume", status)
+    for query in ("run=team&path=../../.env", "run=team&path=request.md", "run=../team&path=outputs/writer/resume.md",
+                  "run=team&path=outputs%2F..%2F..%2F..%2F.env"):
+        status, data, _ = smoke.request("GET", f"{base}/file?{query}")
+        smoke.check(status == 400 and b"OFFER_READY" not in data, f"viewer refuses {query}", status)
+    status, _, _ = smoke.request("GET", f"{base}/file?run=baseline-openai-9&path=outputs/writer/resume.md")
+    smoke.check(status == 404, "viewer: unknown run is 404", status)
+
+    for backend, n in (("openai", 2), ("claude", 1)):
+        status, body = smoke.json("POST", base, {"action": "baseline", "backend": backend, "n": n})
+        smoke.check(status == 200 and body.get("op"), f"start {backend} baseline op", body)
+        op = smoke.wait_op(body["op"], timeout=300)
+        smoke.check(op.get("status") == "done", f"{backend} baseline op done", op.get("output"))
+    status, body = smoke.json("GET", base)
+    runs = {run["name"]: run for run in body.get("runs", [])}
+    smoke.check(list(runs) == ["team", "baseline-openai-1", "baseline-openai-2", "baseline-claude-1"],
+                "baseline runs listed in run order", list(runs))
+    smoke.check(all(runs[name]["runJson"] and "validation" in runs[name]["runJson"] for name in runs if name != "team"),
+                "each baseline reports its run.json validation", [runs[name]["runJsonState"] for name in runs])
+    status, body = smoke.json("POST", base, {"action": "baseline", "backend": "openai", "n": 2})
+    smoke.check(status == 409, "a second baseline run never overwrites", body)
+    status, body = smoke.json("GET", f"{base}/file?run=baseline-openai-1&path=outputs/writer/resume.md")
+    smoke.check(status == 200 and body.get("text"), "viewer serves a baseline resume", status)
+
+    for action, label in (("evaluate", "evaluate"), ("judge", "judge"), ("sample", "sample claims")):
+        status, body = smoke.json("POST", base, {"action": action})
+        smoke.check(status == 200 and body.get("op"), f"start {label} op", body)
+        op = smoke.wait_op(body["op"], timeout=600)
+        smoke.check(op.get("status") == "done", f"{label} op done", op.get("output"))
+
+    status, body = smoke.json("GET", base)
+    metrics_runs = list((body.get("metrics") or {}).get("runs", {}))
+    smoke.check(metrics_runs[:1] == ["team"] and "baseline-claude-1" in metrics_runs, "metrics cover the team and every baseline", metrics_runs)
+    judges = body.get("judges", {})
+    smoke.check(all("team" in (judges.get(judge) or {}).get("summary", {}) for judge in ("openai", "claude")),
+                "both judge families summarize the team", list(judges))
+    sample = (body.get("humanSample") or {}).get("units", [])
+    smoke.check(len(sample) == 20 and all("id" not in unit and unit["key"].startswith("u") for unit in sample),
+                "human sample has 20 units with the source hidden", len(sample))
+
+    status, body = smoke.json("POST", base, {"action": "human_check", "answers": {"team/../../x#1": "SUPPORTED"}})
+    smoke.check(status == 400, "human check with an unknown unit id refused", body)
+    status, body = smoke.json("POST", base, {"action": "human_check", "answers": {sample[0]["key"]: "MAYBE"}})
+    smoke.check(status == 400, "human check with a bad verdict refused", body)
+    answers = {unit["key"]: "SUPPORTED" for unit in sample}
+    status, body = smoke.json("POST", base, {"action": "human_check", "answers": answers})
+    agreement = ((body.get("humanCheck") or {}).get("agreement") or {})
+    smoke.check(status == 200 and body.get("saved") == 20 and not body.get("agreementError"), "human check saved", body)
+    smoke.check(all(agreement.get(judge, {}).get("compared") == 20 for judge in ("openai", "claude")),
+                "agreement computed for both judges", agreement)
 
 
 # ---------------------------------------------------------------- setup and teardown
@@ -316,6 +390,7 @@ def main(argv: list[str] | None = None) -> int:
         done_slug = check_full_job(smoke, posting, keywords)
         check_cancel(smoke, posting, keywords)
         check_refusals(smoke, done_slug)
+        check_compare(smoke, done_slug)
         print(f"PASSED: {smoke.passed} checks")
         return 0
     except (SmokeFailure, urllib.error.URLError, KeyError, TypeError) as error:

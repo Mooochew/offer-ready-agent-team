@@ -109,6 +109,10 @@ def eval_dir(slug: str) -> Path:
     return repo_root() / "eval_data" / slug
 
 
+def baseline_dir() -> Path:
+    return repo_root() / "baseline"
+
+
 def herdr_dir() -> Path:
     return repo_root() / ".herdr"
 
@@ -246,6 +250,27 @@ def append_log(slug: str, line: str) -> None:
     clean = " ".join(line.split())
     with log_path.open("a", encoding="utf-8") as handle:
         handle.write(f"- {now_iso()} {clean}\n")
+
+
+AGENT_TEXT_SUFFIXES = {".md", ".py", ".txt", ".json"}
+
+
+def normalize_to_utf8(path: Path) -> bool:
+    """Rewrite an agent-written text file as UTF-8 without a BOM. True if it changed.
+
+    Agents on Windows sometimes write through PowerShell 5.1, whose Set-Content uses the ANSI
+    codepage (cp1252 curly quotes), and Codex adds a UTF-8 BOM. Every reader here expects plain UTF-8.
+    """
+    raw = path.read_bytes()
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = raw.decode("cp1252", errors="replace")
+    clean = text.encode("utf-8")
+    if clean == raw:
+        return False
+    path.write_bytes(clean)
+    return True
 
 
 def read_job_state(slug: str) -> dict:

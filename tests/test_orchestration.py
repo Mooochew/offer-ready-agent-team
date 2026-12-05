@@ -139,6 +139,40 @@ def test_parse_review_variants(tmp_path):
     assert task_lib.parse_review(review) == (None, [])
 
 
+def test_done_reencodes_outputs_as_utf8(job):
+    # Hiring Manager dry run 1: Codex wrote its review through PowerShell 5.1 in cp1252.
+    finish_task(job, "T01")
+    finish_task(job, "T02")
+    task_lib.create_task(job, "T04")
+    task_lib.transition(job, "T04", "start")
+    review = common.job_dir(job) / "reviews" / "R-T04.md"
+    review.write_bytes("Quote: “Spring 2026”\n\nverdict: REVISE\n1. Fix it.\n".encode("cp1252"))
+    bom_file = common.job_dir(job) / "outputs" / "writer" / "resume.md"
+    bom_file.parent.mkdir(parents=True, exist_ok=True)
+    bom_file.write_bytes("﻿# Resume\n".encode("utf-8"))
+
+    task_lib.transition(job, "T04", "done")
+
+    assert review.read_text(encoding="utf-8").startswith("Quote: “Spring 2026”")
+    assert task_lib.parse_review(review) == ("REVISE", ["Fix it."])
+    assert bom_file.read_bytes() == b"\xef\xbb\xbf# Resume\n"  # not T04's output, so untouched
+    assert "re-encoded as UTF-8: R-T04.md" in (common.job_dir(job) / "log.md").read_text(encoding="utf-8")
+
+
+def test_new_job_line_carries_the_manager_role():
+    # Manager dry run 2: a bare "New client job" line left a fresh session acting as a dev session.
+    line = nudge.new_job_text("acme-swe-20260101")
+    assert line.startswith("You are the Career Manager. Read team/PROTOCOL.md and team/roles/manager.md.")
+    assert fake_manager.NEW_JOB.search(line).group(1) == "acme-swe-20260101"
+
+
+def test_normalize_to_utf8_strips_bom_and_keeps_utf8(tmp_path):
+    path = tmp_path / "a.md"
+    path.write_bytes("﻿café\n".encode("utf-8"))
+    assert common.normalize_to_utf8(path) is True and path.read_bytes() == "café\n".encode("utf-8")
+    assert common.normalize_to_utf8(path) is False
+
+
 # ---------------------------------------------------------------- board
 
 def test_board_transition_dedup():

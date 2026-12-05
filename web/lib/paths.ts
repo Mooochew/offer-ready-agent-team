@@ -1,6 +1,10 @@
 // Mirrors scripts/common.py: the repo root, slug rules, and paths that must stay inside the root.
 import path from "node:path";
 
+import { RUN_NAME_PATTERN } from "./compareTypes";
+
+export { RUN_NAME_PATTERN };
+
 export const SLUG_PATTERN = /^[a-z0-9-]+$/;
 export const FACT_ID_PATTERN = /^F\d{2,}$/;
 export const OP_ID_PATTERN = /^[a-f0-9]{16}$/;
@@ -55,4 +59,12 @@ export function evalDir(slug: string): string {
 
 export function profileDir(): string {
   return repoPath("profile");
+}
+
+/** The folder of one Compare run: the job folder for `team`, else eval_data/<slug>/<run>/. */
+export function runDir(slug: string, run: string): string {
+  if (!RUN_NAME_PATTERN.test(run)) {
+    throw new PathError(`invalid run: ${JSON.stringify(run)}`);
+  }
+  return run === "team" ? jobDir(slug) : resolveInside(evalDir(slug), run);
 }
