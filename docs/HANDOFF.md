@@ -9,7 +9,7 @@ For the next Claude Code session that builds this repo. Read this file first, th
 | 0-4 | Done and reviewer-approved (Herdr spike, intake, orchestration, team prompts, web app). |
 | 3: real dry runs | **All 6 passed** (analyst, writer, coach, hiring_manager, code_qa, manager). Logs in `tmp/dry_runs/`. Fixes are in `docs/TUNING.md`. |
 | 5: showcase run | **Done, with all six agents real**: `jobs/tidewater-analytics-associate-software-engineer-data-platfor-20261204-4`, about 12 min (20:36-20:48). Code track: REVISE, then T03r2, then PASS. Writing track: the Hiring Manager REVISEd out of scope (it asked for the Coach's files), the Writer blocked T02r2, the user told the Manager to close the track with a known issue. Writer: 68/68 claims cited. `final/` and `summary.md` exist; `validate_outputs` OK. |
-| 6: baseline, eval, Compare | **Built and verified** (235 tests pass, `npm run build` passes, `smoke_web.py` 99/99). Showcase baselines: OpenAI x2 done (each 19/19 files; `validate_outputs` FAIL, which is a result to report). **Claude x2 was still running** at handoff (see below). Evaluate, judge and sample are not run yet. The phase-reviewer has **not** run yet: run it once, at the end. |
+| 6: baseline, eval, Compare | **Built and verified** (235 tests pass, `npm run build` passes, `smoke_web.py` 99/99). Showcase baselines: **all 4 done**. OpenAI x2: each 19/19 files, `validate_outputs` FAIL (a result to report). Claude x2: each 19/19 files, `validate_outputs` PASS. Evaluate, judge and sample are not run yet. The phase-reviewer has **not** run yet: run it once, at the end. |
 | 7: README, video | Drafts: `README.md` (results marked `[CHECK]`), `docs/VIDEO.md` (shot list with `{placeholders}`), `scripts/results_table.py`, `scripts/fresh_clone_check.sh` (passed 7/7 on `24cac92`; rerun on the latest commit). |
 
 Models (`.env`, never print it): `CLAUDE_MODEL=claude-haiku-5-5` (the user chose light models), Codex agents `gpt-6-luna`, `JUDGE_MODEL=gpt-6.2-sol`, `BASELINE_OPENAI_MODEL=gpt-6-luna`.
@@ -43,8 +43,7 @@ Already done after the showcase: `hiring_manager.md` hard rule 5, "Review only t
 ```bash
 S=tidewater-analytics-associate-software-engineer-data-platfor-20261204-4
 ls eval_data/$S/                     # expect baseline-openai-1,2 and baseline-claude-1,2
-# Only if baseline-claude-* is missing or incomplete (run_baseline refuses to overwrite):
-.venv/Scripts/python baseline/run_baseline.py --job $S --backend claude --n 2
+# The four baselines are done; do not rerun run_baseline (it refuses to overwrite).
 .venv/Scripts/python eval/evaluate.py --job $S        # check --help for exact flags
 .venv/Scripts/python eval/judge.py --job $S
 .venv/Scripts/python eval/sample_claims.py --job $S
