@@ -411,6 +411,15 @@ def test_citations_bad(tmp_path):
     assert report["unknown"][0]["ids"] == ["F09"]
 
 
+def test_resume_role_heading_is_a_claim_unit(tmp_path):
+    resume = tmp_path / "resume.md"
+    resume.write_text("# Jordan\n\n## Experience\n### Data Intern, Acme | 2025 [F01]\n- Built a service [F01]\n"
+                      "### Senior Engineer, Acme | 2019\n## Skills\n", encoding="utf-8")
+    units = check_citations.claim_units(resume)
+    assert [unit.text for unit in units] == ["Data Intern, Acme | 2025 [F01]", "Built a service [F01]", "Senior Engineer, Acme | 2019"]
+    assert units[2].citations == []
+
+
 def test_citations_cli_exit_codes(tmp_path, sandbox):
     folder = make_outputs(tmp_path, GOOD)
     assert sandbox.run("scripts/check_citations.py", str(folder)).returncode == 0
@@ -464,12 +473,42 @@ def test_manager_applies_two_revision_cap(job):
     assert fake_manager.next_actions(job) == [("finish", job)]  # no T02r4
 
 
-def test_manager_waits_on_blocked_task(job):
+def test_manager_closes_track_on_blocked_task(job):
     finish_task(job, "T01")
     task_lib.create_task(job, "T02")
     task_lib.transition(job, "T02", "block")
     finish_task(job, "T03")
-    assert fake_manager.next_actions(job) == [("dispatch", "T05")]
+    assert fake_manager.next_actions(job) == [("dispatch", "T05")]  # the code track goes on
+    finish_task(job, "T05")
+    write_review(job, "T05", "PASS", issues=0)
+    assert fake_manager.next_actions(job) == [("finish", job)]  # no human needed
+
+
+def test_manager_finishes_when_t01_is_blocked(job):
+    task_lib.create_task(job, "T01")
+    task_lib.transition(job, "T01", "block")
+    assert fake_manager.next_actions(job) == [("finish", job)]
+
+
+def test_block_reason_is_kept_and_cleared_on_restart(job):
+    task_lib.create_task(job, "T01")
+    task_lib.transition(job, "T01", "block", "command refused")
+    assert task_lib.load_task(job, "T01").meta["stop_reason"] == "command refused"
+    task_lib.transition(job, "T01", "start")
+    assert "stop_reason" not in task_lib.load_task(job, "T01").meta
+
+
+def test_finish_job_lists_blocked_task_as_known_issue(job, sandbox):
+    finish_task(job, "T01")
+    task_lib.create_task(job, "T02")
+    task_lib.transition(job, "T02", "block", "fact bank lacks the posting's must-have")
+    finish_task(job, "T03")
+    finish_task(job, "T05")
+    write_review(job, "T05", "PASS", issues=0)
+    sandbox.run("scripts/finish_job.py", job, check=True)
+    summary = (common.job_dir(job) / "summary.md").read_text(encoding="utf-8")
+    assert "Writing: no verdict after 0 round(s) (closed early by a stopped task" in summary
+    assert "- Writing: T02 (writer) blocked: fact bank lacks the posting's must-have" in summary
 
 
 def test_manager_ignores_cancelled_job(job, sandbox):

@@ -6,11 +6,10 @@ import { useCallback, useEffect, useState } from "react";
 import type { CompareData, Run } from "@/lib/compareTypes";
 import { postJson, usePoll } from "@/lib/usePoll";
 
-import HumanCheckForm from "./HumanCheckForm";
 import MetricsTable from "./MetricsTable";
 import SideBySide from "./SideBySide";
 
-type ActionKey = "baseline-openai" | "baseline-claude" | "evaluate" | "judge" | "sample";
+type ActionKey = "baseline-openai" | "baseline-claude" | "evaluate" | "judge";
 // "errors": judge.py finished and wrote its files, but some units ended as ERROR (it exits 1 so a rerun retries them).
 type OpState = { id: string; status: "starting" | "running" | "done" | "errors" | "failed"; output?: string[] };
 
@@ -21,7 +20,6 @@ const ACTIONS: { key: ActionKey; label: string; body: Record<string, unknown>; h
   { key: "baseline-claude", label: "Baselines: Claude ×2", body: { action: "baseline", backend: "claude", n: 2 }, help: "one prompt, claude print mode" },
   { key: "evaluate", label: "Evaluate", body: { action: "evaluate" }, help: "deterministic metrics → metrics.json" },
   { key: "judge", label: "Judge", body: { action: "judge" }, help: "claim units (OpenAI + Claude) and the blind rubric" },
-  { key: "sample", label: "Sample claims", body: { action: "sample" }, help: "10 + 10 units for the human check" },
 ];
 
 function storageKey(slug: string) {
@@ -99,7 +97,7 @@ function RunButtons({ data, ops, start }: { data: CompareData; ops: Partial<Reco
     <section className="panel">
       <h2>Runs</h2>
       <p className="muted small">
-        Order: both baselines, then Evaluate, Judge and Sample claims, then the human check. Each step is a background job; baselines and the judges
+        Order: both baselines, then Evaluate, then Judge. Each step is a background job; baselines and the judges
         call models.
       </p>
       <div className="op-grid">
@@ -235,9 +233,6 @@ function Methodology({ data }: { data: CompareData }) {
         <li>
           <strong>Every baseline run is reported</strong>, including runs that broke the output contract. A broken contract is a result, not a retry.
         </li>
-        <li>
-          <strong>The human check is small:</strong> 20 units (10 team, 10 baseline-openai-1). It is a sanity check on the judges, not a statistical test.
-        </li>
       </ul>
     </section>
   );
@@ -275,7 +270,6 @@ export default function CompareView({ slug }: { slug: string }) {
       <MetricsTable data={data} />
       <BaselineRuns runs={data.runs} />
       <SideBySide slug={slug} data={data} />
-      <HumanCheckForm slug={slug} data={data} onSaved={refresh} />
       <Methodology data={data} />
     </>
   );

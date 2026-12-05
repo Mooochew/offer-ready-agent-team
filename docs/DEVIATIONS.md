@@ -71,3 +71,25 @@ At your request, the dry runs and demo use invented data, not your resume or rea
 - **Resume:** Jordan Avery, a fictional graduating CS student (`profile/uploads/jordan_avery_resume.md`; `profile/` is git-ignored). Contact details use `example.com` and a 555 number.
 - **Postings:** `postings/harborline.md` (Harborline Logistics, backend new-grad) and `postings/tidewater.md` (Tidewater Analytics, data platform). Both companies are invented, and both are committed because nothing in them is private.
 - **`postings/companies.txt`:** both names, so `lint_roles.py` keeps them out of the role files' examples. The `epic.md`/`viasat.md` whitelist lines stay in `.gitignore`, unused.
+
+## D-9. Results reset and a second internship (2026-12-04, evening)
+
+At your request, before re-recording the video:
+- **Old results cleared:** the five job folders in `jobs/` (the Harborline tuning job, three Tidewater dry runs and the showcase `-4`) and their `eval_data/` folders were deleted. Zipped copies are in `tmp/archive/` (git-ignored). The showcase evidence that `docs/TUNING.md` cites lives in those zips now.
+- **Sample resume:** the IT Help Desk job was replaced by a second internship, Data Engineering Intern at Fernhill Health Partners (invented), May 2025 – August 2025. The fact bank was redrafted from it (47 facts, all verified) and needs your approval again before the next job.
+- **Resume format:** the final resume keeps every job as a cited `### Title, Employer | Dates` heading with its bullets under it, and the Writer rephrases bullets for the posting (TUNING.md, same date). The baseline prompt got the same format rule, so its `prompt_sha256` differs from the `baseline-v1` tag.
+
+## D-10. Hands-off team runs (2026-12-04, your decision)
+
+**Plan:** D19 runs Codex `on-request` and Claude Code `acceptEdits` plus the shared allowlist, and a blocked task stops the run until you step in.
+**Build:** a run started from the web page finishes with no human input.
+- **Blocked or cancelled tasks close their track** with known issues; a blocked T01 closes both. `finish_job.py` lists the task and its reason (stored as `stop_reason` by `task.py block --reason`) under Known issues in `summary.md`. Same rule in `manager.md` and `fake_manager.py`.
+- **Claude Code agents** start with `--permission-mode dontAsk --allowedTools ...` (`launch.py`, `CLAUDE_AGENT_TOOLS`): reads; Edit/Write only under `jobs/`; `python scripts/*` and `pytest` in Bash and PowerShell form. Anything else is refused, never prompted. Claude Code's built-in read-only commands (such as `git status`) still run. The rules are agent-only: the shared `.claude/settings.json` is unchanged, so your own sessions behave as before.
+- **Codex agents:** `approval_policy = "never"` in `config/codex-worker.toml` (sandbox still `workspace-write`, `[windows] sandbox = "unelevated"`); a refused command fails back to the agent, which blocks its task with the reason.
+- Role files and PROTOCOL rule 9 now say an off-list command "is refused" (was "stops at a permission prompt"), and that writes stay inside `jobs/<slug>/`.
+
+## D-11. No human check of the judges (2026-12-04, your decision)
+
+**Plan:** PLAN.md "Human check" and Phase 6: you mark 20 sampled claim units on the Compare page, and `sample_claims.py --agreement` reports how often each judge agreed with you.
+**Build:** removed. The assignment doesn't ask for it, and you chose not to do it. Gone: `eval/sample_claims.py`, the Compare page's Human check form and "Sample claims" button, the `sample` and `human_check` API actions, the results table's human-check line, and their tests and smoke checks. `docs/EVAL_FORMAT.md` no longer lists `human_sample.json` or `human_check.json`.
+**Consequence:** the unsupported-claim numbers rest on the two LLM judges alone (an OpenAI and a Claude judge, so neither grades only its own family). The README says their verdicts were not checked against a human.

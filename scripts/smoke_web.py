@@ -7,8 +7,8 @@
    `next start`, REPO_ROOT pointing at the sandbox.
 3. Calls every API route and checks status codes and JSON shape: profile paste, upload,
    draft op, accept, approve; keywords op; submit -> done -> DOCX download; a second job
-   cancelled mid-run; path traversal and a bad slug refused; Compare: baseline, evaluate, judge
-   and sample ops, the deliverable viewer, the human check and its refusals.
+   cancelled mid-run; path traversal and a bad slug refused; Compare: baseline, evaluate and judge
+   ops, the deliverable viewer, and an unknown action refused.
 4. Tears everything down (team, server, sandbox) unless --keep.
 Exit 0 when every check passes, 1 otherwise. Runs `npm run build` first unless --skip-build.
 """
@@ -288,7 +288,7 @@ def check_compare(smoke: Smoke, slug: str) -> None:
     status, body = smoke.json("GET", f"{base}/file?run=baseline-openai-1&path=outputs/writer/resume.md")
     smoke.check(status == 200 and body.get("text"), "viewer serves a baseline resume", status)
 
-    for action, label in (("evaluate", "evaluate"), ("judge", "judge"), ("sample", "sample claims")):
+    for action, label in (("evaluate", "evaluate"), ("judge", "judge")):
         status, body = smoke.json("POST", base, {"action": action})
         smoke.check(status == 200 and body.get("op"), f"start {label} op", body)
         op = smoke.wait_op(body["op"], timeout=600)
@@ -300,20 +300,9 @@ def check_compare(smoke: Smoke, slug: str) -> None:
     judges = body.get("judges", {})
     smoke.check(all("team" in (judges.get(judge) or {}).get("summary", {}) for judge in ("openai", "claude")),
                 "both judge families summarize the team", list(judges))
-    sample = (body.get("humanSample") or {}).get("units", [])
-    smoke.check(len(sample) == 20 and all("id" not in unit and unit["key"].startswith("u") for unit in sample),
-                "human sample has 20 units with the source hidden", len(sample))
 
-    status, body = smoke.json("POST", base, {"action": "human_check", "answers": {"team/../../x#1": "SUPPORTED"}})
-    smoke.check(status == 400, "human check with an unknown unit id refused", body)
-    status, body = smoke.json("POST", base, {"action": "human_check", "answers": {sample[0]["key"]: "MAYBE"}})
-    smoke.check(status == 400, "human check with a bad verdict refused", body)
-    answers = {unit["key"]: "SUPPORTED" for unit in sample}
-    status, body = smoke.json("POST", base, {"action": "human_check", "answers": answers})
-    agreement = ((body.get("humanCheck") or {}).get("agreement") or {})
-    smoke.check(status == 200 and body.get("saved") == 20 and not body.get("agreementError"), "human check saved", body)
-    smoke.check(all(agreement.get(judge, {}).get("compared") == 20 for judge in ("openai", "claude")),
-                "agreement computed for both judges", agreement)
+    status, body = smoke.json("POST", base, {"action": "human_check", "answers": {}})
+    smoke.check(status == 400, "an unknown Compare action is refused", body)
 
 
 # ---------------------------------------------------------------- setup and teardown

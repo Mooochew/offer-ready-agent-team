@@ -1,0 +1,870 @@
+{
+  "01d88bca262f2ddc5b774fa9a9042a8fec778348c93fb3ed92f022060fd16807": {
+    "verdict": "PARTIAL",
+    "reason": "The facts confirm the rewrite and the runtime drop, but do not establish that the rewrite caused the drop."
+  },
+  "039ab781b50d549197aa8887e74972c309a7e8cd10b227a86ba8caa9cf6f9814": {
+    "verdict": "NOT_SUPPORTED",
+    "reason": "The facts confirm the checks caught about 300 bad rows a week, but do not connect the candidate to adding the checks."
+  },
+  "04eeae82db4cb74cbfaa58ea92149548c14aab334b246fec0cfc3d596494093a": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the candidate wrote Python scripts that load daily appointment exports from 14 clinics into a PostgreSQL reporting database."
+  },
+  "059e579fe0250662f9df20c026c321fdb839ecb52ca092a8b7486f67982405f4": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the candidate wrote the nightly-load runbook and the on-call analyst uses it when a load fails."
+  },
+  "05fcd0fde2a6a864ffb042da882e6630b0790f453adf85ee00be032bc5a95f39": {
+    "verdict": "SUPPORTED",
+    "reason": "The claim makes no assertion about the candidate, and the facts confirm the on-call analyst uses the runbook when a nightly load fails."
+  },
+  "07c936502a2b7126332a5afd5b7fac6e6f314d58f84698ff22514e5338eb1c44": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the internship title, employer, location, and dates."
+  },
+  "08efd18e3011d9fdb6be1b43589ddee9274e1b170377b78030855708db65f845": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the teaching assistant role, subject, university, and dates."
+  },
+  "0976c34220f4c08ddb8d006fc9d84944e0c6aaa386bfee00f310ec1bec48e0cc": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the candidate built the Python FastAPI endpoint for warehouse stock levels and that three internal dashboards used it."
+  },
+  "0a60f79c774e5591c6294dfbc7fd13b993656a0cc5ba1a5a8ddaff02a16dfcea": {
+    "verdict": "PARTIAL",
+    "reason": "The SQL and Python rewrite is documented, but the facts do not state that its purpose was to reduce runtime."
+  },
+  "0c7b1ce095e82c48463c499bbdd32e3128053bf51f1904c62ea08e6c0ad5750d": {
+    "verdict": "SUPPORTED",
+    "reason": "All four listed practices, including CI with GitHub Actions, are explicitly documented."
+  },
+  "0cff37e341df6181e0cc57124aa7227738d5801f4a218c274a6388a960719722": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the ongoing volunteer tutoring role at the library's coding club for high school students."
+  },
+  "0e0ae646591c1df8330d16eba19a4ecc5f1bab60d2111fa82fe40d1c341761c9": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the Python scripts, daily exports from 14 clinics, PostgreSQL destination, and about 300 bad rows caught weekly."
+  },
+  "100626a9cd07edc30b825131a374fffdadfcd27df9028cbe6de9a51da3533fd9": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm that Jordan wrote the Python autograder and that 240 students used it per semester."
+  },
+  "10de6e1760998387c9333ace0dc8eb5957bf00c1671e02eeaa337b1071cb23ef": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the volunteer role, library, club audience, and dates from 2024 to the present."
+  },
+  "11bfac02c980421633c86ab3d6c07d16cbd668b9bbe011266094bbcdbac5ca60": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm that Jordan added checks at Fernhill to flag missing and duplicate visit records before each nightly load."
+  },
+  "12d94b40bf0e440a647f74fe9a1454874eea6088f755d319460e6bfddded1068": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts identify the personal finance tracker as a 2024 personal project."
+  },
+  "143950efbae58ec20a1392dcd24e47f0826a2808cb9e529a67b86481d5d72e3c": {
+    "verdict": "SUPPORTED",
+    "reason": "F22 confirms that 240 students used the autograder per semester."
+  },
+  "164ced830d32253be6466f5d010f70aa9677b365170b579152264ff48af51c24": {
+    "verdict": "SUPPORTED",
+    "reason": "The claim expresses interest in the role, and the cited facts support the data-loading and validation experience it refers to."
+  },
+  "16c61b3c138c6050f61541056dc7e1db84dfc3a54b31cadd6d317657359fc947": {
+    "verdict": "PARTIAL",
+    "reason": "The facts confirm the query rewrites and the load-time improvement separately, but do not establish that the rewrites caused the improvement."
+  },
+  "16ca8b85f0d6c9eaccd0333d744e301d679c8613cd800fa87f6375c2ab56a0f0": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm that the candidate wrote the autograder in Python and that 240 students used it per semester."
+  },
+  "175936027a19aff5ebc80247b9d5a62b900869e921a537a17896dec9d4b538a8": {
+    "verdict": "SUPPORTED",
+    "reason": "F08 confirms that the candidate took all six listed courses."
+  },
+  "18fffa15b187696b496f14f07e727e7907a3a248e0c2a8351f1428c3ba5bce74": {
+    "verdict": "SUPPORTED",
+    "reason": "F36 confirms work on a Raft implementation in Go for the Distributed Systems course in Fall 2025."
+  },
+  "193e593fe585a5f754766eceee753f0b46501f71922ebc6e6f5c1d6144d8f7c8": {
+    "verdict": "SUPPORTED",
+    "reason": "F12 confirms that the candidate rewrote the nightly inventory reconciliation job."
+  },
+  "1ac43a0c9c98a4cdc666efc746529812c22d52db4503e72d4be952e0a1038383": {
+    "verdict": "SUPPORTED",
+    "reason": "F42 confirms that the candidate added monthly spending charts using Chart.js."
+  },
+  "1b5f88c2830767595bc549fe8570f6e749e5c3f09356ef18f200a8744f61242a": {
+    "verdict": "SUPPORTED",
+    "reason": "F20 confirms the candidate led two weekly lab sections of about 30 students each."
+  },
+  "1c3620c125d20db1062dd841c389db5ef4b256efe8d7a548412606f8d548b979": {
+    "verdict": "SUPPORTED",
+    "reason": "F44 lists every framework and tool in the claim."
+  },
+  "1cd202427a136a02da6a7dbe27362a9277de0ec1eede49d1e351d68b0826f332": {
+    "verdict": "SUPPORTED",
+    "reason": "F25 confirms the internship title, employer, location, and dates."
+  },
+  "1e03985b00f0791e2c7b7af35bd89e1569e0282db35b10c26a7c77db19dc6124": {
+    "verdict": "SUPPORTED",
+    "reason": "F40 confirms the personal project, its technologies, and the year."
+  },
+  "1e9490409a77da9026b7a2747995e0c818a4672ed54ec0be2d65948b44632916": {
+    "verdict": "SUPPORTED",
+    "reason": "F12 confirms the candidate rewrote the job using SQL and Python."
+  },
+  "1f42b307d17f44d7f4109b63294ba051674ebf75e592facd9ca3b55ea71f1c3e": {
+    "verdict": "SUPPORTED",
+    "reason": "F10 and F11 confirm the endpoint, its technology and purpose, and its use by three internal dashboards."
+  },
+  "1f4a7d1909c6f6a8f60013eb841885919b9ead3bfc5d78d6865f90cd730806a8": {
+    "verdict": "SUPPORTED",
+    "reason": "F23 and F24 confirm four office hours per week and grading assignments in Java and Python."
+  },
+  "21f202afe805a86f2f227831056fa469e38ce1f380d7932e046435a7f24a7cd2": {
+    "verdict": "SUPPORTED",
+    "reason": "F27 confirms the candidate added checks that flag missing and duplicate visit records before each nightly load."
+  },
+  "22aec100b766ac1ca52d47151953031ee4b24633fe81ef6efd706f19b5d77815": {
+    "verdict": "SUPPORTED",
+    "reason": "F36 confirms the course, Raft implementation, Go, and Fall 2025 term."
+  },
+  "234f1c71218ce382e3e4fab2b50e0f25ee6c9d8949addc52e172a64bf92fb75c": {
+    "verdict": "SUPPORTED",
+    "reason": "F05 and F06 confirm the university, Computer Science program, expected graduation date, and GPA."
+  },
+  "237a459b36c03a37dfae4681d458649baf31fba5c6b13f520c2aa57fc6f60693": {
+    "verdict": "SUPPORTED",
+    "reason": "F21 and F22 confirm that Jordan wrote the Python autograder, that it used hidden test cases, and that 240 students used it per semester."
+  },
+  "241d32dd6ac36d2338f495fca316b9813946d61b66a9ae2747003e01c6e032c3": {
+    "verdict": "SUPPORTED",
+    "reason": "F27 confirms that Jordan added both validation checks before each nightly load."
+  },
+  "2433e9d6d42a3beccd2141202082928bade1bfcf68e7254036937fa28d3f7276": {
+    "verdict": "SUPPORTED",
+    "reason": "F14 confirms that Jordan wrote pytest unit tests for the order-import service."
+  },
+  "246ac2068c1c2d97ff26ecd13558d8bb3d4f7e5f465e4b924dba49011765bf76": {
+    "verdict": "PARTIAL",
+    "reason": "F13 confirms the original 40-minute runtime but does not say the job was rewritten."
+  },
+  "26d3eaa68833daaf578f8b8c1056212e1cf71bc341c0768ee834ec3a203ad475": {
+    "verdict": "SUPPORTED",
+    "reason": "F14 confirms that Jordan wrote exactly 85 pytest unit tests for the order-import service."
+  },
+  "270144f46bec37db1d8feedbf9b5be51c6ea7d9bcb19f50ebd2af075ad3ccb48": {
+    "verdict": "SUPPORTED",
+    "reason": "F26 and F27 establish the 14-clinic export scope and checks for possible missing or duplicate visit records."
+  },
+  "2784c981439fb6598a68913da92ad6f7b2f996311f976f798dbae2a3a366ba2c": {
+    "verdict": "SUPPORTED",
+    "reason": "The pre-load validation checks directly imply a need to catch missing and duplicate visit records."
+  },
+  "27a1e2bda3776a9a82bd800494704142b07944f39c7f4cfd4a62e2ef2eec6896": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts support the SQL and Python rewrite and the same job’s runtime drop from 40 to 12 minutes."
+  },
+  "27de951298da95ed42567153b7ad2dc457d782aa104d09c387b8b49c27018df6": {
+    "verdict": "SUPPORTED",
+    "reason": "The fact confirms the personal project, its technology stack, and the year."
+  },
+  "2abaa8b47f8894a7277afbe5065962b14c2be980f924a3e3b5a58b9795a979fa": {
+    "verdict": "SUPPORTED",
+    "reason": "The fact confirms the university, Computer Science degree program, and expected May 2027 completion."
+  },
+  "2bc610c40f9be890389bdaa72ed6e6cae8f54435462bf41b46a465232dc7e3b4": {
+    "verdict": "SUPPORTED",
+    "reason": "The fact confirms that the candidate wrote a Python autograder that tested student submissions against hidden cases."
+  },
+  "2cf511bea88388ba45bb743088eb19be934cfb039e421d6e624ab0a8cf0497cb": {
+    "verdict": "SUPPORTED",
+    "reason": "The service’s line coverage was 52% before it rose to 81%."
+  },
+  "2e1698746d88caecccdd33cc8bcf28e09cfe225388c4a6e60a1afda3b253e8a8": {
+    "verdict": "SUPPORTED",
+    "reason": "The fact confirms chapter membership and organizing a 24-hour hackathon with 120 participants in 2025."
+  },
+  "2f36d60c386b953bc4d9ef3531c182e8b7a6011b5fc106995daccce599658cba": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm that the candidate built the Python FastAPI endpoint for warehouse stock levels and that three internal dashboards used it."
+  },
+  "2f8f2ba9c89e0f96e54929817cb1db6f46085911072ddb460f103c7bce991491": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts list all six courses."
+  },
+  "2ffdfb164321725d4f26b96a7bd5246a89710a1cd432b6b6d689371965838923": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm when the checks ran, what they flagged, and that they caught about 300 bad rows per week."
+  },
+  "3120278f5082d78d2b22e7075cc67cc16fc43315744c512ed78b807f0c88e523": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm structured logging for two services and a Grafana dashboard for their error rates."
+  },
+  "3284ce82cabe4c95af25427d07e7cb0bfa68c3e447c95ca62050942914f0b2f9": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the checks caught about 300 bad rows per week."
+  },
+  "332a71c327f5dfd718fa7644c139daf9b2f739b9e908ee90f02721f0506e25a7": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the candidate wrote the nightly-load runbook and that the analytics team's on-call analyst uses it when a load fails."
+  },
+  "333db415f605b231098c2f5c3d8676f396a381a3e9d31ddd857c67dfa4aee970": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts list all six courses."
+  },
+  "391bcb74157c50d7adc923b689a9cddbe8fa7eb928658f96ff0ccac92d786ec0": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the candidate rewrote Pinecrest's nightly inventory reconciliation job in SQL and Python."
+  },
+  "393a3b8df2a6200be198867e7486154ce10fa6f29c79c3db857414973863c6f7": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the candidate wrote a runbook for the nightly load."
+  },
+  "3a51fd953817c9a10d4fe530866887e7ef35ec5de87a9d537ce955532dcbc47f": {
+    "verdict": "PARTIAL",
+    "reason": "The facts support flagging bad records before each nightly load, but do not mention exports or a reporting database."
+  },
+  "3d3bac70c723706533a47cb1f8775917ff758be938e98180b6d82c6ab9925e16": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts state that the clinic dashboard's load time dropped from 9 seconds to 2 seconds."
+  },
+  "3f8444f25649e678aae2070b1fa93803d916ee645b6a0b6783022c1ae49967d5": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts identify Pinecrest's nightly inventory reconciliation job and confirm its original 40-minute runtime."
+  },
+  "433c617bc63202dfb268b14e72b6fe4b7af385f7738217d9542d2db3168fb9e9": {
+    "verdict": "SUPPORTED",
+    "reason": "This states a goal without claiming that the candidate achieved it."
+  },
+  "4550b2ce254e26e8e498e2771cd6e2eb90517cc6782959fafb635a6ee1c5eb37": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm that the on-call analyst uses the runbook when a load fails."
+  },
+  "468ae9588f95c64c09239f33ac338b31e57e24c7eb092e824519ab24a4ccaf0e": {
+    "verdict": "PARTIAL",
+    "reason": "The facts confirm the 85 pytest unit tests and the coverage increase, but do not establish that those tests caused the increase."
+  },
+  "46c01e2734a9ac975ef28c2cdf6c9f3ce2696034d20deea2c1dd05adde90df76": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the degree program, university, and expected graduation date of May 2027."
+  },
+  "47370fa5a7160bb17bcc4bdcb962cd79d3e32146403904c05ae1eec059db240b": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm that the candidate added checks that flag missing and duplicate visit records."
+  },
+  "47df3a7901e02e8fc14bcba0711f9c02b5bdf3557d040cc1012751755747c5bd": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm four office hours per week and grading assignments in both Java and Python."
+  },
+  "4a29c35abf88f672e05eea62b233b78e9539c01a67fdde4dbc200267d6a1c06c": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the Python FastAPI endpoint returned warehouse stock levels and was used by three internal dashboards."
+  },
+  "4c2066980c1dbfd2a335fd9e34dfdc3a01ca211dc1312ba2beb2865063f2938e": {
+    "verdict": "PARTIAL",
+    "reason": "The rewrite and runtime reduction are documented, but the facts do not identify the role as a software engineering internship."
+  },
+  "4d8d56e37fd392f14103ca52faa79cfd072f8ae6e20ad9e94452e6a178c67371": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the candidate rewrote the nightly inventory reconciliation job in SQL and Python."
+  },
+  "4d93d81ffa1cfeeaf78434037134545348f2085f81a24024b3040544857d0ceb": {
+    "verdict": "SUPPORTED",
+    "reason": "The sentence describes the queries and makes no factual assertion about the candidate."
+  },
+  "4e5bd7246b59b988ebb64df57fed16214c4e0be57c8f8a921d13a76a107f9e28": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the candidate added checks for missing and duplicate visit records before each nightly load."
+  },
+  "4ee98903c181be7746a0fc3d3d4d859cafba650f029adb045d8442d1a08a7ff6": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the SQL and Python rewrite at Pinecrest Supply Co. and the runtime drop from 40 to 12 minutes."
+  },
+  "4f8ec7fa2fcc8df4399985969e8720f7d2af96b29eb50fc41226a0f7733f4df9": {
+    "verdict": "SUPPORTED",
+    "reason": "The sentence describes a testing need and makes no factual assertion about the candidate."
+  },
+  "50659525fd1b76b092d219f742cdc0da927c019e00a138a6b4f223d93d370534": {
+    "verdict": "PARTIAL",
+    "reason": "The test count and coverage increase are verified, but the facts do not establish that Jordan’s tests caused the increase."
+  },
+  "527c8faf0119f21a0d773dd99076adf167135b16ff8da63b25217e036d8997f2": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts verify the project, its purpose, the four-person team, and the Spring 2026 timeframe."
+  },
+  "5304981367cbc6710191b8bc9ce9247a30b84ce8a8dce1d36ff3c7b17e4dc214": {
+    "verdict": "SUPPORTED",
+    "reason": "Every listed technology appears in the verified skills list."
+  },
+  "532e798cab6b6b130538afa7d932facd422c401557cfefc8dcc9a179e8c6d3f1": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts verify that Jordan built the Python FastAPI endpoint, that it returns warehouse stock levels, and that three internal dashboards used it."
+  },
+  "53347e683b755a919eff0698f7687f37ee6deb02d6fb6fb6e79f2bfc710852e3": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm that Jordan wrote tests simulating both failure types and that the tests passed all course test suites."
+  },
+  "535296ea3a503eb0c2c55ce3e85cbbbf8db204ca005cab695ffc89bdfdacc603": {
+    "verdict": "SUPPORTED",
+    "reason": "This expresses interest in the role without making a factual claim about the candidate."
+  },
+  "541d2a0ca80120e932f88f88df3492cf6e958da8fb5744339f953c5a26ed29fe": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm that Jordan wrote the autograder, that it runs submissions against hidden test cases, and that 240 students used it per semester."
+  },
+  "56ac06e204a7e4bcd8173479b483bd24cbbff5934661848fe971ebdfac7164c1": {
+    "verdict": "SUPPORTED",
+    "reason": "The internship title, employer, and dates match the verified facts."
+  },
+  "58bf42df43ff81075016b3fec0919201f5de82fb41a2e215c22c13defe0b6dd5": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts identify 52% as the service’s starting line coverage."
+  },
+  "58d06dacb4d3e8951e4bfb4bfcf19b988d9a9f459624024ac35a7a82a292df8d": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm both the PostgreSQL schema design and the Node.js API work for truck locations and menus."
+  },
+  "59608b6ee5449b3874bd6f1bd9121735f452002107484f758295071cb6d9b4f5": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm that the candidate added monthly spending charts using Chart.js."
+  },
+  "5a2dec39decd82d037939b75b89d9f3247d4ea7faef913c5c973213bddc63cfa": {
+    "verdict": "SUPPORTED",
+    "reason": "The teaching assistant role, subject, university, and dates all match the facts."
+  },
+  "5a5de95a634545581cf7080bb12312193c9a0cbcf5ca3586ebd65d2c12d25756": {
+    "verdict": "PARTIAL",
+    "reason": "The facts show Python for loading and SQL for reporting, but not that both languages were used for both tasks."
+  },
+  "5c438d50bb76e212256c8e65d466ce3787f367344215ddd3a4afef02f0fdd94d": {
+    "verdict": "PARTIAL",
+    "reason": "The facts confirm the 85 pytest tests and the coverage increase, but do not establish that the tests caused the increase."
+  },
+  "5ceb24d6da59211d542fc812f8d681ae34cb52afff1319871c9d4ead16c49113": {
+    "verdict": "PARTIAL",
+    "reason": "The facts confirm the SQL and Python rewrite and the runtime reduction, but do not establish that the rewrite caused the reduction."
+  },
+  "5dedbed930aba8bdc1add682a6e4b2fdd16902bcff0c54f493b8d11c1380e453": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm that the candidate added checks to flag missing and duplicate visit records before each nightly load."
+  },
+  "611318ea7fce12639e57f7fa28766a52e1a0b01ad61a0528f89238f2b9fa62dc": {
+    "verdict": "SUPPORTED",
+    "reason": "The fact lists a Computer Science degree at Lakeshore State University with an expected completion date of May 2027."
+  },
+  "61978eff393c8bb5accacaa37ba0c8b96847e6a2b12d580d4f3e2fc15834b04b": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm that the candidate led lab sections and held four office hours per week."
+  },
+  "61f276e82e76d494821f2a1b309333270c50a7f3e39d6ad0205f68318efd7ec0": {
+    "verdict": "SUPPORTED",
+    "reason": "The fact confirms ACM chapter membership and organization of a 24-hour hackathon with 120 participants in 2025."
+  },
+  "641379c8de2de9a512ce5bd32cb8e9eaa726eb9bc5fc52529af6b42833c23ece": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the candidate wrote a Python autograder with hidden test cases and that 240 students used it per semester."
+  },
+  "641a0f66321f492ec4339b71d23714355f44de92bbf9657917238deb6a5e5e1e": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm a 3.6 out of 4.0 GPA and five semesters on the Dean’s List."
+  },
+  "65de4b4b8b1f90d3f777a71c4784fec0a78fb04182d3c422a36691eba2d6263e": {
+    "verdict": "SUPPORTED",
+    "reason": "The fact confirms the candidate wrote the nightly-load runbook and the analytics team’s on-call analyst uses it when a load fails."
+  },
+  "65e45207bfe05bd15f885b24b8a43dc717c9151a6b87ca375ddfa03a4a93e2c6": {
+    "verdict": "SUPPORTED",
+    "reason": "The fact confirms the candidate wrote Python scripts that load daily appointment exports from 14 clinics into a PostgreSQL reporting database."
+  },
+  "6651397520a7d8e918760ffe80cc61bb28bd827bb741da4e0abcc4cde48e0dc6": {
+    "verdict": "SUPPORTED",
+    "reason": "The fact confirms that the nightly inventory reconciliation job’s runtime dropped from 40 minutes to 12 minutes."
+  },
+  "6af93eeba0484ceb3fb3f1d4f3991663f833d96c01851751b3fa43ebeebed5f3": {
+    "verdict": "SUPPORTED",
+    "reason": "The sentence describes the service’s needs without making a factual claim about the candidate."
+  },
+  "6b070138b20821d9e986f9b6d463f923f9aaad801f2f3282bb86c42fb0b502a9": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm that the candidate added structured logging to two services and set up their error-rate dashboard."
+  },
+  "6b591bb262ecdea5bc966aa5ab90c45bbb36effc50cf3a7ddd9696f97bb3a6f6": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the Raft implementation project, course, and semester."
+  },
+  "6bc1b91f3bf7e87a3fb9e86c80b717575879bbeb8feccbc80f2283ef6d1cfcdb": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the degree program, university, and expected graduation date."
+  },
+  "6ca0e480bbed958bb5b844311b1997aef401637be28503a1e54d73a1c97ffbb2": {
+    "verdict": "PARTIAL",
+    "reason": "The facts support the data loading and validation work and the runtime reduction, but do not attribute the reduction to the candidate."
+  },
+  "6d22330f2b74db474fb8221a89bd0fdf5766e6d6e89d1d19d6500e82a4bad858": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts state that the validation checks caught about 300 bad rows per week."
+  },
+  "6efbc8e044f9a0820b33297c3d5e73b670234d118fc28fbfdd7113e50de6ffc7": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts list all four practices, including CI with GitHub Actions."
+  },
+  "70c46dc39bf47d01a0c7f48ab194998db3e9526893e6441e19840faef9ed936d": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts list Git, Docker, Linux, and PostgreSQL among the candidate’s skills."
+  },
+  "7164bd9618a0b41bb4e5dc7a492e7fd2290129f2f35b43885778b041ddaecd8b": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm Computer Science studies at Lakeshore State University and an expected graduation date of May 2027."
+  },
+  "71716328477b15f3e916db726467381f8fc006a68a05b5a34797c9362efcac1f": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm that the candidate wrote tests simulating both failures and that the tests passed all course test suites."
+  },
+  "7184806dfd0f23781bd768de6b9d027db6f97bb77f86e036ae47e751295b87ed": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the teaching assistant role, university, and leadership of two weekly labs with about 30 students each."
+  },
+  "73417ba9a7f0fddcdf3ff0fd528c6d0eb80f71707e7a19452737b777080a775a": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the teaching assistant role, lab leadership and sizes, and authorship of a Python autograder used by 240 students per semester."
+  },
+  "739a33fe2825021b3159a00e8f2b3242750fc3785d105b7d93a000d3db474f1a": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm that the candidate wrote 85 pytest unit tests for the order-import service."
+  },
+  "73acd8e659a6fbb3691dce6a9fde4d7aeaa0d40106af9449deff90267682d2b1": {
+    "verdict": "PARTIAL",
+    "reason": "The facts confirm the query rewrites and load-time improvement but do not establish that the rewrites caused the improvement."
+  },
+  "7546e971fd2f6877416803f9d51677045bb18a3216a3a022f7c0c9d89a028b87": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm that the candidate used both indexes and common table expressions in the rewritten queries."
+  },
+  "76535cd7fb7999ab6c9b3dbbcdd723535904a4dd3cca434cbd5c07dc783f2ed4": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm that the candidate rewrote the queries using indexes and common table expressions."
+  },
+  "7726a06970393b09daba24dd4aab11929969f922d3d7b93b68308b68991bd967": {
+    "verdict": "PARTIAL",
+    "reason": "The facts confirm Python loading scripts and pre-load checks, but do not say the scripts themselves perform the checks."
+  },
+  "77e50d3067d433c8f8e08cbe75d74a55766776c3f68657072aeaf51e74bf8409": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the Python loads into PostgreSQL and that the added checks caught about 300 bad rows per week."
+  },
+  "78a5ac420297cd5c864d05d4a43bc8a9cfaf1267141a0ce74b15034ca8ad0593": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm both weekly lab sections, their approximate enrollment, and the Python autograder’s use of hidden test cases."
+  },
+  "7981d03c276a1cc2095a8b0fd81972f472f6e8f8b25c1e157a979dfddcd32493": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm that the dashboard’s load time dropped from 9 seconds to 2 seconds."
+  },
+  "7a614cee545fe7027d2d025831f4fd52b0d9c49a3cb38594c2e2b3acbde53bb2": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm that the candidate rewrote the job in SQL and Python."
+  },
+  "7aaeed115baab76c38081322155a56b105570caecc25bc1b7d78e6fdf76c3e4b": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the employer, Python scripts, daily appointment exports from 14 clinics, and PostgreSQL reporting database."
+  },
+  "7c6360c8a2d018bf1ec182dad563f4d9848345904e623c534c978c14a714f528": {
+    "verdict": "SUPPORTED",
+    "reason": "Both contact details match the verified facts."
+  },
+  "7e980384a370ad6eb3bca4fd783372879b1cd1c6ef5e71d48859d10496491b20": {
+    "verdict": "PARTIAL",
+    "reason": "The facts confirm the rewrite and the runtime drop from 40 to 12 minutes, but do not establish that the rewrite caused the drop."
+  },
+  "805d35aaefcea867ab1a3c19543f52a85ac5c5cdf9ceedec4c287ac1a32a8e48": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm structured logging for two services and a Grafana dashboard for their error rates."
+  },
+  "806c6080dcf0302c9a5d6ff2e1d7f91460989b5a2260e2907cb1940018279f77": {
+    "verdict": "PARTIAL",
+    "reason": "The facts confirm the 85 pytest unit tests and the coverage increase from 52% to 81%, but do not establish that the tests caused it."
+  },
+  "837d7ce438131e7a8144d45fe6b5b66d05245fe615e5149041a327c074cabfea": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the pre-load checks for missing and duplicate visit records and the roughly 300 bad rows caught per week."
+  },
+  "845eea532573af9367d6c2467183e46e4c62b51a60d27dc8467952fd32280010": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the Python scripts, daily exports from 14 clinics, PostgreSQL, and validation checks that caught about 300 bad rows per week."
+  },
+  "849ff9919c6227ea90dbcf66274edff8fe439dd20d763bf672c2fc00cc440e72": {
+    "verdict": "SUPPORTED",
+    "reason": "Writing unit tests for the order-import service establishes that the candidate worked on it at Pinecrest Supply Co."
+  },
+  "85c7f25e0840c65c3bb63ab2d480e1af861d02613005a22bb97d35a961b8eeca": {
+    "verdict": "SUPPORTED",
+    "reason": "The verified skills list includes all five languages: Python, Java, Go, JavaScript, and SQL."
+  },
+  "8666ac37154649f72deca29455318cae214d4c98c7b7cf82c431e82b19da5f48": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the Docker deployment on a university-provided Linux VM and use by about 400 students during the semester."
+  },
+  "86795765df28bb81b53fe77666129e83613f33896d57e67e63ae9b5a92ad246d": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm that the candidate wrote the nightly-load runbook and that the analytics team's on-call analyst uses it when a load fails."
+  },
+  "86a0f5a6e53e61b7f0afe81416a5cdc8945c25c2344791e6a94c3981f2c137cd": {
+    "verdict": "SUPPORTED",
+    "reason": "F29 confirms the candidate rewrote five queries using indexes and common table expressions."
+  },
+  "86a5684e37b9faef80aa55f739fff582a76cdb540d52b6cb7ed414763378bb5b": {
+    "verdict": "SUPPORTED",
+    "reason": "F09 confirms the role, employer, and May–August 2026 dates."
+  },
+  "86cb453c6eab93a83de1af11242c4fb1d9cac7554371f6a05b61906a2f4eaf9c": {
+    "verdict": "SUPPORTED",
+    "reason": "F13 gives 40 minutes as the job’s runtime before it dropped to 12 minutes."
+  },
+  "8877cef0ae4ec76c1b9e374fed159545ead7f5cfd0502891cd26f7c42d9f9721": {
+    "verdict": "SUPPORTED",
+    "reason": "F27 confirms that validation checks flagged missing and duplicate visit records before each nightly load."
+  },
+  "88abc973f110ce28cf2a7a0c30e73ea00d939152b11859907e384307acc02e9a": {
+    "verdict": "SUPPORTED",
+    "reason": "F30 gives 9 seconds as the dashboard’s load time before it dropped to 2 seconds."
+  },
+  "89490f4887f345c953ca44209335ae297be89cf2d8ab9322d01635176cbbeebf": {
+    "verdict": "SUPPORTED",
+    "reason": "F14 and F15 document the candidate’s unit tests and the increase in the service’s line coverage."
+  },
+  "89ae183357d4bb6f595400fa65e3983deca00fa04b5b595889c90938d7a1ad18": {
+    "verdict": "SUPPORTED",
+    "reason": "F47 confirms the volunteer tutoring role, the library coding club, its high school audience, and the dates."
+  },
+  "8aea6043ce3334d69b97f5a480c52fb72614937c9e62bbbf596196d14a01dc3e": {
+    "verdict": "SUPPORTED",
+    "reason": "F18 confirms participation in code reviews and a weekly on-call shadow rotation with a team of six engineers."
+  },
+  "8b4b3d299d887e4649b1965f55ec4005017f7427d6905b52346858ce44b58dbd": {
+    "verdict": "PARTIAL",
+    "reason": "The fact confirms the Flask app, CSV imports, and spending rules, but does not specify Python."
+  },
+  "8bdc3855029466627e22b21999322e23b4a09201442c10002508332c53cbd73c": {
+    "verdict": "SUPPORTED",
+    "reason": "The fact confirms CampusEats was a Spring 2026 team project for locating food trucks using React, Node.js, and PostgreSQL."
+  },
+  "8c2c5edc7ff0bad228e4a1f2c4659e508c69e08ba76a84d83c6ac01fec5db148": {
+    "verdict": "SUPPORTED",
+    "reason": "The fact confirms the degree, field of study, university, and expected graduation date."
+  },
+  "8d1650c47ac4104ca168913d37ff314eb932bb8e96ee0c0cae19b505357e325e": {
+    "verdict": "SUPPORTED",
+    "reason": "The fact identifies 52% as the service’s line coverage before it rose to 81%."
+  },
+  "8db9b60d74cd33bc857db68eb9fe1faf2217fb1bf7925f70005561921a8915ca": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the 2025 internship and the scripts that load daily appointment exports from 14 clinics into PostgreSQL."
+  },
+  "8f4a863fb8ef28bdb14c7a74abc69d23c2512ef92f03e974c4ba0d3a997ed18f": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the team project, the candidate’s schema and API work, and usage by about 400 students during the semester."
+  },
+  "8f57d8ecf7e638072e5698f57ce497635d4bcb51676e9ea8d58cd822a44b608c": {
+    "verdict": "NOT_SUPPORTED",
+    "reason": "The fact confirms five slow queries were rewritten but does not link them to the referenced load time."
+  },
+  "901159a92aaad757693d3eae2cb7040f6dd2e5d74f273f9e3691ff03c740590b": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the Python FastAPI REST endpoint returned warehouse stock levels and was used by three internal dashboards."
+  },
+  "909f26a497206db70bfb41c1191ad18ea0fb975fd783ba73ec9528840c2e7cd5": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the teaching assistant role and leadership of two weekly lab sections of about 30 students each."
+  },
+  "92a30e952ea63f2aaf46939b78136857ab4471ba9521fe431b483a5fa6f693d3": {
+    "verdict": "SUPPORTED",
+    "reason": "The order-import service’s line coverage rose from 52% to 81%."
+  },
+  "92a7bdb3ca32c5911dc448fb5effa15bd903a91a4f32fd80a9d4a7d18e9f1ca1": {
+    "verdict": "PARTIAL",
+    "reason": "The facts confirm the 85 pytest unit tests and the coverage increase, but do not establish that the tests caused the increase."
+  },
+  "94e2a466f1e9a9c62e4fe5c4f0e7993b75f932a4d2493dd6c2df0cd73dfdeb1e": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm structured logging for two services and a Grafana dashboard for their error rates."
+  },
+  "97649f5b883de7f414dbd4bc8908f8812b040d4ab12defa3241ef2d93c1e9baa": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm leadership of two weekly lab sections of about 30 students each at Lakeshore State University."
+  },
+  "98f5d3f2fab1f0f683610f40dabb86fa0b4d3c07076efb45e2539a1fcc491612": {
+    "verdict": "PARTIAL",
+    "reason": "The facts confirm the five query rewrites and the load-time improvement, but do not establish that the rewrites caused the improvement."
+  },
+  "98f97487d919fb7cf5ed561eae5f525470edd5e9596888283001ab8f8c8d7388": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm that the nightly inventory reconciliation job at Pinecrest Supply Co. was rewritten in SQL and Python."
+  },
+  "991c2f067d6a2fce850b405afaea57752f1ddbc31eae4cae753560f2eb476a44": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the university, the B.S. in Computer Science, and the expected graduation date of May 2027."
+  },
+  "992b6159d4709224ffc77a9a5e544e1e0301b97c4e29c224942799cc127a8651": {
+    "verdict": "PARTIAL",
+    "reason": "The facts confirm the test count and coverage increase, but do not establish that the tests caused the increase."
+  },
+  "9b76d0d12d1b7f477f35b56300bdb60ac24a26c4321dac0a8b3c7c89c76c3719": {
+    "verdict": "SUPPORTED",
+    "reason": "The nightly inventory reconciliation job’s runtime dropped from 40 minutes to 12 minutes."
+  },
+  "9be092c59d3c2a079eac97f429f4df6d2d341833fe131cfeb4fa68ed610aa897": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm participation in a weekly on-call shadow rotation with a team of six engineers at Pinecrest."
+  },
+  "9f6ab0c57817a12b5af8e7459a7cc519d658669cb34fab7e5276404e35f8b671": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the Data Structures teaching assistant role and leadership of two weekly labs of about 30 students each."
+  },
+  "9fe49995d12e910fd691e8eed9ddbe44d1a001c4d3578947c591f984fa536322": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the Python FastAPI REST endpoint returned warehouse stock levels and was used by three internal dashboards."
+  },
+  "a01ab5173d63adf3175785802dc209cda7e796bb9814cff42ae949c560faac8e": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the analytics team’s on-call analyst uses the runbook when a load fails."
+  },
+  "a0a77701aa907bf511e8474477cc6ebb6866966373310ae9aff8da96a8adec18": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts list all six courses."
+  },
+  "a1b441f7eafebb3ba2517e5e0a4bf7442a7c5dd546e9051329c2f19ced97109c": {
+    "verdict": "PARTIAL",
+    "reason": "The facts support the data work, job rewrite, and runtime drop, but do not establish that the rewrite caused the drop."
+  },
+  "a242573840fb7709c6c9a64b8a89bec9e5ac21b6b88ecbca5d765e37fc9c27dc": {
+    "verdict": "SUPPORTED",
+    "reason": "The fact confirms the employer, the validation checks, what they flagged, and when they ran."
+  },
+  "a4d35b41c3c95bdfa553e732c31477a74d173897b54deac3a549907d46457540": {
+    "verdict": "PARTIAL",
+    "reason": "The facts confirm the query rewrites and faster dashboard load time, but do not establish that the rewrites caused the improvement."
+  },
+  "a8e45811a0713b1110212e3c00b74c01ceafef4f2b501b194ce5269dae584ab5": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the Python loads from 14 clinics into PostgreSQL and that the added checks caught about 300 bad rows weekly."
+  },
+  "aac288156c3b2a143a08a186551a54a3d5cfd6822b184f432894bb1adefefc26": {
+    "verdict": "PARTIAL",
+    "reason": "The facts confirm the SQL and Python rewrite and the runtime drop, but do not establish that the rewrite caused the drop."
+  },
+  "ab168f9b409c44e7d4dae7449e4cf0a5ab1cfa1e19ebb63b3ea3a7629367aee5": {
+    "verdict": "SUPPORTED",
+    "reason": "The fact confirms the project, its purpose and technology stack, the four-person team, and the Spring 2026 date."
+  },
+  "ac653905ab37575b83028e39f10d0d7070de527366b5d69f9605bb7057758b22": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm that the candidate wrote tests simulating network partitions and node crashes and that the tests passed all course test suites."
+  },
+  "acba9d754e34000be59435fabdb1e442eaed534d8b1e5d91cd68a91d83469e04": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the candidate built the Python FastAPI stock-level endpoint and that three internal dashboards used it."
+  },
+  "ad3f074b3ca75ee1b154a28079ce58a2dd45c59713ff61085882538272b8f30f": {
+    "verdict": "SUPPORTED",
+    "reason": "The fact confirms the candidate wrote Python scripts to load daily appointment exports from 14 clinics into a PostgreSQL reporting database."
+  },
+  "af8b373873cc30c9ac16511cfec306bb70bf8bcf6b5ae21b43567e0ca2f04fda": {
+    "verdict": "SUPPORTED",
+    "reason": "The fact confirms the candidate worked on a personal finance tracker in 2024."
+  },
+  "b114df2a65e45179b324fc13749116a062cf8a25badbcd9c8053a7133e568195": {
+    "verdict": "SUPPORTED",
+    "reason": "The order-import service had 52% line coverage before it rose to 81%."
+  },
+  "b347d9aa3cc6696a53b156dd71b06974eb8b6c04f72ee42db6063c1ce98caf96": {
+    "verdict": "SUPPORTED",
+    "reason": "The clinic dashboard had a 9-second load time before it dropped to 2 seconds."
+  },
+  "b7f9e753cf264095a28b2a50be9b4b3c158d7fd6c4bc83b216ffcd6d40635947": {
+    "verdict": "SUPPORTED",
+    "reason": "The fact confirms five semesters on the Dean’s List."
+  },
+  "b84d6aff44f3be585020f0a7f7d8767264f4702077d3cf80740a58888241b2d0": {
+    "verdict": "SUPPORTED",
+    "reason": "The fact confirms the candidate built the Flask app with bank CSV imports and rule-based spending categorization."
+  },
+  "ba0844aa82a44e7336f73646dcac5d0ee3010c89664d4106bb7f5c4bbf081a90": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the candidate wrote the Python autograder with hidden tests and that 240 students used it per semester."
+  },
+  "bb561ecdff90178ee3a61664234fe45a0bac89eaf51bb061b57c052bac91f742": {
+    "verdict": "SUPPORTED",
+    "reason": "The fact confirms the dashboard’s load time dropped from 9 seconds to 2 seconds."
+  },
+  "bcce964f9ece74545c193c30b3c36d67dabbb4796754129e705e13a016208050": {
+    "verdict": "SUPPORTED",
+    "reason": "The fact confirms the order-import service’s line coverage rose from 52% to 81%."
+  },
+  "bcf2503b76dacd0efa15063e1f66219e2c324779a0843e312a8b0ed7c4004fb3": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm chapter membership and that the candidate organized a 24-hour hackathon with 120 participants in 2025."
+  },
+  "be2b0e3096235e18f8626ad417dc5b53888c648e5381fc4eaa4379b1ef6aaca7": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the candidate wrote the nightly-load runbook and that the on-call analyst uses it when a load fails."
+  },
+  "bf78ced2082ad6b926ab1918868b7a5092f303ed4d01b9a9a476e949bb7552ab": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the teaching assistant role, two weekly lab sections, and a Python autograder used by 240 students per semester."
+  },
+  "c49911d39183ec929997c37d90ddc46164809db8e72dc7f8d49b3be43669d5ff": {
+    "verdict": "SUPPORTED",
+    "reason": "The sentence describes the nightly load and makes no factual claim about the candidate."
+  },
+  "cc6c39adc70188391be76b9e3a0a422739c2ba924370f3bc04c80ada5019dd45": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the candidate rewrote five slow reporting queries."
+  },
+  "ce252a8b0c4170b50c96f45a3cbc03b585cbb104044b55f0d6a6f953ad1fcf4e": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the candidate led two weekly lab sections of about 30 students each and covered all four listed topics."
+  },
+  "ce71e20ce90fa8ea23596cbbe7b1097e425078748ee1c94d489d2bcf032a6c4a": {
+    "verdict": "PARTIAL",
+    "reason": "The internships support Python and SQL data work, but the facts show no such work in the teaching assistant role."
+  },
+  "cf579face95c98c5892700cf74f0bb12e45e41d45b6b2b8109e80fbdbe786203": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the candidate’s lab sections covered linked lists, trees, graphs and hashing."
+  },
+  "cf6d72374ab0092b2c0b74387474520c6263fc06cbde7df67bb6a15aa2754b73": {
+    "verdict": "SUPPORTED",
+    "reason": "F14 confirms that the candidate wrote unit tests for the order-import service."
+  },
+  "cf8af77bfbedf21a86ade5698f9cff59fbc005d1232bd1f168b87f4e2e09a4cf": {
+    "verdict": "SUPPORTED",
+    "reason": "F27 confirms the pre-load checks for missing and duplicate visit records, and F28 confirms they caught about 300 bad rows weekly."
+  },
+  "d04f09e3e639c7e7a0c77ae88690ebbb75921bba301882c87b6bcc9c9ad36fe0": {
+    "verdict": "SUPPORTED",
+    "reason": "F43 lists all five languages as candidate skills."
+  },
+  "d09bc062aa249b2ba6841808dd1b0d6660f5fa78d4dac1594918c6abde55c1cc": {
+    "verdict": "SUPPORTED",
+    "reason": "F18 confirms participation in code reviews and a weekly on-call shadow rotation with a team of six engineers."
+  },
+  "d38854952e3266eea5f5c4aa590677c2a37e7c8299897e19836a3ebd88f2fc38": {
+    "verdict": "SUPPORTED",
+    "reason": "F06 confirms the 3.6/4.0 GPA, and F07 confirms five semesters on the Dean’s List."
+  },
+  "d3fe4d2f5e7e3b1292430f94857c4dd07b997c12a2fad42af8f627ef6f12295f": {
+    "verdict": "SUPPORTED",
+    "reason": "F14 confirms that the candidate wrote 85 pytest unit tests."
+  },
+  "d6cbcdf820fc8776953c32b86dd4d1b1f58a7cbc4e8f373af208ea04a24b5917": {
+    "verdict": "SUPPORTED",
+    "reason": "F31 confirms the candidate wrote the runbook the analytics team’s on-call analyst uses when the nightly load fails."
+  },
+  "d938cb29dc97689ee09376137c6072d7473abd7e46ab8781f2bafa72ae77caf9": {
+    "verdict": "SUPPORTED",
+    "reason": "F12 confirms the SQL and Python rewrite at Pinecrest Supply Co., and F13 confirms the job’s runtime dropped from 40 to 12 minutes."
+  },
+  "da9fda1f1c8aee94426cf32f026d4fbb119745001897a99a2b019d7bec088c37": {
+    "verdict": "SUPPORTED",
+    "reason": "The scripts loaded daily appointment exports from 14 clinics into a PostgreSQL reporting database at Fernhill Health Partners."
+  },
+  "daf78d4b57037d56f4d6b1e42649dfd663a6f990afe26bf3cbe861ee7f125d70": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the Teaching Assistant role, course, university, and dates."
+  },
+  "dd7ca30291455a337f6f108b24a2b1c161cb6fec05099584934e0b9b049524b7": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the internship title, employer, and dates."
+  },
+  "e585b124e0502c9936daa48a38e4486926faf203860ca5bf16912189b0686c48": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm that Jordan set up a Grafana dashboard for the two services’ error rates."
+  },
+  "e63b124d0ba38fc3d85a1955c56f692dbec5cae3924ecf89888364737baf3337": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm structured logging for both services and a Grafana dashboard for their error rates."
+  },
+  "ea90d515e89d454e83abd1661e387daee2b536db156396ca9b97cb43d9161a35": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm that Jordan added checks to flag missing and duplicate visit records before each nightly load."
+  },
+  "eb335f00a2ce941a2b6fdb73ccfe21910e89191bcb09ad79eee3925d695d8a39": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm that Jordan worked on a Raft consensus implementation in Fall 2025."
+  },
+  "ec3999e02b9f2c983d9340fd2cf41e6f957cfd494ec4a55808ec0c257b495e94": {
+    "verdict": "PARTIAL",
+    "reason": "The facts confirm the five query rewrites and the load-time improvement, but do not establish that the rewrites caused the improvement."
+  },
+  "ed2192a6c77f6b046b1cbd8ba85e884163b83b85a7e6537395c522f257e9c745": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm that the candidate added validation checks that run before each nightly load."
+  },
+  "ed672d989c84548d65fea2452181d89e4f3bf8b2f5ead6213e92f8004ff9d32e": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the Python FastAPI endpoint, its use by three internal dashboards, and the logging and Grafana error-rate monitoring for two services."
+  },
+  "eddb8b6fb12d6643c82a2cb03eb549a9a9ad5c78d165ca1e208bff40ed767f05": {
+    "verdict": "SUPPORTED",
+    "reason": "Leading student labs on linked lists, trees, graphs, and hashing supports the claim."
+  },
+  "f02c96f4f0bf655eaf964b02ab31564ec0c92eda1fd2b66d7c4448c76d09cc90": {
+    "verdict": "SUPPORTED",
+    "reason": "All five listed languages appear in the verified skills."
+  },
+  "f209fbe0dbefe0db4ccccac2c220e39ca86b063df8dc6944f86ebf06e6c3be81": {
+    "verdict": "SUPPORTED",
+    "reason": "The verified GPA is 3.6 on a 4.0 scale."
+  },
+  "f2aaa163386bf836f27c84dfcc557f8310d43df0a3222c9a16be7ab70fd70616": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm implementation of leader election and log replication for a five-node Raft cluster."
+  },
+  "f2f7e370853d798390c6618e68e130174f16f8035f0c8ab06b6db0da25a650b4": {
+    "verdict": "PARTIAL",
+    "reason": "The facts confirm the 85 tests and the coverage increase from 52% to 81%, but do not establish that the tests caused the increase."
+  },
+  "f3f6dffd550706a80b196bd161a73799bb78e3f9efd1c92915aaf7e15db6f493": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm CampusEats was a food truck locator project the candidate worked on in Spring 2026."
+  },
+  "f5bab004b0b869efff0a65debdcdae6653492f5e1ab3e20f6182cbbb9de3faa6": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm that line coverage rose from 52% to 81%."
+  },
+  "f91daed5d83c5dd08f560976cc3fffdbd544620f27aac34e4d8f12fa67739356": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the Data Structures teaching assistant role and that Avery led student labs on all four topics."
+  },
+  "fa1a8d4bfce0a32cdc209f4a256391e9fa6551aeb71b70b89d3742d9653fbf78": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts list all four topics as part of the labs."
+  },
+  "fa7ecb9448eabd387cc1c0feb95c450ec757aa5361f08caddebe7d49a223fadf": {
+    "verdict": "PARTIAL",
+    "reason": "The facts confirm the query rewrites and the dashboard speedup, but do not link the two."
+  },
+  "feaf26a67322bbadbf864268e0b489b1f72440d470ca15270549f61ba23b59a9": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm Avery wrote the autograder and that 240 students used it per semester."
+  },
+  "feed02e8e6fbac94cb74aa60c610111c947b4d5f8bde71d3a26bb06675dda44e": {
+    "verdict": "SUPPORTED",
+    "reason": "The facts confirm the SQL and Python rewrite and the runtime reduction from 40 to 12 minutes for that same job."
+  },
+  "fef2c78c86eaec0ef74e25dc40b0f29203463685daca162f1456db3489769013": {
+    "verdict": "PARTIAL",
+    "reason": "The facts confirm both the rewrites and the load-time change, but do not establish that the rewrites caused it."
+  },
+  "ff4b2fbcaf39ce93b94c489756dfd487321a09e5559981687aa0b0df7b82c346": {
+    "verdict": "PARTIAL",
+    "reason": "The facts do not establish that the queries ran faster or that the rewrites caused the dashboard speedup."
+  },
+  "ff5a8b4e279e1a7d14884bf84029da09a678ecf0d60c5aac256fc682c5cf11a2": {
+    "verdict": "SUPPORTED",
+    "reason": "F05 confirms the university, Computer Science studies, and expected graduation in May 2027; the rest expresses interest."
+  }
+}

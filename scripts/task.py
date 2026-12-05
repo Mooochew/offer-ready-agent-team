@@ -347,6 +347,12 @@ def set_status(slug: str, task_id: str, new_status: str, note: str | None = None
     elif new_status == "todo":
         task.meta["started"] = None
         task.meta["finished"] = None
+
+    # A blocked or cancelled task closes its track, and summary.md lists this reason as a known issue.
+    if new_status in ("blocked", "cancelled"):
+        task.meta["stop_reason"] = note or ""
+    else:
+        task.meta.pop("stop_reason", None)
     write_task(task)
     suffix = f" ({note})" if note else ""
     common.append_log(slug, f"{task_id} {task.role}: {old_status} -> {new_status}{suffix}")

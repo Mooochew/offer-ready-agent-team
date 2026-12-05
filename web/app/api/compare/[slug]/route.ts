@@ -1,10 +1,10 @@
 import { promises as fs } from "node:fs";
 import type { NextRequest } from "next/server";
 
-import { EVAL_FILES, jobExists, nowIso, readCompare, resolveHumanAnswers, writeEvalJson } from "@/lib/compare";
+import { jobExists, readCompare } from "@/lib/compare";
 import { errorResponse, json, readJsonBody } from "@/lib/http";
 import { PathError, assertSlug, evalDir, resolveInside } from "@/lib/paths";
-import { runScript, startOp } from "@/lib/py";
+import { startOp } from "@/lib/py";
 
 export const dynamic = "force-dynamic";
 
@@ -52,23 +52,7 @@ async function startBaseline(slug: string, body: Record<string, unknown>): Promi
   return json({ op });
 }
 
-async function saveHumanCheck(slug: string, body: Record<string, unknown>): Promise<Response> {
-  const answers = await resolveHumanAnswers(slug, body.answers);
-  await writeEvalJson(slug, EVAL_FILES.humanCheck, { saved_at: nowIso(), answers, agreement: null });
-
-  const result = await runScript("eval/sample_claims.py", ["--job", slug, "--agreement"], 120_000);
-  const data = await readCompare(slug);
-  if (result.code !== 0) {
-    const detail = (result.stderr || result.stdout).trim().split("\n").slice(-3).join(" ");
-    return json({ ok: true, saved: Object.keys(answers).length, agreementError: detail || `exit ${result.code}`, humanCheck: data.humanCheck });
-  }
-  return json({ ok: true, saved: Object.keys(answers).length, humanCheck: data.humanCheck });
-}
-
-/**
- * Actions: baseline {backend, n}, evaluate, judge, sample (background ops; returns {op}),
- * human_check {answers} (saves human_check.json, then computes agreement with each judge).
- */
+/** Actions: baseline {backend, n}, evaluate, judge (background ops; returns {op}). */
 export async function POST(request: NextRequest, context: RouteContext<"/api/compare/[slug]">) {
   try {
     const { slug } = await context.params;
@@ -83,12 +67,8 @@ export async function POST(request: NextRequest, context: RouteContext<"/api/com
         return json({ op: await startOp("eval/evaluate.py", ["--job", slug]) });
       case "judge":
         return json({ op: await startOp("eval/judge.py", ["--job", slug]) });
-      case "sample":
-        return json({ op: await startOp("eval/sample_claims.py", ["--job", slug]) });
-      case "human_check":
-        return await saveHumanCheck(slug, body);
       default:
-        throw new PathError("action must be baseline, evaluate, judge, sample or human_check");
+        throw new PathError("action must be baseline, evaluate or judge");
     }
   } catch (error) {
     return errorResponse(error);

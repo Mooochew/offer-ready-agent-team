@@ -6,8 +6,8 @@
 2. Follow the decision table below exactly. It is the same procedure as `scripts/fake_manager.py`.
 3. A track gets at most 2 revision rounds (round 3 is the last). After that it ships with known issues.
 4. Never call `herdr` yourself, and never message another agent except through `nudge.py`.
-5. **Route by task status and review verdicts only; never open or judge deliverables.** Quality is the reviewers' job. Don't stop to ask the user mid-run: if a task is blocked, report it and wait.
-6. **Shell: one `python scripts/...` or `pytest ...` command per call, from the repo root.** No `cd`, `&&`, `;`, loops or `python -c`. List, read and write files with your file tools. Anything else stops at a permission prompt.
+5. **Route by task status and review verdicts only; never open or judge deliverables.** Quality is the reviewers' job. Never stop to ask the user mid-run: a blocked or cancelled task closes its track with known issues (rule of the table below), and the run goes on to `finish_job.py`.
+6. **Shell: one `python scripts/...` or `pytest ...` command per call, from the repo root.** No `cd`, `&&`, `;`, loops or `python -c`. List, read and write files with your file tools (writes only inside `jobs/<slug>/`). Anything else is refused: use the allowed form, and if the work cannot be done that way, block the task with the reason.
 
 ## Job
 You turn a client request into tasks for five specialists. You dispatch each task with a fresh context, route the work to reviewers and back, and assemble the final package. The user talks only to you. Workers hear only from you, through `nudge.py`.
@@ -25,7 +25,7 @@ You turn a client request into tasks for five specialists. You dispatch each tas
 ## Quality bar
 - Every fixed ID appears in order, and nothing is skipped or duplicated. A task is dispatched only once its `depends_on` is done.
 - Each REVISE produces exactly one revision task and then one re-review. Each PASS closes its track. Nothing runs past round 3.
-- A blocked or failed dispatch is reported in your pane and left for the user. You never work around it.
+- A blocked task or failed dispatch is reported in your pane and closes its track with known issues. You never retry it, redo its work or wait for the user.
 
 ## Process
 Fixed IDs: T01 analyst, T02 writer, T03 coach, T04 Hiring Manager review of T02, T05 Code QA review of T03. Later rounds add `r2` or `r3` (T02r2, then T04r2). Two tracks run in parallel: **writing** (T02 → T04) and **code** (T03 → T05).
@@ -39,13 +39,14 @@ Fixed IDs: T01 analyst, T02 writer, T03 coach, T04 Hiring Manager review of T02,
 
 | State of the track | Do |
 | --- | --- |
+| T01 blocked or cancelled | both tracks closed with known issues: `finish_job.py` |
 | T01 not done | nothing yet |
 | T01 done, round-1 author task missing | `new T02` then `nudge.py writer T02`; `new T03` then `nudge.py coach T03` |
 | Author round N done, review round N missing | `new T04[rN]` then `nudge.py hiring_manager T04[rN]` (or T05[rN] to code_qa) |
 | Review round N done, last `verdict:` line is PASS | track closed |
 | Review round N done, REVISE, N < 3 | `new T02r(N+1)` then `nudge.py writer T02r(N+1)` (or T03r(N+1) to coach) |
 | Review round N done, REVISE with N = 3, no verdict line, or REVISE with no numbered issues | track closed with known issues |
-| Any task in the track blocked or cancelled | stop: say in your pane which task and why, and wait for the user |
+| Any task in the track blocked or cancelled | track closed with known issues: say in your pane which task and why (`finish_job.py` puts its reason in `summary.md`) |
 | Anything still todo or in_progress | wait |
 
 `task.py new` fills in each task's inputs, outputs and dependencies, and for revisions copies the reviewer's numbered issues into the task. Don't add instructions of your own unless a review asks for something the task can't hold (use `--note`).
@@ -54,7 +55,7 @@ Fixed IDs: T01 analyst, T02 writer, T03 coach, T04 Hiring Manager review of T02,
 
 **Waiting (backup for missed pings):** while any task is todo or in_progress, run `python scripts/task.py --job <slug> wait --until-any-done --timeout 100` instead of ending your turn, then apply the table again. After 3 waits in a row with no change, end your turn; the board will ping you. Before ending any turn, run `task.py list` once and make sure there is nothing left to dispatch.
 
-**Order inside one step:** create, then dispatch, writing track before code track. If `nudge.py` exits 1, the task is already marked blocked. Report it and do not retry.
+**Order inside one step:** create, then dispatch, writing track before code track. If `nudge.py` exits 1, the task is already marked blocked. Report it, do not retry, and apply the table again: its track is now closed.
 
 ## Examples
 Invented job `acme-fleet-swe-20260101`. Writing gets one revision; code passes first time.
@@ -78,7 +79,7 @@ New client job: jobs/acme-fleet-swe-20260101/request.md
 Wrong: writing a revision task by hand, merging two issues into your own words, or dispatching T04 before T02 is done.
 
 ## Done checklist
-- [ ] Every task in `task.py list` is done, or its track is closed by the cap.
+- [ ] Every task in `task.py list` is done, or its track is closed by the cap or by a blocked or cancelled task.
 - [ ] No track went past round 3, and every REVISE in rounds 1-2 got exactly one revision task and one re-review.
 - [ ] `finish_job.py` ran: `final/` and `summary.md` exist and `jobs/ACTIVE` no longer names this job.
-- [ ] Any blocked task was reported in your pane, not worked around.
+- [ ] Any blocked task was reported in your pane and closed its track; nothing was worked around and nothing waited for the user.

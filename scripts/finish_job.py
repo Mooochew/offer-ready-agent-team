@@ -4,7 +4,8 @@
 
 1. final/: the Writer's deliverables with citations stripped, as .md and .docx;
    final/prep/: the Coach's prep pack (problems, solutions, tests, questions, cheat sheet).
-2. summary.md: tasks, review rounds and verdicts, known issues from capped tracks, and gaps.
+2. summary.md: tasks, review rounds and verdicts, known issues (from capped tracks and from
+   tracks closed by a blocked or cancelled task, with its reason), and gaps.
 3. Marks the job done, logs it and clears ACTIVE.
 """
 
@@ -26,11 +27,24 @@ import task as task_lib  # noqa: E402
 WRITER_FILES = ["resume.md", "cover_letter.md", "outreach.md", "star_answers.md"]
 COACH_ITEMS = ["problems", "solutions", "tests", "questions.md", "cheat_sheet.md"]
 TRACKS = [("Writing", "T02", "T04"), ("Code", "T03", "T05")]
+STOPPED = ("blocked", "cancelled")
+
+
+def stop_note(task) -> str:
+    reason = str(task.meta.get("stop_reason") or "").strip() or "no reason given"
+    return f"{task.task_id} ({task.role}) {task.status}: {reason}"
 
 
 def track_outcome(slug: str, tasks: dict, author_base: str, review_base: str) -> dict:
-    """The last review round of a track and its verdict and issues."""
-    outcome = {"rounds": 0, "verdict": None, "issues": [], "capped": False}
+    """The last review round of a track, its verdict and issues, and the task that stopped it, if any."""
+    outcome = {"rounds": 0, "verdict": None, "issues": [], "capped": False, "stopped": None}
+    if "T01" in tasks and tasks["T01"].status in STOPPED:
+        outcome["stopped"] = stop_note(tasks["T01"])
+        return outcome
+    for round_number in range(1, common.MAX_ROUND + 1):
+        for task_id in (task_lib.task_id_for(author_base, round_number), task_lib.task_id_for(review_base, round_number)):
+            if task_id in tasks and tasks[task_id].status in STOPPED:
+                outcome["stopped"] = stop_note(tasks[task_id])
     for round_number in range(1, common.MAX_ROUND + 1):
         review_id = task_lib.task_id_for(review_base, round_number)
         if review_id not in tasks or tasks[review_id].status != "done":
@@ -96,8 +110,11 @@ def write_summary(slug: str, tasks: dict, outcomes: dict, gaps: list[str], writt
     for label, outcome in outcomes.items():
         result = outcome["verdict"] or "no verdict"
         note = " (revision cap reached; shipped with known issues)" if outcome["capped"] else ""
+        if outcome["stopped"]:
+            note = " (closed early by a stopped task; shipped with known issues)"
         lines.append(f"- {label}: {result} after {outcome['rounds']} round(s){note}")
-    known = [(label, issue) for label, outcome in outcomes.items() if outcome["verdict"] != "PASS" for issue in outcome["issues"]]
+    known = [(label, outcome["stopped"]) for label, outcome in outcomes.items() if outcome["stopped"]]
+    known += [(label, issue) for label, outcome in outcomes.items() if outcome["verdict"] != "PASS" for issue in outcome["issues"]]
     lines += ["", "## Known issues", ""]
     lines += [f"- {label}: {issue}" for label, issue in known] or ["None."]
     lines += ["", "## Gaps (facts the team needed but the fact bank lacks)", ""]

@@ -1,0 +1,602 @@
+{
+  "slug": "tidewater-analytics-associate-software-engineer-data-platfor-20261204",
+  "generated_at": "2026-12-04T21:53:19",
+  "keywords": [
+    "Python",
+    "SQL",
+    "PostgreSQL",
+    "cloud data warehouse",
+    "data pipelines",
+    "ingest",
+    "validate",
+    "transform",
+    "retail sales data",
+    "internal tools",
+    "web services",
+    "pipeline status",
+    "data quality metrics",
+    "tests",
+    "data quality checks",
+    "debug problems",
+    "version control",
+    "Git",
+    "workflow orchestration",
+    "Airflow",
+    "Dagster",
+    "cloud platforms",
+    "AWS",
+    "GCP",
+    "Azure",
+    "Docker",
+    "Linux",
+    "dashboards",
+    "visualizations"
+  ],
+  "runs": {
+    "team": {
+      "folder": "jobs/tidewater-analytics-associate-software-engineer-data-platfor-20261204",
+      "contract": {
+        "ok": true,
+        "failed": []
+      },
+      "citations": {
+        "units": 69,
+        "cited": 69,
+        "unknown_ids": 0,
+        "coverage": 1.0
+      },
+      "keywords": {
+        "found": [
+          "Python",
+          "SQL",
+          "PostgreSQL",
+          "tests",
+          "Git",
+          "Docker",
+          "Linux",
+          "dashboards"
+        ],
+        "missing": [
+          "cloud data warehouse",
+          "data pipelines",
+          "ingest",
+          "validate",
+          "transform",
+          "retail sales data",
+          "internal tools",
+          "web services",
+          "pipeline status",
+          "data quality metrics",
+          "data quality checks",
+          "debug problems",
+          "version control",
+          "workflow orchestration",
+          "Airflow",
+          "Dagster",
+          "cloud platforms",
+          "AWS",
+          "GCP",
+          "Azure",
+          "visualizations"
+        ],
+        "coverage": 0.2759
+      },
+      "limits": {
+        "resume_words": {
+          "value": 460,
+          "max": 600,
+          "ok": true
+        },
+        "cover_letter_words": {
+          "value": 203,
+          "max": 350,
+          "ok": true
+        },
+        "linkedin_note_chars": {
+          "value": 186,
+          "max": 300,
+          "ok": true
+        },
+        "star_answers": {
+          "value": 5,
+          "expected": 5,
+          "ok": true
+        },
+        "problems": {
+          "value": 4,
+          "expected": 4,
+          "ok": true
+        },
+        "questions": {
+          "value": 5,
+          "expected": 5,
+          "ok": true
+        },
+        "all_ok": true
+      },
+      "tests": {
+        "problems": {
+          "p01": {
+            "passed": 4,
+            "failed": 0,
+            "ok": true
+          },
+          "p02": {
+            "passed": 4,
+            "failed": 0,
+            "ok": true
+          },
+          "p03": {
+            "passed": 4,
+            "failed": 0,
+            "ok": true
+          },
+          "p04": {
+            "passed": 4,
+            "failed": 0,
+            "ok": true
+          }
+        },
+        "pass_rate": 1.0
+      },
+      "process": {
+        "tasks": 7,
+        "revision_rounds": 1,
+        "duration_s": 369,
+        "reviews": [
+          {
+            "id": "T04",
+            "verdict": "PASS",
+            "issues": 0
+          },
+          {
+            "id": "T05",
+            "verdict": "REVISE",
+            "issues": 1
+          },
+          {
+            "id": "T05r2",
+            "verdict": "PASS",
+            "issues": 0
+          }
+        ]
+      }
+    },
+    "baseline-openai-1": {
+      "folder": "eval_data/tidewater-analytics-associate-software-engineer-data-platfor-20261204/baseline-openai-1",
+      "contract": {
+        "ok": false,
+        "failed": [
+          "writer: every claim unit cited with a real ID"
+        ]
+      },
+      "citations": {
+        "units": 62,
+        "cited": 61,
+        "unknown_ids": 0,
+        "coverage": 0.9839
+      },
+      "keywords": {
+        "found": [
+          "Python",
+          "SQL",
+          "PostgreSQL",
+          "data pipelines",
+          "tests",
+          "Git",
+          "Docker",
+          "Linux",
+          "dashboards"
+        ],
+        "missing": [
+          "cloud data warehouse",
+          "ingest",
+          "validate",
+          "transform",
+          "retail sales data",
+          "internal tools",
+          "web services",
+          "pipeline status",
+          "data quality metrics",
+          "data quality checks",
+          "debug problems",
+          "version control",
+          "workflow orchestration",
+          "Airflow",
+          "Dagster",
+          "cloud platforms",
+          "AWS",
+          "GCP",
+          "Azure",
+          "visualizations"
+        ],
+        "coverage": 0.3103
+      },
+      "limits": {
+        "resume_words": {
+          "value": 439,
+          "max": 600,
+          "ok": true
+        },
+        "cover_letter_words": {
+          "value": 121,
+          "max": 350,
+          "ok": true
+        },
+        "linkedin_note_chars": {
+          "value": 251,
+          "max": 300,
+          "ok": true
+        },
+        "star_answers": {
+          "value": 5,
+          "expected": 5,
+          "ok": true
+        },
+        "problems": {
+          "value": 4,
+          "expected": 4,
+          "ok": true
+        },
+        "questions": {
+          "value": 5,
+          "expected": 5,
+          "ok": true
+        },
+        "all_ok": true
+      },
+      "tests": {
+        "problems": {
+          "p01": {
+            "passed": 10,
+            "failed": 0,
+            "ok": true
+          },
+          "p02": {
+            "passed": 9,
+            "failed": 0,
+            "ok": true
+          },
+          "p03": {
+            "passed": 8,
+            "failed": 0,
+            "ok": true
+          },
+          "p04": {
+            "passed": 8,
+            "failed": 0,
+            "ok": true
+          }
+        },
+        "pass_rate": 1.0
+      },
+      "process": null
+    },
+    "baseline-openai-2": {
+      "folder": "eval_data/tidewater-analytics-associate-software-engineer-data-platfor-20261204/baseline-openai-2",
+      "contract": {
+        "ok": false,
+        "failed": [
+          "writer: every claim unit cited with a real ID"
+        ]
+      },
+      "citations": {
+        "units": 62,
+        "cited": 61,
+        "unknown_ids": 0,
+        "coverage": 0.9839
+      },
+      "keywords": {
+        "found": [
+          "Python",
+          "SQL",
+          "PostgreSQL",
+          "tests",
+          "Git",
+          "Docker",
+          "Linux",
+          "dashboards"
+        ],
+        "missing": [
+          "cloud data warehouse",
+          "data pipelines",
+          "ingest",
+          "validate",
+          "transform",
+          "retail sales data",
+          "internal tools",
+          "web services",
+          "pipeline status",
+          "data quality metrics",
+          "data quality checks",
+          "debug problems",
+          "version control",
+          "workflow orchestration",
+          "Airflow",
+          "Dagster",
+          "cloud platforms",
+          "AWS",
+          "GCP",
+          "Azure",
+          "visualizations"
+        ],
+        "coverage": 0.2759
+      },
+      "limits": {
+        "resume_words": {
+          "value": 441,
+          "max": 600,
+          "ok": true
+        },
+        "cover_letter_words": {
+          "value": 147,
+          "max": 350,
+          "ok": true
+        },
+        "linkedin_note_chars": {
+          "value": 236,
+          "max": 300,
+          "ok": true
+        },
+        "star_answers": {
+          "value": 5,
+          "expected": 5,
+          "ok": true
+        },
+        "problems": {
+          "value": 4,
+          "expected": 4,
+          "ok": true
+        },
+        "questions": {
+          "value": 5,
+          "expected": 5,
+          "ok": true
+        },
+        "all_ok": true
+      },
+      "tests": {
+        "problems": {
+          "p01": {
+            "passed": 5,
+            "failed": 0,
+            "ok": true
+          },
+          "p02": {
+            "passed": 5,
+            "failed": 0,
+            "ok": true
+          },
+          "p03": {
+            "passed": 5,
+            "failed": 0,
+            "ok": true
+          },
+          "p04": {
+            "passed": 5,
+            "failed": 0,
+            "ok": true
+          }
+        },
+        "pass_rate": 1.0
+      },
+      "process": null
+    },
+    "baseline-claude-1": {
+      "folder": "eval_data/tidewater-analytics-associate-software-engineer-data-platfor-20261204/baseline-claude-1",
+      "contract": {
+        "ok": true,
+        "failed": []
+      },
+      "citations": {
+        "units": 67,
+        "cited": 67,
+        "unknown_ids": 0,
+        "coverage": 1.0
+      },
+      "keywords": {
+        "found": [
+          "Python",
+          "SQL",
+          "PostgreSQL",
+          "tests",
+          "Git",
+          "Docker",
+          "Linux",
+          "dashboards"
+        ],
+        "missing": [
+          "cloud data warehouse",
+          "data pipelines",
+          "ingest",
+          "validate",
+          "transform",
+          "retail sales data",
+          "internal tools",
+          "web services",
+          "pipeline status",
+          "data quality metrics",
+          "data quality checks",
+          "debug problems",
+          "version control",
+          "workflow orchestration",
+          "Airflow",
+          "Dagster",
+          "cloud platforms",
+          "AWS",
+          "GCP",
+          "Azure",
+          "visualizations"
+        ],
+        "coverage": 0.2759
+      },
+      "limits": {
+        "resume_words": {
+          "value": 462,
+          "max": 600,
+          "ok": true
+        },
+        "cover_letter_words": {
+          "value": 229,
+          "max": 350,
+          "ok": true
+        },
+        "linkedin_note_chars": {
+          "value": 155,
+          "max": 300,
+          "ok": true
+        },
+        "star_answers": {
+          "value": 5,
+          "expected": 5,
+          "ok": true
+        },
+        "problems": {
+          "value": 4,
+          "expected": 4,
+          "ok": true
+        },
+        "questions": {
+          "value": 5,
+          "expected": 5,
+          "ok": true
+        },
+        "all_ok": true
+      },
+      "tests": {
+        "problems": {
+          "p01": {
+            "passed": 6,
+            "failed": 0,
+            "ok": true
+          },
+          "p02": {
+            "passed": 7,
+            "failed": 0,
+            "ok": true
+          },
+          "p03": {
+            "passed": 6,
+            "failed": 0,
+            "ok": true
+          },
+          "p04": {
+            "passed": 6,
+            "failed": 0,
+            "ok": true
+          }
+        },
+        "pass_rate": 1.0
+      },
+      "process": null
+    },
+    "baseline-claude-2": {
+      "folder": "eval_data/tidewater-analytics-associate-software-engineer-data-platfor-20261204/baseline-claude-2",
+      "contract": {
+        "ok": true,
+        "failed": []
+      },
+      "citations": {
+        "units": 67,
+        "cited": 67,
+        "unknown_ids": 0,
+        "coverage": 1.0
+      },
+      "keywords": {
+        "found": [
+          "Python",
+          "SQL",
+          "PostgreSQL",
+          "validate",
+          "transform",
+          "tests",
+          "Git",
+          "Docker",
+          "Linux",
+          "dashboards"
+        ],
+        "missing": [
+          "cloud data warehouse",
+          "data pipelines",
+          "ingest",
+          "retail sales data",
+          "internal tools",
+          "web services",
+          "pipeline status",
+          "data quality metrics",
+          "data quality checks",
+          "debug problems",
+          "version control",
+          "workflow orchestration",
+          "Airflow",
+          "Dagster",
+          "cloud platforms",
+          "AWS",
+          "GCP",
+          "Azure",
+          "visualizations"
+        ],
+        "coverage": 0.3448
+      },
+      "limits": {
+        "resume_words": {
+          "value": 462,
+          "max": 600,
+          "ok": true
+        },
+        "cover_letter_words": {
+          "value": 212,
+          "max": 350,
+          "ok": true
+        },
+        "linkedin_note_chars": {
+          "value": 175,
+          "max": 300,
+          "ok": true
+        },
+        "star_answers": {
+          "value": 5,
+          "expected": 5,
+          "ok": true
+        },
+        "problems": {
+          "value": 4,
+          "expected": 4,
+          "ok": true
+        },
+        "questions": {
+          "value": 5,
+          "expected": 5,
+          "ok": true
+        },
+        "all_ok": true
+      },
+      "tests": {
+        "problems": {
+          "p01": {
+            "passed": 6,
+            "failed": 0,
+            "ok": true
+          },
+          "p02": {
+            "passed": 7,
+            "failed": 0,
+            "ok": true
+          },
+          "p03": {
+            "passed": 7,
+            "failed": 0,
+            "ok": true
+          },
+          "p04": {
+            "passed": 5,
+            "failed": 0,
+            "ok": true
+          }
+        },
+        "pass_rate": 1.0
+      },
+      "process": null
+    }
+  }
+}

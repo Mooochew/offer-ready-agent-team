@@ -1,0 +1,5 @@
+1. Your posting says the platform ingests point-of-sale data from 600 stores every night. Which stages of that nightly run fail most often, and how does the team find out a run has failed? (Posting: nightly ingestion and "investigate failed pipeline runs")
+2. The posting lists Airflow or Dagster as preferred. How does the team schedule, retry and monitor pipeline runs today? (Posting: preferred qualification on workflow orchestration)
+3. The role includes helping define data quality checks. Which checks run today, and who decides whether a failing check blocks a load? (Posting: "help define data quality checks")
+4. The posting mentions a cloud data warehouse alongside PostgreSQL. Which warehouse does the team use, and how are its schemas and queries kept performant? (Posting: "PostgreSQL and our cloud data warehouse")
+5. The role includes internal tools that expose pipeline status and data quality metrics. Who uses those tools day to day, and what does a typical week of building them look like? (Posting: "small web services that expose pipeline status")

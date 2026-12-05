@@ -25,11 +25,10 @@ JUDGES = {
 }
 RUBRIC = {"mean": {"team": {"tailoring": 4.5, "specificity": 4.0, "tone": 4.0, "prep_usefulness": 5.0},
                    "baseline-openai-1": {"tailoring": 3.0, "specificity": 3.0, "tone": 4.0, "prep_usefulness": 3.0}}}
-HUMAN = {"agreement": {"openai": {"compared": 20, "agree": 18, "rate": 0.9}, "claude": {"compared": 0, "agree": 0, "rate": None}}}
 
 
 def test_table_has_every_run_and_metric():
-    table = results_table.render(METRICS, JUDGES, RUBRIC, HUMAN)
+    table = results_table.render(METRICS, JUDGES, RUBRIC)
     lines = table.splitlines()
 
     assert lines[0] == "| Metric | Team | Baseline OpenAI #1 |"
@@ -39,11 +38,6 @@ def test_table_has_every_run_and_metric():
     assert "| Contract followed (files, counts, limits) | yes | no |" in lines
     assert "| Rubric: prep usefulness (1-5, blind) | 5.0 | 3.0 |" in lines
     assert "| Revision rounds | 2 | - |" in lines and "| Wall-clock time | 30 min | - |" in lines
-    assert "OpenAI judge 90% (18/20); Claude judge n/a (0/0)" in table
-
-
-def test_no_human_check_yet():
-    assert "Human check: not done yet." in results_table.render(METRICS, {}, None, None)
 
 
 def test_cli_prints_table_and_refuses_without_metrics(sandbox):

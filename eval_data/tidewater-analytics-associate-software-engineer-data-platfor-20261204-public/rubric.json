@@ -1,0 +1,172 @@
+{
+  "model": "gpt-6.2-sol",
+  "generated_at": "2026-12-04T21:57:54",
+  "criteria": [
+    "tailoring",
+    "specificity",
+    "tone",
+    "prep_usefulness"
+  ],
+  "pairs": [
+    {
+      "baseline": "baseline-openai-1",
+      "labels": {
+        "A": {
+          "tailoring": 4,
+          "specificity": 4,
+          "tone": 3,
+          "prep_usefulness": 3
+        },
+        "B": {
+          "tailoring": 4,
+          "specificity": 4,
+          "tone": 4,
+          "prep_usefulness": 3
+        }
+      },
+      "scores": {
+        "team": {
+          "tailoring": 4,
+          "specificity": 4,
+          "tone": 3,
+          "prep_usefulness": 3
+        },
+        "baseline-openai-1": {
+          "tailoring": 4,
+          "specificity": 4,
+          "tone": 4,
+          "prep_usefulness": 3
+        }
+      },
+      "reason": "Both packs quantify relevant pipeline, SQL, and testing work, but the STAR answers give little detail about how Jordan diagnosed problems or chose fixes; B’s LinkedIn note makes a clearer connection to Tidewater, while A’s outreach mostly restates résumé bullets. A offers more substantial validation"
+    },
+    {
+      "baseline": "baseline-openai-2",
+      "labels": {
+        "A": {
+          "tailoring": 4,
+          "specificity": 4,
+          "tone": 3,
+          "prep_usefulness": 3
+        },
+        "B": {
+          "tailoring": 4,
+          "specificity": 4,
+          "tone": 3,
+          "prep_usefulness": 3
+        }
+      },
+      "scores": {
+        "baseline-openai-2": {
+          "tailoring": 4,
+          "specificity": 4,
+          "tone": 3,
+          "prep_usefulness": 3
+        },
+        "team": {
+          "tailoring": 4,
+          "specificity": 4,
+          "tone": 3,
+          "prep_usefulness": 3
+        }
+      },
+      "reason": "Both packs target the role with quantified Python, PostgreSQL, and testing evidence, but their cover letters mostly repeat the résumé; A’s LinkedIn note names the role and gives the recipient a reason to connect, while B’s reads like a résumé excerpt. A’s cheat sheet is stronger on SQL and debugging"
+    },
+    {
+      "baseline": "baseline-claude-1",
+      "labels": {
+        "A": {
+          "tailoring": 4,
+          "specificity": 4,
+          "tone": 3,
+          "prep_usefulness": 3
+        },
+        "B": {
+          "tailoring": 4,
+          "specificity": 4,
+          "tone": 3,
+          "prep_usefulness": 3
+        }
+      },
+      "scores": {
+        "team": {
+          "tailoring": 4,
+          "specificity": 4,
+          "tone": 3,
+          "prep_usefulness": 3
+        },
+        "baseline-claude-1": {
+          "tailoring": 4,
+          "specificity": 4,
+          "tone": 3,
+          "prep_usefulness": 3
+        }
+      },
+      "reason": "A’s retail validation and pipeline-status exercises mirror the job more closely, while B adds useful join practice and sharper questions about retries and what blocks a load. Both packs quantify the candidate’s experience well, but the outreach reads like résumé excerpts, the STAR answers rarely exp"
+    },
+    {
+      "baseline": "baseline-claude-2",
+      "labels": {
+        "A": {
+          "tailoring": 4,
+          "specificity": 4,
+          "tone": 4,
+          "prep_usefulness": 3
+        },
+        "B": {
+          "tailoring": 4,
+          "specificity": 4,
+          "tone": 4,
+          "prep_usefulness": 3
+        }
+      },
+      "scores": {
+        "baseline-claude-2": {
+          "tailoring": 4,
+          "specificity": 4,
+          "tone": 4,
+          "prep_usefulness": 3
+        },
+        "team": {
+          "tailoring": 4,
+          "specificity": 4,
+          "tone": 4,
+          "prep_usefulness": 3
+        }
+      },
+      "reason": "Both packs use strong, quantified evidence for the role; B leads with more relevant pipeline work and offers more realistic Python exercises, while A’s LinkedIn outreach more clearly names the role and asks to connect. Both prep sets ask thoughtful questions, but neither provides hands-on SQL practi"
+    }
+  ],
+  "mean": {
+    "team": {
+      "tailoring": 4.0,
+      "specificity": 4.0,
+      "tone": 3.25,
+      "prep_usefulness": 3.0
+    },
+    "baseline-openai-1": {
+      "tailoring": 4.0,
+      "specificity": 4.0,
+      "tone": 4.0,
+      "prep_usefulness": 3.0
+    },
+    "baseline-openai-2": {
+      "tailoring": 4.0,
+      "specificity": 4.0,
+      "tone": 3.0,
+      "prep_usefulness": 3.0
+    },
+    "baseline-claude-1": {
+      "tailoring": 4.0,
+      "specificity": 4.0,
+      "tone": 3.0,
+      "prep_usefulness": 3.0
+    },
+    "baseline-claude-2": {
+      "tailoring": 4.0,
+      "specificity": 4.0,
+      "tone": 4.0,
+      "prep_usefulness": 3.0
+    }
+  }
+}

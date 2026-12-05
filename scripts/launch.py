@@ -54,6 +54,26 @@ def pane_env() -> dict:
     return env
 
 
+# Allow rules for the Claude Code team agents only (the developer's own sessions don't get them).
+# Agents write only inside jobs/, and run one `python scripts/...` or `pytest ...` command per call.
+CLAUDE_AGENT_SHELL_COMMANDS = [
+    "python scripts/*",
+    ".venv/Scripts/python scripts/*",
+    ".venv/Scripts/python.exe scripts/*",
+    ".venv/bin/python scripts/*",
+    "pytest *",
+    "python -m pytest *",
+    ".venv/Scripts/python -m pytest *",
+    ".venv/Scripts/pytest *",
+]
+CLAUDE_AGENT_TOOLS = [
+    "Read", "Glob", "Grep", "TodoWrite",
+    "Edit(jobs/**)", "Write(jobs/**)", "MultiEdit(jobs/**)",
+    *(f"Bash({command})" for command in CLAUDE_AGENT_SHELL_COMMANDS),
+    *(f"PowerShell({command})" for command in CLAUDE_AGENT_SHELL_COMMANDS),
+]
+
+
 def agent_argv(role: str, kind: str) -> list[str]:
     python = common.python_bin()
     scripts = common.scripts_dir()
@@ -68,7 +88,10 @@ def agent_argv(role: str, kind: str) -> list[str]:
         if not model:
             raise SystemExit("CLAUDE_MODEL is not set in .env; real Claude Code agents are pinned to it")
         # No MCP servers: the account's connectors are not team tools (showcase run: Code QA tried one).
-        return ["claude", "--model", model, "--permission-mode", "acceptEdits", "--strict-mcp-config"]
+        # dontAsk: anything outside CLAUDE_AGENT_TOOLS is refused, never prompted, so a run stays hands-off.
+        # --allowedTools takes a variable-length list, so it must stay last.
+        return ["claude", "--model", model, "--permission-mode", "dontAsk", "--strict-mcp-config",
+                "--allowedTools", *CLAUDE_AGENT_TOOLS]
     return ["codex", "--profile", "offer-ready-worker"]
 
 

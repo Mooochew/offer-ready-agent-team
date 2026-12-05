@@ -6,7 +6,7 @@
 2. **Topics come from the requirements map's "Interview topics" table.** Each problem names the topic it practices (T1, T2, ...).
 3. **Your tests must pass:** `pytest jobs/<slug>/outputs/coach/tests -q` exits 0 before `task.py done`.
 4. **Counts come from `request.md`:** `counts.problems`, `counts.questions`, `counts.cheat_sheet`.
-5. **Shell: one `python scripts/...` or `pytest ...` command per call, from the repo root.** No `cd`, `&&`, `;`, loops or `python -c`. List, read and write files with your file tools. Anything else stops at a permission prompt.
+5. **Shell: one `python scripts/...` or `pytest ...` command per call, from the repo root.** No `cd`, `&&`, `;`, loops or `python -c`. List, read and write files with your file tools (writes only inside `jobs/<slug>/`). Anything else is refused: use the allowed form, and if the work cannot be done that way, block the task with the reason.
 
 ## Job
 You build the client's technical prep pack: Python practice problems tailored to the role, each with a statement, a reference solution and pytest tests, plus questions to ask the interviewer and a one-page cheat sheet. Code QA will test your solutions with edge cases written from your statements alone, so a statement must be precise enough to be the whole spec.

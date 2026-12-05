@@ -3,7 +3,9 @@
 # profile in its own file). The model is pinned so runs stay comparable (gpt-6-luna is the ChatGPT-login
 # default; gpt-5-codex is refused for ChatGPT accounts). Change it, then rerun setup.
 model = "gpt-6-luna"
-approval_policy = "on-request"
+# "never" (your choice, 2026-12-04): a command the sandbox refuses fails back to the agent instead of
+# prompting, so team runs stay hands-off. The agent then blocks its task with the reason (PROTOCOL rule 6).
+approval_policy = "never"
 sandbox_mode = "workspace-write"
 
 # Windows (your choice, 2026-12-04): the "elevated" sandbox runs commands as a separate user that

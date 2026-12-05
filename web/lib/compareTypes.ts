@@ -94,13 +94,6 @@ export type Rubric = {
 
 export type Mapping = { seed?: number; pairs: Record<string, { A: string; B: string }> };
 
-/** A human-sample unit as the page sees it: an opaque key instead of the id, so the source stays hidden. */
-export type HumanUnit = { key: string; text: string; facts: { id: string; text: string }[] };
-
-export type Agreement = Partial<Record<JudgeName, { compared: number; agree: number; rate: number | null }>>;
-
-export type HumanCheck = { saved_at?: string; answers: Record<string, Verdict>; agreement: Agreement | null };
-
 export type CompareData = {
   slug: string;
   job: { status: string | null; company: string | null; role: string | null; mode: string | null };
@@ -111,8 +104,6 @@ export type CompareData = {
   judges: Partial<Record<JudgeName, JudgeFile>>;
   rubric: Rubric | null;
   mapping: Mapping | null;
-  humanSample: { seed: number | null; units: HumanUnit[] } | null;
-  humanCheck: HumanCheck | null;
 };
 
 /** The deliverables the side-by-side viewer can open (run-relative). Writer files carry claim units. */
@@ -124,10 +115,6 @@ export const VIEWABLE_FILES = [
   "outputs/coach/questions.md",
   "outputs/coach/cheat_sheet.md",
 ] as const;
-
-export function humanKey(index: number): string {
-  return `u${String(index + 1).padStart(2, "0")}`;
-}
 
 /** A Compare run name: `team` or `baseline-<backend>-<k>` (docs/EVAL_FORMAT.md). */
 export const RUN_NAME_PATTERN = /^(team|baseline-(openai|claude)-([1-9]\d{0,2}))$/;

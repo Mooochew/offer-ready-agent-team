@@ -1,6 +1,6 @@
 # Evaluation file formats (Phase 6)
 
-The contract between `baseline/run_baseline.py`, `eval/evaluate.py`, `eval/judge.py`, `eval/sample_claims.py`, the `/api/compare/[slug]` routes and the Compare page. Change a shape here first, then in every reader.
+The contract between `baseline/run_baseline.py`, `eval/evaluate.py`, `eval/judge.py`, the `/api/compare/[slug]` routes and the Compare page. Change a shape here first, then in every reader.
 
 All files live in `eval_data/<slug>/` (`common.eval_dir(slug)`). All JSON is UTF-8, written with `common.write_json`.
 
@@ -119,26 +119,3 @@ The units judged and sampled are the ones `check_citations.claim_units()` finds 
 ```
 
 The judge sees two packs labeled only A and B (stripped deliverables, writer and coach), the posting, and the anchored criteria. `scores` are de-blinded from `labels` through the mapping. `mean.team` averages the team's scores over all pairs.
-
-## Human check
-
-`eval_data/<slug>/human_sample.json` (written by `eval/sample_claims.py`, fixed seed, 10 units from `team` and 10 from `baseline-openai-1`, shuffled together so the source is hidden):
-
-```json
-{"seed": 6, "units": [{"id": "team/resume.md#3", "text": "...", "facts": [{"id": "F10", "text": "..."}]}]}
-```
-
-`eval_data/<slug>/human_check.json` (saved by the Compare page form):
-
-```json
-{
-  "saved_at": "...",
-  "answers": {"team/resume.md#3": "SUPPORTED"},
-  "agreement": {
-    "openai": {"compared": 20, "agree": 18, "rate": 0.9},
-    "claude": {"compared": 20, "agree": 17, "rate": 0.85}
-  }
-}
-```
-
-Agreement counts a unit when both the human answer and the judge's verdict exist and are real verdicts (not `ERROR`), and agree only on the exact same verdict. `rate` is `null` when `compared` is 0. `eval/sample_claims.py --agreement` computes it, and the page calls that script after saving.

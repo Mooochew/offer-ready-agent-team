@@ -1,0 +1,8 @@
+GAP: Airflow or Dagster workflow orchestration experience (preferred qualification; the role runs data pipelines that an orchestrator would schedule)
+GAP: AWS, GCP or Azure cloud platform experience (preferred qualification; the posting relies on a cloud data warehouse)
+GAP: Cloud data warehouse experience (listed responsibility; the fact bank covers PostgreSQL and SQLite only)
+GAP: Explicit SQL joins and aggregations (required; the fact bank shows indexes and common table expressions but does not name joins or aggregations, and "strong SQL" is a self-assessment with no supporting fact)
+GAP: Retail or point-of-sale data experience (the role ingests nightly sales from 600 stores; the closest fact is warehouse inventory reconciliation [F12])
+GAP: Clear written and verbal communication (required; teaching and runbook facts are evidence, but no fact states communication ability, so no such claim was made)
+GAP: Methodical debugging of problems (required; the fact bank has no debugging-process fact beyond the runbook [F31] and the on-call shadow rotation [F18])
+GAP: Bachelor's degree not yet conferred (required; expected May 2027 [F05], so the letter says expected rather than earned)

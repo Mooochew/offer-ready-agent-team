@@ -1,0 +1,38 @@
+- 2026-12-04T21:39:32 job submitted (origin: ui, mode: full)
+- 2026-12-04T21:39:38 manager reset and nudged
+- 2026-12-04T21:39:42 T01 analyst: created (Map the posting to the fact bank)
+- 2026-12-04T21:40:05 T01 dispatched to analyst
+- 2026-12-04T21:40:11 T01 analyst: todo -> in_progress
+- 2026-12-04T21:41:16 T01 analyst: in_progress -> done
+- 2026-12-04T21:41:18 board pinged manager: [auto] T01 done (analyst)
+- 2026-12-04T21:41:20 T02 writer: created (Write the application materials)
+- 2026-12-04T21:41:23 T02 dispatched to writer
+- 2026-12-04T21:41:23 T03 coach: created (Build the Python interview prep pack)
+- 2026-12-04T21:41:26 T02 writer: todo -> in_progress
+- 2026-12-04T21:41:41 T03 dispatched to coach
+- 2026-12-04T21:41:49 T03 coach: todo -> in_progress
+- 2026-12-04T21:42:45 T02 writer: in_progress -> done
+- 2026-12-04T21:42:47 board pinged manager: [auto] T02 done (writer)
+- 2026-12-04T21:42:47 T04 hiring_manager: created (Review T02 (round 1))
+- 2026-12-04T21:43:05 T04 dispatched to hiring_manager
+- 2026-12-04T21:43:12 T04 hiring_manager: todo -> in_progress
+- 2026-12-04T21:44:05 T03 coach: in_progress -> done
+- 2026-12-04T21:44:06 board pinged manager: [auto] T03 done (coach)
+- 2026-12-04T21:44:06 T05 code_qa: created (Review T03 (round 1))
+- 2026-12-04T21:44:10 T05 dispatched to code_qa
+- 2026-12-04T21:44:12 T05 code_qa: todo -> in_progress
+- 2026-12-04T21:44:33 T04 hiring_manager: in_progress -> done
+- 2026-12-04T21:44:34 board pinged manager: [auto] T04 done (hiring_manager)
+- 2026-12-04T21:45:00 T05 code_qa: in_progress -> done
+- 2026-12-04T21:45:03 board pinged manager: [auto] T05 done (code_qa)
+- 2026-12-04T21:45:03 T03r2 coach: created (Build the Python interview prep pack: revision round 2)
+- 2026-12-04T21:45:20 T03r2 dispatched to coach
+- 2026-12-04T21:45:23 T03r2 coach: todo -> in_progress
+- 2026-12-04T21:45:50 T03r2 coach: in_progress -> done
+- 2026-12-04T21:45:51 board pinged manager: [auto] T03r2 done (coach)
+- 2026-12-04T21:45:53 T05r2 code_qa: created (Review T03r2 (round 2))
+- 2026-12-04T21:45:55 T05r2 dispatched to code_qa
+- 2026-12-04T21:45:58 T05r2 code_qa: todo -> in_progress
+- 2026-12-04T21:46:20 T05r2 code_qa: in_progress -> done
+- 2026-12-04T21:46:20 board pinged manager: [auto] T05r2 done (code_qa)
+- 2026-12-04T21:46:25 job finished: final/ assembled, summary.md written

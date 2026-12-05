@@ -93,7 +93,7 @@ The app's header shows **Team online / offline** from `herdr pane list`: online 
 1. Refuses to run if the panes in `.herdr/panes.json` are still alive, so you never get a duplicate workspace (the close command is confirmed in Phase 0).
 2. `herdr workspace create --cwd <repo> --label offer-ready`, reading `result.root_pane`.
 3. `herdr pane split <id> --direction right|down --no-focus` per pane, reading `result.pane.pane_id`.
-4. Puts `.venv/bin` first on `PATH` in every pane, then starts Claude Code (`claude --model <pinned> --permission-mode acceptEdits`) or Codex (`codex --profile offer-ready-worker`), and `board.py --watch` in the board pane.
+4. Puts `.venv/bin` first on `PATH` in every pane, then starts Claude Code (`claude --model <pinned> --permission-mode dontAsk --strict-mcp-config --allowedTools <agent rules>`; see DEVIATIONS D-10) or Codex (`codex --profile offer-ready-worker`), and `board.py --watch` in the board pane.
 5. Writes `.herdr/panes.json` (`{"manager": "1-1", ...}`). Don't close panes mid-run; if one dies, close the workspace and relaunch.
 
 ## Fresh context for every task
@@ -228,7 +228,7 @@ F08  Co-built IPPS (Inventory Parts Planning System) with one other intern ...
      source: added by you
 ```
 
-**Claim units** use one rule for agents, checker and evaluator: every resume bullet, every cover-letter sentence except greeting and sign-off, every outreach sentence, and every sentence of each STAR answer. Each cites its facts, e.g. `Built ... [F08][F09]`.
+**Claim units** use one rule for agents, checker and evaluator: every resume bullet and resume role heading (`### Title, Employer | Dates`), every cover-letter sentence except greeting and sign-off, every outreach sentence, and every sentence of each STAR answer. Each cites its facts, e.g. `Built ... [F08][F09]`.
 
 - **Agents:** if it's not in the fact bank, don't claim it; log a gap in `changelog.md`. The Job page lists gaps, which tells you what to add to your profile.
 - **`check_citations.py`** (deterministic): every claim unit has a citation and every ID exists. Reviewers run it first.
@@ -300,7 +300,7 @@ Eight phases, about 34 hours over 4-5 sittings; building with Claude Code should
 ### Phase 0: Windows/WSL setup and feasibility spike (about 3 h)
 
 - `wsl --install` (Ubuntu) and Windows Terminal. Inside WSL: Node (nvm), Python 3.11+ with `.venv`, pandoc, git, Herdr, Claude Code, Codex; `printenv OPENAI_API_KEY | codex login --with-api-key`.
-- `config/codex-worker.toml` (profile `offer-ready-worker`: pinned `model`, `approval_policy = "on-request"`, `sandbox_mode = "workspace-write"`) and `scripts/setup.sh`.
+- `config/codex-worker.toml` (profile `offer-ready-worker`: pinned `model`, `approval_policy = "never"` (D-10), `sandbox_mode = "workspace-write"`) and `scripts/setup.sh`.
 - Spike with a Claude pane and a Codex pane: `herdr pane run` a write command into each; send `/clear` and `/new` and wait for idle; find the command that closes a workspace.
 - From a minimal Next.js route handler, run `herdr pane list` and `herdr pane run` through `execFile`, and open `localhost:3000` in your Windows browser.
 

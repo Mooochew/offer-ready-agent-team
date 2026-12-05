@@ -2,8 +2,8 @@
 
   results_table.py --job <slug>      usually the redacted public copy, <slug>-public
 
-Reads eval_data/<slug>/metrics.json (required), judge-openai.json, judge-claude.json, rubric.json
-and human_check.json (each optional: a missing file shows as "n/a"). Columns are the team, then
+Reads eval_data/<slug>/metrics.json (required), judge-openai.json, judge-claude.json and
+rubric.json (each optional: a missing file shows as "n/a"). Columns are the team, then
 every baseline run in metrics.json order; rows follow docs/EVAL_FORMAT.md.
 """
 
@@ -84,20 +84,7 @@ def build_rows(metrics: dict, judges: dict, rubric: dict | None) -> list[tuple[s
     return rows
 
 
-def human_check_line(human_check: dict | None) -> str:
-    agreement = (human_check or {}).get("agreement")
-    if not agreement:
-        return "Human check: not done yet."
-    parts = []
-    for judge in ("openai", "claude"):
-        result = agreement.get(judge) or {}
-        rate = result.get("rate")
-        shown = NOT_AVAILABLE if rate is None else f"{rate * 100:.0f}%"
-        parts.append(f"{'OpenAI' if judge == 'openai' else 'Claude'} judge {shown} ({result.get('agree', 0)}/{result.get('compared', 0)})")
-    return "Human check (20 claim units, source hidden), agreement with my verdicts: " + "; ".join(parts) + "."
-
-
-def render(metrics: dict, judges: dict, rubric: dict | None, human_check: dict | None) -> str:
+def render(metrics: dict, judges: dict, rubric: dict | None) -> str:
     runs = list(metrics.get("runs", {}))
     lines = [
         "| Metric | " + " | ".join(column_title(run) for run in runs) + " |",
@@ -105,8 +92,6 @@ def render(metrics: dict, judges: dict, rubric: dict | None, human_check: dict |
     ]
     for label, cells in build_rows(metrics, judges, rubric):
         lines.append(f"| {label} | " + " | ".join(cells) + " |")
-    lines.append("")
-    lines.append(human_check_line(human_check))
     return "\n".join(lines) + "\n"
 
 
@@ -126,8 +111,7 @@ def main(argv: list[str] | None = None) -> int:
 
     judges = {name: common.read_json(folder / f"judge-{name}.json") for name in ("openai", "claude")}
     rubric = common.read_json(folder / "rubric.json")
-    human_check = common.read_json(folder / "human_check.json")
-    sys.stdout.write(render(metrics, judges, rubric, human_check))
+    sys.stdout.write(render(metrics, judges, rubric))
     return 0
 
 

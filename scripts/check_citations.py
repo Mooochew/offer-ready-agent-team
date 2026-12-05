@@ -3,7 +3,7 @@
   check_citations.py <dir> [--facts <fact_bank.md>] [--json]
 
 Claim units (PLAN.md "Grounding"; the Writer, Hiring Manager and evaluator use the same rule):
-- resume.md:        every bullet line ("- " or "* ")
+- resume.md:        every bullet line ("- " or "* ") and every role heading ("### Title, Employer | Dates")
 - cover_letter.md:  every sentence, except the greeting and the sign-off
 - outreach.md:      every sentence, except greetings and sign-offs
 - star_answers.md:  every sentence of each answer (headings, i.e. the questions, excluded)
@@ -26,6 +26,7 @@ from pathlib import Path
 CITATION = re.compile(r"\[(F\d{2,})\]")
 FACT_LINE = re.compile(r"^(F\d{2,})\s")
 BULLET = re.compile(r"^\s*[-*]\s+(.*)$")
+ROLE_HEADING = re.compile(r"^###\s+(.*)$")
 SENTENCE_BREAK = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'(\[*])")
 GREETING = re.compile(r"^(dear|hi|hello|hey|greetings|good (morning|afternoon|evening))\b.*[,:!]?$", re.IGNORECASE)
 SIGN_OFF = re.compile(
@@ -36,7 +37,7 @@ SIGN_OFF = re.compile(
 LABEL_PREFIX = re.compile(r"^\**(situation|task|action|result)\**\s*:\**\s*", re.IGNORECASE)
 
 CLAIM_FILES = {
-    "resume.md": "bullets",
+    "resume.md": "resume",
     "cover_letter.md": "letter",
     "outreach.md": "letter",
     "star_answers.md": "sentences",
@@ -100,10 +101,11 @@ def paragraphs(lines: list[str]) -> list[tuple[int, str]]:
     return result
 
 
-def bullet_units(name: str, lines: list[str]) -> list[ClaimUnit]:
+def resume_units(name: str, lines: list[str]) -> list[ClaimUnit]:
+    """Bullets, plus role headings: a title, employer and dates are claims too, so they need a citation."""
     units = []
     for number, raw in enumerate(lines, start=1):
-        match = BULLET.match(raw)
+        match = BULLET.match(raw) or ROLE_HEADING.match(raw.strip())
         if match and match.group(1).strip():
             units.append(ClaimUnit(name, number, match.group(1).strip()))
     return units
@@ -150,8 +152,8 @@ def claim_units(path: Path) -> list[ClaimUnit]:
     if kind is None:
         return []
     lines = path.read_text(encoding="utf-8").splitlines()
-    if kind == "bullets":
-        return bullet_units(path.name, lines)
+    if kind == "resume":
+        return resume_units(path.name, lines)
     if kind == "letter":
         return letter_units(path.name, lines)
     return sentence_units(path.name, lines)

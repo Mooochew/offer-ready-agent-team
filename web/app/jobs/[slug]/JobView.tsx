@@ -328,7 +328,7 @@ export default function JobView({ slug }: { slug: string }) {
       </div>
 
       {job.tasks.some((task) => task.status === "blocked") && (
-        <div className="notice error">A task is blocked: check its agent pane, then cancel the job or fix it and restart the task.</div>
+        <div className="notice error">A task is blocked: the Manager closes its track and ships it with the reason under Known issues in the summary.</div>
       )}
 
       <Pipeline job={job} status={status} />

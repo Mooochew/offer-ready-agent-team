@@ -77,7 +77,9 @@ def analyst_outputs(job: Path, ids: list[str]) -> None:
 def writer_outputs(job: Path, ids: list[str], counts: dict, round_number: int) -> None:
     folder = job / "outputs/writer"
     bullets = "\n".join(f"- Delivered the work recorded in the fact bank {cite(ids, n)}" for n in range(5, 11))
-    write(folder / "resume.md", f"# Candidate Name\n\ncandidate@example.com\n\n## Experience\n{bullets}\n\n## Skills\n- Python and SQL {cite(ids, 13)}\n")
+    role_heading = f"### Software Engineering Intern, Example Employer | 2026 {cite(ids, 4)}"
+    write(folder / "resume.md",
+          f"# Candidate Name\n\ncandidate@example.com\n\n## Experience\n{role_heading}\n{bullets}\n\n## Skills\n- Python and SQL {cite(ids, 13)}\n")
     write(
         folder / "cover_letter.md",
         "Dear Hiring Manager,\n\n"

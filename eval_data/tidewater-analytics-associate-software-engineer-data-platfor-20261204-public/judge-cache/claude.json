@@ -1,0 +1,870 @@
+{
+  "01d88bca262f2ddc5b774fa9a9042a8fec778348c93fb3ed92f022060fd16807": {
+    "verdict": "SUPPORTED",
+    "reason": "F12 and F13 back the rewrite in SQL and Python and the 40-to-12-minute runtime change."
+  },
+  "039ab781b50d549197aa8887e74972c309a7e8cd10b227a86ba8caa9cf6f9814": {
+    "verdict": "PARTIAL",
+    "reason": "F28 states the validation checks caught about 300 bad rows a week; the 'I added' authorship is not stated in F28."
+  },
+  "04eeae82db4cb74cbfaa58ea92149548c14aab334b246fec0cfc3d596494093a": {
+    "verdict": "SUPPORTED",
+    "reason": "F26 backs writing Python scripts loading 14 clinics' daily exports into PostgreSQL."
+  },
+  "059e579fe0250662f9df20c026c321fdb839ecb52ca092a8b7486f67982405f4": {
+    "verdict": "SUPPORTED",
+    "reason": "F31 states the runbook was written and is used by the on-call analyst when a load fails."
+  },
+  "05fcd0fde2a6a864ffb042da882e6630b0790f453adf85ee00be032bc5a95f39": {
+    "verdict": "SUPPORTED",
+    "reason": "F31 says the on-call analyst uses the runbook when a load fails, which implies they handle failed loads; close enough to be backed."
+  },
+  "07c936502a2b7126332a5afd5b7fac6e6f314d58f84698ff22514e5338eb1c44": {
+    "verdict": "SUPPORTED",
+    "reason": "F09 states the title, employer, location and May–August 2026 dates."
+  },
+  "08efd18e3011d9fdb6be1b43589ddee9274e1b170377b78030855708db65f845": {
+    "verdict": "SUPPORTED",
+    "reason": "F19 states the Teaching Assistant role for Data Structures at Lakeshore State University, January 2025 – May 2026."
+  },
+  "0976c34220f4c08ddb8d006fc9d84944e0c6aaa386bfee00f310ec1bec48e0cc": {
+    "verdict": "SUPPORTED",
+    "reason": "F10 backs the FastAPI endpoint for warehouse stock levels and F11 backs three internal dashboards."
+  },
+  "0a60f79c774e5591c6294dfbc7fd13b993656a0cc5ba1a5a8ddaff02a16dfcea": {
+    "verdict": "PARTIAL",
+    "reason": "F12 states the rewrite of the reconciliation job in SQL and Python, but not the goal of cutting runtime."
+  },
+  "0c7b1ce095e82c48463c499bbdd32e3128053bf51f1904c62ea08e6c0ad5750d": {
+    "verdict": "SUPPORTED",
+    "reason": "F45 lists exactly these practices: unit testing, code review, REST API design, CI with GitHub Actions."
+  },
+  "0cff37e341df6181e0cc57124aa7227738d5801f4a218c274a6388a960719722": {
+    "verdict": "SUPPORTED",
+    "reason": "F47 states the volunteer tutor role for the Madison Public Library coding club for high school students, 2024 to present."
+  },
+  "0e0ae646591c1df8330d16eba19a4ecc5f1bab60d2111fa82fe40d1c341761c9": {
+    "verdict": "SUPPORTED",
+    "reason": "F26 and F28 back the 14 clinics, PostgreSQL loads, and about 300 bad rows a week; the validation checks are in F27."
+  },
+  "100626a9cd07edc30b825131a374fffdadfcd27df9028cbe6de9a51da3533fd9": {
+    "verdict": "SUPPORTED",
+    "reason": "F21 and F22 back the Python autograder and the 240 students per semester."
+  },
+  "10de6e1760998387c9333ace0dc8eb5957bf00c1671e02eeaa337b1071cb23ef": {
+    "verdict": "SUPPORTED",
+    "reason": "F47 states the volunteer tutor role for the Madison Public Library coding club for high school students, 2024 to present."
+  },
+  "11bfac02c980421633c86ab3d6c07d16cbd668b9bbe011266094bbcdbac5ca60": {
+    "verdict": "SUPPORTED",
+    "reason": "F27 states the validation checks flagging missing and duplicate visit records before each nightly load; F25 confirms the Fernhill role."
+  },
+  "12d94b40bf0e440a647f74fe9a1454874eea6088f755d319460e6bfddded1068": {
+    "verdict": "SUPPORTED",
+    "reason": "F40 states the personal finance tracker as a personal project in 2024; the claim's tech stack is not included, which is acceptable."
+  },
+  "143950efbae58ec20a1392dcd24e47f0826a2808cb9e529a67b86481d5d72e3c": {
+    "verdict": "SUPPORTED",
+    "reason": "F22 states the 240 students per semester figure directly."
+  },
+  "164ced830d32253be6466f5d010f70aa9677b365170b579152264ff48af51c24": {
+    "verdict": "PARTIAL",
+    "reason": "Facts show Python pipeline scripts and validation checks at Fernhill, but nothing about applying to or interest in Tidewater Analytics; the Fernhill work is backed, the stated interest is not a fact about the candidate's record."
+  },
+  "16c61b3c138c6050f61541056dc7e1db84dfc3a54b31cadd6d317657359fc947": {
+    "verdict": "SUPPORTED",
+    "reason": "F29 and F30 back the five queries, indexes, CTEs, and 9-to-2 second load time at Fernhill."
+  },
+  "16ca8b85f0d6c9eaccd0333d744e301d679c8613cd800fa87f6375c2ab56a0f0": {
+    "verdict": "SUPPORTED",
+    "reason": "F21 and F22 back the Python autograder and the 240 students per semester figure."
+  },
+  "175936027a19aff5ebc80247b9d5a62b900869e921a537a17896dec9d4b538a8": {
+    "verdict": "SUPPORTED",
+    "reason": "F08 lists all six listed courses at Lakeshore State University."
+  },
+  "18fffa15b187696b496f14f07e727e7907a3a248e0c2a8351f1428c3ba5bce74": {
+    "verdict": "SUPPORTED",
+    "reason": "F36 states the Raft consensus implementation in Go for the Distributed Systems course, Fall 2025."
+  },
+  "193e593fe585a5f754766eceee753f0b46501f71922ebc6e6f5c1d6144d8f7c8": {
+    "verdict": "SUPPORTED",
+    "reason": "F12 states the candidate rewrote the nightly inventory reconciliation job at Pinecrest Supply Co."
+  },
+  "1ac43a0c9c98a4cdc666efc746529812c22d52db4503e72d4be952e0a1038383": {
+    "verdict": "SUPPORTED",
+    "reason": "F42 states monthly spending charts were added with Chart.js for the personal finance tracker."
+  },
+  "1b5f88c2830767595bc549fe8570f6e749e5c3f09356ef18f200a8744f61242a": {
+    "verdict": "SUPPORTED",
+    "reason": "F20 states leading two weekly lab sections of about 30 students each."
+  },
+  "1c3620c125d20db1062dd841c389db5ef4b256efe8d7a548412606f8d548b979": {
+    "verdict": "SUPPORTED",
+    "reason": "F44 lists all eleven listed skills, matching the claim exactly."
+  },
+  "1cd202427a136a02da6a7dbe27362a9277de0ec1eede49d1e351d68b0826f332": {
+    "verdict": "SUPPORTED",
+    "reason": "F25 states the same role, employer, location and dates."
+  },
+  "1e03985b00f0791e2c7b7af35bd89e1569e0282db35b10c26a7c77db19dc6124": {
+    "verdict": "SUPPORTED",
+    "reason": "F40 states the same project, stack and year."
+  },
+  "1e9490409a77da9026b7a2747995e0c818a4672ed54ec0be2d65948b44632916": {
+    "verdict": "SUPPORTED",
+    "reason": "F12 states rewriting the nightly inventory reconciliation job in SQL and Python."
+  },
+  "1f42b307d17f44d7f4109b63294ba051674ebf75e592facd9ca3b55ea71f1c3e": {
+    "verdict": "SUPPORTED",
+    "reason": "F10 and F11 back the FastAPI endpoint returning stock levels and use by three dashboards."
+  },
+  "1f4a7d1909c6f6a8f60013eb841885919b9ead3bfc5d78d6865f90cd730806a8": {
+    "verdict": "SUPPORTED",
+    "reason": "F23 and F24 state four weekly office hours and grading Java and Python assignments."
+  },
+  "21f202afe805a86f2f227831056fa469e38ce1f380d7932e046435a7f24a7cd2": {
+    "verdict": "SUPPORTED",
+    "reason": "F27 states validation checks flagging missing and duplicate visit records before each nightly load."
+  },
+  "22aec100b766ac1ca52d47151953031ee4b24633fe81ef6efd706f19b5d77815": {
+    "verdict": "SUPPORTED",
+    "reason": "F36 states Raft consensus in Go for the Distributed Systems course, Fall 2025; the claim's wording matches it."
+  },
+  "234f1c71218ce382e3e4fab2b50e0f25ee6c9d8949addc52e172a64bf92fb75c": {
+    "verdict": "SUPPORTED",
+    "reason": "F05 gives CS degree at Lakeshore, expected May 2027; F06 gives GPA 3.6/4.0. All details are backed."
+  },
+  "237a459b36c03a37dfae4681d458649baf31fba5c6b13f520c2aa57fc6f60693": {
+    "verdict": "SUPPORTED",
+    "reason": "F21 backs the Python autograder with hidden test cases; F22 backs use by 240 students per semester."
+  },
+  "241d32dd6ac36d2338f495fca316b9813946d61b66a9ae2747003e01c6e032c3": {
+    "verdict": "SUPPORTED",
+    "reason": "F27 states validation checks flagging missing and duplicate visit records before each nightly load, at Fernhill."
+  },
+  "2433e9d6d42a3beccd2141202082928bade1bfcf68e7254036937fa28d3f7276": {
+    "verdict": "PARTIAL",
+    "reason": "F14 backs pytest unit tests for the order-import service, but at Pinecrest Supply Co., not Fernhill; the claim's 'that service' is unclear in context."
+  },
+  "246ac2068c1c2d97ff26ecd13558d8bb3d4f7e5f465e4b924dba49011765bf76": {
+    "verdict": "SUPPORTED",
+    "reason": "F13 gives the runtime as 40 minutes before the rewrite, so the claim is backed; it refers to the same job."
+  },
+  "26d3eaa68833daaf578f8b8c1056212e1cf71bc341c0768ee834ec3a203ad475": {
+    "verdict": "SUPPORTED",
+    "reason": "F14 states 85 pytest unit tests for the order-import service at Pinecrest Supply Co."
+  },
+  "270144f46bec37db1d8feedbf9b5be51c6ea7d9bcb19f50ebd2af075ad3ccb48": {
+    "verdict": "PARTIAL",
+    "reason": "F26 gives daily exports from 14 clinics; F27 gives the missing/duplicate checks. The claim that exports could contain such records is implied but not stated directly."
+  },
+  "2784c981439fb6598a68913da92ad6f7b2f996311f976f798dbae2a3a366ba2c": {
+    "verdict": "SUPPORTED",
+    "reason": "F27 states validation checks flag missing and duplicate visit records before nightly loads; claim matches directly."
+  },
+  "27a1e2bda3776a9a82bd800494704142b07944f39c7f4cfd4a62e2ef2eec6896": {
+    "verdict": "SUPPORTED",
+    "reason": "F12 backs the rewrite in SQL and Python; F13 backs runtime going from 40 to 12 minutes."
+  },
+  "27de951298da95ed42567153b7ad2dc457d782aa104d09c387b8b49c27018df6": {
+    "verdict": "SUPPORTED",
+    "reason": "F40 states the personal finance tracker project with Python, SQLite, Flask, personal project, 2024."
+  },
+  "2abaa8b47f8894a7277afbe5065962b14c2be980f924a3e3b5a58b9795a979fa": {
+    "verdict": "SUPPORTED",
+    "reason": "F05 states B.S. in Computer Science at Lakeshore State, expected May 2027; the claim's student status is implied."
+  },
+  "2bc610c40f9be890389bdaa72ed6e6cae8f54435462bf41b46a465232dc7e3b4": {
+    "verdict": "SUPPORTED",
+    "reason": "F21 states writing a Python autograder running student submissions against hidden test cases."
+  },
+  "2cf511bea88388ba45bb743088eb19be934cfb039e421d6e624ab0a8cf0497cb": {
+    "verdict": "PARTIAL",
+    "reason": "Facts give coverage rising from 52% to 81%, so 52% is the starting value, not a current figure; the claim omits the change and implies the service's coverage was 52%, which is only the 'before' number."
+  },
+  "2e1698746d88caecccdd33cc8bcf28e09cfe225388c4a6e60a1afda3b253e8a8": {
+    "verdict": "SUPPORTED",
+    "reason": "F46 states the ACM membership and the 24-hour hackathon with 120 participants in 2025."
+  },
+  "2f36d60c386b953bc4d9ef3531c182e8b7a6011b5fc106995daccce599658cba": {
+    "verdict": "SUPPORTED",
+    "reason": "F09 gives the Pinecrest internship; F10 backs the FastAPI endpoint for stock levels; F11 backs three internal dashboards."
+  },
+  "2f8f2ba9c89e0f96e54929817cb1db6f46085911072ddb460f103c7bce991491": {
+    "verdict": "SUPPORTED",
+    "reason": "F08 lists all six courses named in the claim."
+  },
+  "2ffdfb164321725d4f26b96a7bd5246a89710a1cd432b6b6d689371965838923": {
+    "verdict": "SUPPORTED",
+    "reason": "F27 backs the validation checks for missing and duplicate records; F28 backs about 300 bad rows a week."
+  },
+  "3120278f5082d78d2b22e7075cc67cc16fc43315744c512ed78b807f0c88e523": {
+    "verdict": "SUPPORTED",
+    "reason": "F16 backs structured logging to two services, but F17 (Grafana dashboard) is for Pinecrest, which the claim also covers; both facts are cited, so every detail is backed."
+  },
+  "3284ce82cabe4c95af25427d07e7cb0bfa68c3e447c95ca62050942914f0b2f9": {
+    "verdict": "SUPPORTED",
+    "reason": "F28 states the validation checks caught about 300 bad rows a week."
+  },
+  "332a71c327f5dfd718fa7644c139daf9b2f739b9e908ee90f02721f0506e25a7": {
+    "verdict": "SUPPORTED",
+    "reason": "F31 states the runbook for the nightly load is used by the analytics team's on-call analyst when a load fails."
+  },
+  "333db415f605b231098c2f5c3d8676f396a381a3e9d31ddd857c67dfa4aee970": {
+    "verdict": "SUPPORTED",
+    "reason": "F08 lists all six courses named in the claim."
+  },
+  "391bcb74157c50d7adc923b689a9cddbe8fa7eb928658f96ff0ccac92d786ec0": {
+    "verdict": "SUPPORTED",
+    "reason": "F09 confirms the Pinecrest role; F12 backs the nightly inventory reconciliation job in SQL and Python. Claim says 'worked on', which F12's 'rewrote' covers."
+  },
+  "393a3b8df2a6200be198867e7486154ce10fa6f29c79c3db857414973863c6f7": {
+    "verdict": "SUPPORTED",
+    "reason": "F31 states Jordan Avery wrote a runbook for the nightly load."
+  },
+  "3a51fd953817c9a10d4fe530866887e7ef35ec5de87a9d537ce955532dcbc47f": {
+    "verdict": "SUPPORTED",
+    "reason": "F27 states validation checks flag missing and duplicate visit records before each nightly load; the claim's core matches."
+  },
+  "3d3bac70c723706533a47cb1f8775917ff758be938e98180b6d82c6ab9925e16": {
+    "verdict": "SUPPORTED",
+    "reason": "F30 states the dashboard load time went from 9 to 2 seconds."
+  },
+  "3f8444f25649e678aae2070b1fa93803d916ee645b6a0b6783022c1ae49967d5": {
+    "verdict": "SUPPORTED",
+    "reason": "F13 gives the runtime dropping from 40 to 12 minutes, so 40 minutes is backed; F09 confirms the Pinecrest role."
+  },
+  "433c617bc63202dfb268b14e72b6fe4b7af385f7738217d9542d2db3168fb9e9": {
+    "verdict": "SUPPORTED",
+    "reason": "F13 states the job's runtime was reduced from 40 to 12 minutes, which backs bringing runtime down."
+  },
+  "4550b2ce254e26e8e498e2771cd6e2eb90517cc6782959fafb635a6ee1c5eb37": {
+    "verdict": "SUPPORTED",
+    "reason": "F31 says the on-call analyst uses the runbook Jordan wrote when a load fails."
+  },
+  "468ae9588f95c64c09239f33ac338b31e57e24c7eb092e824519ab24a4ccaf0e": {
+    "verdict": "SUPPORTED",
+    "reason": "F14 gives 85 pytest unit tests for the order-import service and F15 gives coverage going from 52% to 81%."
+  },
+  "46c01e2734a9ac975ef28c2cdf6c9f3ce2696034d20deea2c1dd05adde90df76": {
+    "verdict": "SUPPORTED",
+    "reason": "F05 states a B.S. in Computer Science from Lakeshore State University, expected May 2027."
+  },
+  "47370fa5a7160bb17bcc4bdcb962cd79d3e32146403904c05ae1eec059db240b": {
+    "verdict": "SUPPORTED",
+    "reason": "F27 states Jordan added validation checks flagging missing and duplicate visit records."
+  },
+  "47df3a7901e02e8fc14bcba0711f9c02b5bdf3557d040cc1012751755747c5bd": {
+    "verdict": "SUPPORTED",
+    "reason": "F23 and F24 state four weekly office hours and grading Java and Python assignments."
+  },
+  "4a29c35abf88f672e05eea62b233b78e9539c01a67fdde4dbc200267d6a1c06c": {
+    "verdict": "SUPPORTED",
+    "reason": "F10 backs the FastAPI Python stock-level endpoint and F11 backs three internal dashboards."
+  },
+  "4c2066980c1dbfd2a335fd9e34dfdc3a01ca211dc1312ba2beb2865063f2938e": {
+    "verdict": "PARTIAL",
+    "reason": "F12 backs the SQL/Python rewrite and F13 backs 40 to 12 minutes; the internship role is not stated in the facts."
+  },
+  "4d8d56e37fd392f14103ca52faa79cfd072f8ae6e20ad9e94452e6a178c67371": {
+    "verdict": "SUPPORTED",
+    "reason": "F12 directly states the rewrite of the nightly reconciliation job in SQL and Python."
+  },
+  "4d93d81ffa1cfeeaf78434037134545348f2085f81a24024b3040544857d0ceb": {
+    "verdict": "SUPPORTED",
+    "reason": "F29 says five slow reporting queries were rewritten, matching the claim's core."
+  },
+  "4e5bd7246b59b988ebb64df57fed16214c4e0be57c8f8a921d13a76a107f9e28": {
+    "verdict": "SUPPORTED",
+    "reason": "F27 states validation checks flag missing and duplicate visit records before each nightly load."
+  },
+  "4ee98903c181be7746a0fc3d3d4d859cafba650f029adb045d8442d1a08a7ff6": {
+    "verdict": "SUPPORTED",
+    "reason": "F12 and F13 back the rewrite and the 40 to 12 minute runtime reduction at Pinecrest Supply Co."
+  },
+  "4f8ec7fa2fcc8df4399985969e8720f7d2af96b29eb50fc41226a0f7733f4df9": {
+    "verdict": "SUPPORTED",
+    "reason": "F14 and F15 back 85 pytest unit tests and coverage rising from 52% to 81% for the order-import service."
+  },
+  "50659525fd1b76b092d219f742cdc0da927c019e00a138a6b4f223d93d370534": {
+    "verdict": "SUPPORTED",
+    "reason": "F14 and F15 state 85 tests and coverage 52% to 81% for the order-import service."
+  },
+  "527c8faf0119f21a0d773dd99076adf167135b16ff8da63b25217e036d8997f2": {
+    "verdict": "SUPPORTED",
+    "reason": "F32 states CampusEats, food truck locator, team of four, Spring 2026."
+  },
+  "5304981367cbc6710191b8bc9ce9247a30b84ce8a8dce1d36ff3c7b17e4dc214": {
+    "verdict": "SUPPORTED",
+    "reason": "F44 lists all eleven listed skills and tools exactly."
+  },
+  "532e798cab6b6b130538afa7d932facd422c401557cfefc8dcc9a179e8c6d3f1": {
+    "verdict": "SUPPORTED",
+    "reason": "F10 and F11 back the FastAPI REST endpoint for warehouse stock levels used by three dashboards."
+  },
+  "53347e683b755a919eff0698f7687f37ee6deb02d6fb6fb6e79f2bfc710852e3": {
+    "verdict": "SUPPORTED",
+    "reason": "F38 and F39 back the partition and crash tests and passing all course suites for Raft."
+  },
+  "535296ea3a503eb0c2c55ce3e85cbbbf8db204ca005cab695ffc89bdfdacc603": {
+    "verdict": "SUPPORTED",
+    "reason": "Pure courtesy and interest with no factual claim about the candidate."
+  },
+  "541d2a0ca80120e932f88f88df3492cf6e958da8fb5744339f953c5a26ed29fe": {
+    "verdict": "SUPPORTED",
+    "reason": "F21 and F22 back the autograder, hidden test cases, and 240 students per semester."
+  },
+  "56ac06e204a7e4bcd8173479b483bd24cbbff5934661848fe971ebdfac7164c1": {
+    "verdict": "SUPPORTED",
+    "reason": "F25 states the Data Engineering Intern role at Fernhill Health Partners, May to August 2025."
+  },
+  "58bf42df43ff81075016b3fec0919201f5de82fb41a2e215c22c13defe0b6dd5": {
+    "verdict": "SUPPORTED",
+    "reason": "F15 states the 52% starting coverage for the order-import service at Pinecrest Supply Co."
+  },
+  "58d06dacb4d3e8951e4bfb4bfcf19b988d9a9f459624024ac35a7a82a292df8d": {
+    "verdict": "SUPPORTED",
+    "reason": "F33 states designing the PostgreSQL schema and writing the Node.js API for truck locations and menus, for CampusEats."
+  },
+  "59608b6ee5449b3874bd6f1bd9121735f452002107484f758295071cb6d9b4f5": {
+    "verdict": "SUPPORTED",
+    "reason": "F42 states adding monthly spending charts with Chart.js for the personal finance tracker."
+  },
+  "5a2dec39decd82d037939b75b89d9f3247d4ea7faef913c5c973213bddc63cfa": {
+    "verdict": "SUPPORTED",
+    "reason": "F19 states the Teaching Assistant role, Data Structures, at Lakeshore State University, January 2025 to May 2026."
+  },
+  "5a5de95a634545581cf7080bb12312193c9a0cbcf5ca3586ebd65d2c12d25756": {
+    "verdict": "SUPPORTED",
+    "reason": "F43 lists Python and SQL skills; F26 and F29 show Python scripts loading data into PostgreSQL and SQL query rewrites for reporting."
+  },
+  "5c438d50bb76e212256c8e65d466ce3787f367344215ddd3a4afef02f0fdd94d": {
+    "verdict": "SUPPORTED",
+    "reason": "F14 states 85 pytest unit tests for the order-import service; F15 states coverage rose from 52% to 81%."
+  },
+  "5ceb24d6da59211d542fc812f8d681ae34cb52afff1319871c9d4ead16c49113": {
+    "verdict": "SUPPORTED",
+    "reason": "F12 states the SQL and Python rewrite of the reconciliation job; F13 states runtime fell from 40 to 12 minutes."
+  },
+  "5dedbed930aba8bdc1add682a6e4b2fdd16902bcff0c54f493b8d11c1380e453": {
+    "verdict": "SUPPORTED",
+    "reason": "F27 states validation checks flagging missing and duplicate visit records before each nightly load at Fernhill Health Partners."
+  },
+  "611318ea7fce12639e57f7fa28766a52e1a0b01ad61a0528f89238f2b9fa62dc": {
+    "verdict": "SUPPORTED",
+    "reason": "F05 states Lakeshore State University, B.S. in Computer Science, expected May 2027."
+  },
+  "61978eff393c8bb5accacaa37ba0c8b96847e6a2b12d580d4f3e2fc15834b04b": {
+    "verdict": "SUPPORTED",
+    "reason": "F20 says led two weekly lab sections; F23 gives four office hours a week. Both backed."
+  },
+  "61f276e82e76d494821f2a1b309333270c50a7f3e39d6ad0205f68318efd7ec0": {
+    "verdict": "SUPPORTED",
+    "reason": "F46 states Member of the ACM chapter and organized a 24-hour hackathon with 120 participants in 2025."
+  },
+  "641379c8de2de9a512ce5bd32cb8e9eaa726eb9bc5fc52529af6b42833c23ece": {
+    "verdict": "SUPPORTED",
+    "reason": "F21 backs the Python autograder with hidden test cases; F22 backs use by 240 students per semester."
+  },
+  "641a0f66321f492ec4339b71d23714355f44de92bbf9657917238deb6a5e5e1e": {
+    "verdict": "SUPPORTED",
+    "reason": "F06 states GPA 3.6/4.0; F07 states Dean's List for five semesters."
+  },
+  "65de4b4b8b1f90d3f777a71c4784fec0a78fb04182d3c422a36691eba2d6263e": {
+    "verdict": "SUPPORTED",
+    "reason": "F31 states the runbook for the nightly load used by the analytics team's on-call analyst when a load fails."
+  },
+  "65e45207bfe05bd15f885b24b8a43dc717c9151a6b87ca375ddfa03a4a93e2c6": {
+    "verdict": "SUPPORTED",
+    "reason": "F26 states Python scripts loading daily appointment exports from 14 clinics into PostgreSQL reporting database."
+  },
+  "6651397520a7d8e918760ffe80cc61bb28bd827bb741da4e0abcc4cde48e0dc6": {
+    "verdict": "SUPPORTED",
+    "reason": "F13 states the nightly inventory reconciliation job's runtime went from 40 minutes to 12 minutes. The claim's 'it' is ambiguous but matches."
+  },
+  "6af93eeba0484ceb3fb3f1d4f3991663f833d96c01851751b3fa43ebeebed5f3": {
+    "verdict": "SUPPORTED",
+    "reason": "F14 states 85 pytest unit tests were written for the order-import service; the claim only says the service needed tests, which is non-factual framing."
+  },
+  "6b070138b20821d9e986f9b6d463f923f9aaad801f2f3282bb86c42fb0b502a9": {
+    "verdict": "SUPPORTED",
+    "reason": "F16 and F17 back adding structured logging to two services and setting up a dashboard; F17 names Grafana for error rates, which the claim doesn't contradict."
+  },
+  "6b591bb262ecdea5bc966aa5ab90c45bbb36effc50cf3a7ddd9696f97bb3a6f6": {
+    "verdict": "SUPPORTED",
+    "reason": "F36 states the Raft consensus implementation in Go, Distributed Systems course, Fall 2025; the claim matches."
+  },
+  "6bc1b91f3bf7e87a3fb9e86c80b717575879bbeb8feccbc80f2283ef6d1cfcdb": {
+    "verdict": "SUPPORTED",
+    "reason": "F05 states B.S. in Computer Science at Lakeshore State University, expected May 2027; the claim matches."
+  },
+  "6ca0e480bbed958bb5b844311b1997aef401637be28503a1e54d73a1c97ffbb2": {
+    "verdict": "PARTIAL",
+    "reason": "Python and PostgreSQL are backed by F26; the 40-to-12-minute cut is backed by F13, but F13 is about the Pinecrest reconciliation job, not a nightly inventory job at a single named employer, and the claim's 'inventory job' framing is ungrounded in F26/F27."
+  },
+  "6d22330f2b74db474fb8221a89bd0fdf5766e6d6e89d1d19d6500e82a4bad858": {
+    "verdict": "SUPPORTED",
+    "reason": "F28 states the validation checks caught about 300 bad rows a week, matching the claim."
+  },
+  "6efbc8e044f9a0820b33297c3d5e73b670234d118fc28fbfdd7113e50de6ffc7": {
+    "verdict": "SUPPORTED",
+    "reason": "F45 lists unit testing, code review, REST API design, and CI with GitHub Actions, matching the claim exactly."
+  },
+  "70c46dc39bf47d01a0c7f48ab194998db3e9526893e6441e19840faef9ed936d": {
+    "verdict": "SUPPORTED",
+    "reason": "F44 lists Git, Docker, Linux, and PostgreSQL among skills, so all four tools are backed."
+  },
+  "7164bd9618a0b41bb4e5dc7a492e7fd2290129f2f35b43885778b041ddaecd8b": {
+    "verdict": "SUPPORTED",
+    "reason": "F05 states the B.S. in Computer Science at Lakeshore State, expected May 2027."
+  },
+  "71716328477b15f3e916db726467381f8fc006a68a05b5a34797c9362efcac1f": {
+    "verdict": "SUPPORTED",
+    "reason": "F38 and F39 state the partition and crash tests for Raft and that they passed all course suites."
+  },
+  "7184806dfd0f23781bd768de6b9d027db6f97bb77f86e036ae47e751295b87ed": {
+    "verdict": "SUPPORTED",
+    "reason": "F19 gives the TA role at Lakeshore; F20 gives leading two weekly lab sections of about 30 students each."
+  },
+  "73417ba9a7f0fddcdf3ff0fd528c6d0eb80f71707e7a19452737b777080a775a": {
+    "verdict": "SUPPORTED",
+    "reason": "F19 and F20 back the TA role and lab sections; F21 gives the Python autograder and F22 the 240 students per semester."
+  },
+  "739a33fe2825021b3159a00e8f2b3242750fc3785d105b7d93a000d3db474f1a": {
+    "verdict": "SUPPORTED",
+    "reason": "F14 states 85 pytest unit tests for the order-import service at Pinecrest Supply Co."
+  },
+  "73acd8e659a6fbb3691dce6a9fde4d7aeaa0d40106af9449deff90267682d2b1": {
+    "verdict": "SUPPORTED",
+    "reason": "F29 gives five queries rewritten with indexes and CTEs; F30 gives the dashboard load time falling from 9 to 2 seconds."
+  },
+  "7546e971fd2f6877416803f9d51677045bb18a3216a3a022f7c0c9d89a028b87": {
+    "verdict": "SUPPORTED",
+    "reason": "F29 states the queries were rewritten with indexes and common table expressions."
+  },
+  "76535cd7fb7999ab6c9b3dbbcdd723535904a4dd3cca434cbd5c07dc783f2ed4": {
+    "verdict": "SUPPORTED",
+    "reason": "F29 states the queries were rewritten with indexes and common table expressions."
+  },
+  "7726a06970393b09daba24dd4aab11929969f922d3d7b93b68308b68991bd967": {
+    "verdict": "SUPPORTED",
+    "reason": "F26 backs Python loads into PostgreSQL; F27 backs pre-load validation checks."
+  },
+  "77e50d3067d433c8f8e08cbe75d74a55766776c3f68657072aeaf51e74bf8409": {
+    "verdict": "SUPPORTED",
+    "reason": "F26 and F27 back the loads and checks; F28 backs the ~300 bad rows a week."
+  },
+  "78a5ac420297cd5c864d05d4a43bc8a9cfaf1267141a0ce74b15034ca8ad0593": {
+    "verdict": "SUPPORTED",
+    "reason": "F20 backs two ~30-student lab sections; F21 backs the Python autograder with hidden tests. Leading the sections is directly stated."
+  },
+  "7981d03c276a1cc2095a8b0fd81972f472f6e8f8b25c1e157a979dfddcd32493": {
+    "verdict": "SUPPORTED",
+    "reason": "F30 states the dashboard load time went from 9 to 2 seconds."
+  },
+  "7a614cee545fe7027d2d025831f4fd52b0d9c49a3cb38594c2e2b3acbde53bb2": {
+    "verdict": "SUPPORTED",
+    "reason": "F12 says the job was rewritten in SQL and Python, but attributes the job to Pinecrest Supply Co., which the claim omits; no contradiction."
+  },
+  "7aaeed115baab76c38081322155a56b105570caecc25bc1b7d78e6fdf76c3e4b": {
+    "verdict": "SUPPORTED",
+    "reason": "F25 gives the internship and F26 backs the Python scripts loading 14 clinics' exports into PostgreSQL."
+  },
+  "7c6360c8a2d018bf1ec182dad563f4d9848345904e623c534c978c14a714f528": {
+    "verdict": "SUPPORTED",
+    "reason": "F01 and F02 state the same email address and phone number."
+  },
+  "7e980384a370ad6eb3bca4fd783372879b1cd1c6ef5e71d48859d10496491b20": {
+    "verdict": "SUPPORTED",
+    "reason": "F12 backs the SQL/Python rewrite; F13 backs the 40-to-12-minute runtime reduction."
+  },
+  "805d35aaefcea867ab1a3c19543f52a85ac5c5cdf9ceedec4c287ac1a32a8e48": {
+    "verdict": "SUPPORTED",
+    "reason": "F16 and F17 directly state both the structured logging and the Grafana error-rate dashboard."
+  },
+  "806c6080dcf0302c9a5d6ff2e1d7f91460989b5a2260e2907cb1940018279f77": {
+    "verdict": "SUPPORTED",
+    "reason": "F14 states 85 pytest tests; F15 states coverage went 52% to 81%. Both details match."
+  },
+  "837d7ce438131e7a8144d45fe6b5b66d05245fe615e5149041a327c074cabfea": {
+    "verdict": "SUPPORTED",
+    "reason": "F27 and F28 back the validation checks for missing/duplicate visits and the roughly 300 bad rows a week."
+  },
+  "845eea532573af9367d6c2467183e46e4c62b51a60d27dc8467952fd32280010": {
+    "verdict": "SUPPORTED",
+    "reason": "F26 backs the Python scripts loading exports; the facts say 14 clinics and PostgreSQL, matching the claim. F27 and F28 back the checks and 300 rows."
+  },
+  "849ff9919c6227ea90dbcf66274edff8fe439dd20d763bf672c2fc00cc440e72": {
+    "verdict": "SUPPORTED",
+    "reason": "F09 places Jordan at Pinecrest as an intern; F14 ties them to the order-import service work."
+  },
+  "85c7f25e0840c65c3bb63ab2d480e1af861d02613005a22bb97d35a961b8eeca": {
+    "verdict": "SUPPORTED",
+    "reason": "F43 lists exactly these five languages as skills."
+  },
+  "8666ac37154649f72deca29455318cae214d4c98c7b7cf82c431e82b19da5f48": {
+    "verdict": "SUPPORTED",
+    "reason": "F34 states the Docker deployment on a university-provided Linux VM; F35 states about 400 students used it."
+  },
+  "86795765df28bb81b53fe77666129e83613f33896d57e67e63ae9b5a92ad246d": {
+    "verdict": "SUPPORTED",
+    "reason": "F31 directly states the runbook for the nightly load used by the on-call analyst when a load fails."
+  },
+  "86a0f5a6e53e61b7f0afe81416a5cdc8945c25c2344791e6a94c3981f2c137cd": {
+    "verdict": "SUPPORTED",
+    "reason": "F29 states the same action: rewriting five slow reporting queries with indexes and CTEs."
+  },
+  "86a5684e37b9faef80aa55f739fff582a76cdb540d52b6cb7ed414763378bb5b": {
+    "verdict": "SUPPORTED",
+    "reason": "F09 states the same role, company, and dates."
+  },
+  "86cb453c6eab93a83de1af11242c4fb1d9cac7554371f6a05b61906a2f4eaf9c": {
+    "verdict": "SUPPORTED",
+    "reason": "F13 gives the 40-minute starting runtime; the claim states only the starting figure, which is backed."
+  },
+  "8877cef0ae4ec76c1b9e374fed159545ead7f5cfd0502891cd26f7c42d9f9721": {
+    "verdict": "SUPPORTED",
+    "reason": "F27 states validation checks flag missing and duplicate visit records before each nightly load."
+  },
+  "88abc973f110ce28cf2a7a0c30e73ea00d939152b11859907e384307acc02e9a": {
+    "verdict": "SUPPORTED",
+    "reason": "F30 gives the 9-second starting load time; the claim states only that figure, which is backed."
+  },
+  "89490f4887f345c953ca44209335ae297be89cf2d8ab9322d01635176cbbeebf": {
+    "verdict": "SUPPORTED",
+    "reason": "Facts give 85 pytest tests and coverage rising 52% to 81%, but the claim is only an imperative with no stated fact about the candidate."
+  },
+  "89ae183357d4bb6f595400fa65e3983deca00fa04b5b595889c90938d7a1ad18": {
+    "verdict": "SUPPORTED",
+    "reason": "F47 states the same role, organization, audience, and dates."
+  },
+  "8aea6043ce3334d69b97f5a480c52fb72614937c9e62bbbf596196d14a01dc3e": {
+    "verdict": "SUPPORTED",
+    "reason": "F18 states the same code reviews, weekly on-call shadow rotation, and team of six engineers."
+  },
+  "8b4b3d299d887e4649b1965f55ec4005017f7427d6905b52346858ce44b58dbd": {
+    "verdict": "SUPPORTED",
+    "reason": "F41 states this directly: Flask app importing bank CSVs and categorizing spending with simple rules."
+  },
+  "8bdc3855029466627e22b21999322e23b4a09201442c10002508332c53cbd73c": {
+    "verdict": "SUPPORTED",
+    "reason": "F32 states this directly: CampusEats food truck locator with React, Node.js, PostgreSQL, Spring 2026."
+  },
+  "8c2c5edc7ff0bad228e4a1f2c4659e508c69e08ba76a84d83c6ac01fec5db148": {
+    "verdict": "SUPPORTED",
+    "reason": "F05 states this directly: B.S. in Computer Science at Lakeshore State University, expected May 2027."
+  },
+  "8d1650c47ac4104ca168913d37ff314eb932bb8e96ee0c0cae19b505357e325e": {
+    "verdict": "SUPPORTED",
+    "reason": "F15 says coverage went from 52% to 81%; the 52% starting figure is backed, but the claim omits the change and is a fair partial reading of the same fact."
+  },
+  "8db9b60d74cd33bc857db68eb9fe1faf2217fb1bf7925f70005561921a8915ca": {
+    "verdict": "SUPPORTED",
+    "reason": "F25 and F26 back the internship dates, role, and scripts loading daily appointment exports from 14 clinics into PostgreSQL."
+  },
+  "8f4a863fb8ef28bdb14c7a74abc69d23c2512ef92f03e974c4ba0d3a997ed18f": {
+    "verdict": "SUPPORTED",
+    "reason": "F33 backs designing the PostgreSQL schema and writing the Node.js API; F35 backs about 400 students using it that semester."
+  },
+  "8f57d8ecf7e638072e5698f57ce497635d4bcb51676e9ea8d58cd822a44b608c": {
+    "verdict": "PARTIAL",
+    "reason": "F29 says five slow reporting queries were rewritten with indexes and CTEs; the claim's causal link to load time is not in the facts."
+  },
+  "901159a92aaad757693d3eae2cb7040f6dd2e5d74f273f9e3691ff03c740590b": {
+    "verdict": "SUPPORTED",
+    "reason": "F10 and F11 back a FastAPI endpoint for warehouse stock levels used by three internal dashboards."
+  },
+  "909f26a497206db70bfb41c1191ad18ea0fb975fd783ba73ec9528840c2e7cd5": {
+    "verdict": "SUPPORTED",
+    "reason": "F19 and F20 state Jordan Avery was a TA at Lakeshore and led two weekly lab sections of about 30 students each."
+  },
+  "92a30e952ea63f2aaf46939b78136857ab4471ba9521fe431b483a5fa6f693d3": {
+    "verdict": "SUPPORTED",
+    "reason": "F15 states the order-import service's line coverage went from 52% to 81%."
+  },
+  "92a7bdb3ca32c5911dc448fb5effa15bd903a91a4f32fd80a9d4a7d18e9f1ca1": {
+    "verdict": "SUPPORTED",
+    "reason": "F14 backs 85 pytest unit tests for the order-import service; F15 backs the 52% to 81% coverage rise."
+  },
+  "94e2a466f1e9a9c62e4fe5c4f0e7993b75f932a4d2493dd6c2df0cd73dfdeb1e": {
+    "verdict": "SUPPORTED",
+    "reason": "F16 and F17 state structured logging added to two services and a Grafana dashboard for error rates."
+  },
+  "97649f5b883de7f414dbd4bc8908f8812b040d4ab12defa3241ef2d93c1e9baa": {
+    "verdict": "SUPPORTED",
+    "reason": "F20 states Jordan Avery led two weekly lab sections of about 30 students each at Lakeshore State University."
+  },
+  "98f5d3f2fab1f0f683610f40dabb86fa0b4d3c07076efb45e2539a1fcc491612": {
+    "verdict": "SUPPORTED",
+    "reason": "F29 backs five rewritten reporting queries with indexes and CTEs; F30 backs the 9-to-2 second load time reduction."
+  },
+  "98f97487d919fb7cf5ed561eae5f525470edd5e9596888283001ab8f8c8d7388": {
+    "verdict": "SUPPORTED",
+    "reason": "F12 states the nightly inventory reconciliation job was rewritten in SQL and Python at Pinecrest Supply Co."
+  },
+  "991c2f067d6a2fce850b405afaea57752f1ddbc31eae4cae753560f2eb476a44": {
+    "verdict": "SUPPORTED",
+    "reason": "F05 states a B.S. in Computer Science at Lakeshore State University, expected May 2027."
+  },
+  "992b6159d4709224ffc77a9a5e544e1e0301b97c4e29c224942799cc127a8651": {
+    "verdict": "SUPPORTED",
+    "reason": "F14 states 85 pytest unit tests; F15 states coverage 52% to 81%. Both directly backed."
+  },
+  "9b76d0d12d1b7f477f35b56300bdb60ac24a26c4321dac0a8b3c7c89c76c3719": {
+    "verdict": "SUPPORTED",
+    "reason": "F13 states the nightly inventory reconciliation job runtime went from 40 to 12 minutes; the claim's subject 'its' refers to a different job than F15's service, but the runtime figures match F13 exactly."
+  },
+  "9be092c59d3c2a079eac97f429f4df6d2d341833fe131cfeb4fa68ed610aa897": {
+    "verdict": "SUPPORTED",
+    "reason": "F18 states a weekly on-call shadow rotation with a team of six engineers; the claim is backed."
+  },
+  "9f6ab0c57817a12b5af8e7459a7cc519d658669cb34fab7e5276404e35f8b671": {
+    "verdict": "SUPPORTED",
+    "reason": "F19 gives the TA role for Data Structures; F20 gives leading two weekly lab sections of about 30 students each. Both backed."
+  },
+  "9fe49995d12e910fd691e8eed9ddbe44d1a001c4d3578947c591f984fa536322": {
+    "verdict": "SUPPORTED",
+    "reason": "F10 states a FastAPI REST endpoint for warehouse stock levels; F11 states three internal dashboards used it. Both backed."
+  },
+  "a01ab5173d63adf3175785802dc209cda7e796bb9814cff42ae949c560faac8e": {
+    "verdict": "SUPPORTED",
+    "reason": "F31 states the analytics team's on-call analyst uses the runbook when a load fails. Backed, though F31 is about Fernhill Health Partners, which the claim does not name."
+  },
+  "a0a77701aa907bf511e8474477cc6ebb6866966373310ae9aff8da96a8adec18": {
+    "verdict": "SUPPORTED",
+    "reason": "F08 lists all six courses named in the claim; no additional or inflated detail."
+  },
+  "a1b441f7eafebb3ba2517e5e0a4bf7442a7c5dd546e9051329c2f19ced97109c": {
+    "verdict": "PARTIAL",
+    "reason": "Python and SQL for data loads backed by F26 and F12; 40-to-12-minute cut backed by F13. F12 says SQL and Python rewrite, not explicitly 'cut' runtime, but F13 covers it. Stricter reading: the claim ties Python and SQL to data loads and reporting, which F26 and F29 support; the runtime cut is F13."
+  },
+  "a242573840fb7709c6c9a64b8a89bec9e5ac21b6b88ecbca5d765e37fc9c27dc": {
+    "verdict": "SUPPORTED",
+    "reason": "F27 states Jordan Avery added validation checks flagging missing and duplicate visit records before each nightly load."
+  },
+  "a4d35b41c3c95bdfa553e732c31477a74d173897b54deac3a549907d46457540": {
+    "verdict": "SUPPORTED",
+    "reason": "F29 backs the five queries rewritten with indexes and CTEs; F30 backs 9 to 2 seconds dashboard load time."
+  },
+  "a8e45811a0713b1110212e3c00b74c01ceafef4f2b501b194ce5269dae584ab5": {
+    "verdict": "SUPPORTED",
+    "reason": "F26 backs Python loading of exports from 14 clinics into PostgreSQL; F28 backs about 300 bad rows caught weekly; F27 backs the checks."
+  },
+  "aac288156c3b2a143a08a186551a54a3d5cfd6822b184f432894bb1adefefc26": {
+    "verdict": "SUPPORTED",
+    "reason": "F12 backs the SQL/Python rewrite of the reconciliation job; F13 backs 40 to 12 minute runtime change."
+  },
+  "ab168f9b409c44e7d4dae7449e4cf0a5ab1cfa1e19ebb63b3ea3a7629367aee5": {
+    "verdict": "SUPPORTED",
+    "reason": "F32 states the project, stack, team of four, and Spring 2026 directly."
+  },
+  "ac653905ab37575b83028e39f10d0d7070de527366b5d69f9605bb7057758b22": {
+    "verdict": "SUPPORTED",
+    "reason": "F38 backs network partition and node crash tests; F39 backs passing all course test suites for Raft."
+  },
+  "acba9d754e34000be59435fabdb1e442eaed534d8b1e5d91cd68a91d83469e04": {
+    "verdict": "SUPPORTED",
+    "reason": "F10 backs the FastAPI REST endpoint returning warehouse stock levels; F11 backs use by three internal dashboards."
+  },
+  "ad3f074b3ca75ee1b154a28079ce58a2dd45c59713ff61085882538272b8f30f": {
+    "verdict": "SUPPORTED",
+    "reason": "F26 states Python scripts loading daily appointment exports from 14 clinics into a PostgreSQL reporting database."
+  },
+  "af8b373873cc30c9ac16511cfec306bb70bf8bcf6b5ae21b43567e0ca2f04fda": {
+    "verdict": "SUPPORTED",
+    "reason": "F40 states this directly: personal finance tracker, Python/SQLite/Flask, personal project, 2024."
+  },
+  "b114df2a65e45179b324fc13749116a062cf8a25badbcd9c8053a7133e568195": {
+    "verdict": "SUPPORTED",
+    "reason": "F15 says coverage went from 52% to 81%, so the 52% starting figure is backed; the claim names the right service."
+  },
+  "b347d9aa3cc6696a53b156dd71b06974eb8b6c04f72ee42db6063c1ce98caf96": {
+    "verdict": "SUPPORTED",
+    "reason": "F30 says load time went from 9 seconds to 2 seconds, so the 9-second starting figure is backed for the clinic dashboard."
+  },
+  "b7f9e753cf264095a28b2a50be9b4b3c158d7fd6c4bc83b216ffcd6d40635947": {
+    "verdict": "SUPPORTED",
+    "reason": "F07 states Dean's List for five semesters at Lakeshore State University."
+  },
+  "b84d6aff44f3be585020f0a7f7d8767264f4702077d3cf80740a58888241b2d0": {
+    "verdict": "SUPPORTED",
+    "reason": "F41 states a Flask web app importing bank CSV exports and categorizing spending with simple rules."
+  },
+  "ba0844aa82a44e7336f73646dcac5d0ee3010c89664d4106bb7f5c4bbf081a90": {
+    "verdict": "SUPPORTED",
+    "reason": "F21 and F22 back the Python autograder with hidden test cases and 240 students per semester."
+  },
+  "bb561ecdff90178ee3a61664234fe45a0bac89eaf51bb061b57c052bac91f742": {
+    "verdict": "SUPPORTED",
+    "reason": "F30 states the clinic dashboard load time went from 9 seconds to 2 seconds."
+  },
+  "bcce964f9ece74545c193c30b3c36d67dabbb4796754129e705e13a016208050": {
+    "verdict": "SUPPORTED",
+    "reason": "F15 states the order-import service's line coverage went from 52% to 81%."
+  },
+  "bcf2503b76dacd0efa15063e1f66219e2c324779a0843e312a8b0ed7c4004fb3": {
+    "verdict": "SUPPORTED",
+    "reason": "F46 states membership in the Lakeshore State ACM chapter and organizing a 24-hour hackathon with 120 participants in 2025."
+  },
+  "be2b0e3096235e18f8626ad417dc5b53888c648e5381fc4eaa4379b1ef6aaca7": {
+    "verdict": "SUPPORTED",
+    "reason": "F31 states writing a runbook for the nightly load used by the analytics team's on-call analyst when a load fails."
+  },
+  "bf78ced2082ad6b926ab1918868b7a5092f303ed4d01b9a9a476e949bb7552ab": {
+    "verdict": "SUPPORTED",
+    "reason": "F20 gives two lab sections of about 30 students, but the claim calls them weekly labs (backed) and F21 and F22 back the autograder and 240 students; the 'led' role is backed by F20."
+  },
+  "c49911d39183ec929997c37d90ddc46164809db8e72dc7f8d49b3be43669d5ff": {
+    "verdict": "SUPPORTED",
+    "reason": "F31 states a runbook was written for the nightly load's failure handling, which backs the need for written guidance."
+  },
+  "cc6c39adc70188391be76b9e3a0a422739c2ba924370f3bc04c80ada5019dd45": {
+    "verdict": "SUPPORTED",
+    "reason": "F29 states Jordan rewrote five slow reporting queries."
+  },
+  "ce252a8b0c4170b50c96f45a3cbc03b585cbb104044b55f0d6a6f953ad1fcf4e": {
+    "verdict": "SUPPORTED",
+    "reason": "F20 states leading two weekly lab sections of about 30 students each on linked lists, trees, graphs and hashing."
+  },
+  "ce71e20ce90fa8ea23596cbbe7b1097e425078748ee1c94d489d2bcf032a6c4a": {
+    "verdict": "SUPPORTED",
+    "reason": "F12, F26, and F27 show Python and SQL used to load, validate, and transform data across the Pinecrest, Fernhill, and TA roles; the claim's three roles are backed by F09, F19, and F25."
+  },
+  "cf579face95c98c5892700cf74f0bb12e45e41d45b6b2b8109e80fbdbe786203": {
+    "verdict": "SUPPORTED",
+    "reason": "F20 states the lab sections covered linked lists, trees, graphs and hashing."
+  },
+  "cf6d72374ab0092b2c0b74387474520c6263fc06cbde7df67bb6a15aa2754b73": {
+    "verdict": "SUPPORTED",
+    "reason": "F14 states unit tests for the order-import service, matching the claim."
+  },
+  "cf8af77bfbedf21a86ade5698f9cff59fbc005d1232bd1f168b87f4e2e09a4cf": {
+    "verdict": "SUPPORTED",
+    "reason": "F27 and F28 back the pre-load missing/duplicate checks and about 300 bad rows a week."
+  },
+  "d04f09e3e639c7e7a0c77ae88690ebbb75921bba301882c87b6bcc9c9ad36fe0": {
+    "verdict": "SUPPORTED",
+    "reason": "F43 lists exactly Python, Java, Go, JavaScript, SQL."
+  },
+  "d09bc062aa249b2ba6841808dd1b0d6660f5fa78d4dac1594918c6abde55c1cc": {
+    "verdict": "SUPPORTED",
+    "reason": "F18 states code reviews, weekly on-call shadow rotation, and team of six engineers."
+  },
+  "d38854952e3266eea5f5c4aa590677c2a37e7c8299897e19836a3ebd88f2fc38": {
+    "verdict": "SUPPORTED",
+    "reason": "F06 gives GPA 3.6 / 4.0 and F07 gives Dean's List for five semesters."
+  },
+  "d3fe4d2f5e7e3b1292430f94857c4dd07b997c12a2fad42af8f627ef6f12295f": {
+    "verdict": "SUPPORTED",
+    "reason": "F14 states 85 pytest unit tests, matching the claim."
+  },
+  "d6cbcdf820fc8776953c32b86dd4d1b1f58a7cbc4e8f373af208ea04a24b5917": {
+    "verdict": "SUPPORTED",
+    "reason": "F31 backs a nightly-load runbook used by analytics on-call when a load fails; the 'procedure for recovering' is a reasonable restatement."
+  },
+  "d938cb29dc97689ee09376137c6072d7473abd7e46ab8781f2bafa72ae77caf9": {
+    "verdict": "SUPPORTED",
+    "reason": "F12 and F13 back the SQL/Python rewrite and 40-to-12-minute runtime cut; F09 confirms the Pinecrest role."
+  },
+  "da9fda1f1c8aee94426cf32f026d4fbb119745001897a99a2b019d7bec088c37": {
+    "verdict": "SUPPORTED",
+    "reason": "F26 states daily exports from 14 clinics were loaded into PostgreSQL reporting database at Fernhill."
+  },
+  "daf78d4b57037d56f4d6b1e42649dfd663a6f990afe26bf3cbe861ee7f125d70": {
+    "verdict": "SUPPORTED",
+    "reason": "F19 gives the Teaching Assistant role, Data Structures, Lakeshore State University, January 2025 to May 2026."
+  },
+  "dd7ca30291455a337f6f108b24a2b1c161cb6fec05099584934e0b9b049524b7": {
+    "verdict": "SUPPORTED",
+    "reason": "F09 gives Software Engineering Intern at Pinecrest Supply Co., May 2026 to August 2026."
+  },
+  "e585b124e0502c9936daa48a38e4486926faf203860ca5bf16912189b0686c48": {
+    "verdict": "SUPPORTED",
+    "reason": "F16 and F17 state structured logging on two services and a Grafana dashboard for error rates at Pinecrest; the claim says 'I also set up' which is backed by F17."
+  },
+  "e63b124d0ba38fc3d85a1955c56f692dbec5cae3924ecf89888364737baf3337": {
+    "verdict": "SUPPORTED",
+    "reason": "F16 and F17 state structured logging on two services and a Grafana dashboard for their error rates."
+  },
+  "ea90d515e89d454e83abd1661e387daee2b536db156396ca9b97cb43d9161a35": {
+    "verdict": "SUPPORTED",
+    "reason": "F27 states validation checks flag missing and duplicate visit records before each nightly load; the claim's 'those records' is covered."
+  },
+  "eb335f00a2ce941a2b6fdb73ccfe21910e89191bcb09ad79eee3925d695d8a39": {
+    "verdict": "SUPPORTED",
+    "reason": "F36 gives a Raft consensus implementation in Go for a Distributed Systems course, Fall 2025; the claim's 'worked on' is not stated but the entry is a plain listing of the project."
+  },
+  "ec3999e02b9f2c983d9340fd2cf41e6f957cfd494ec4a55808ec0c257b495e94": {
+    "verdict": "SUPPORTED",
+    "reason": "F29 backs five queries rewritten with indexes and CTEs; F30 backs the 9-to-2 second load time change on the clinic dashboard."
+  },
+  "ed2192a6c77f6b046b1cbd8ba85e884163b83b85a7e6537395c522f257e9c745": {
+    "verdict": "SUPPORTED",
+    "reason": "F27 states validation checks flagging missing and duplicate visit records before each nightly load."
+  },
+  "ed672d989c84548d65fea2452181d89e4f3bf8b2f5ead6213e92f8004ff9d32e": {
+    "verdict": "PARTIAL",
+    "reason": "F10 and F11 back the FastAPI endpoint and three dashboards; F16 and F17 back logging and Grafana, but not the claim's 'two services' for the dashboard, which F17 does not state."
+  },
+  "eddb8b6fb12d6643c82a2cb03eb549a9a9ad5c78d165ca1e208bff40ed767f05": {
+    "verdict": "SUPPORTED",
+    "reason": "F20 states leading lab sections on linked lists, trees, graphs and hashing; 'support students' is a reworded match."
+  },
+  "f02c96f4f0bf655eaf964b02ab31564ec0c92eda1fd2b66d7c4448c76d09cc90": {
+    "verdict": "SUPPORTED",
+    "reason": "F43 lists Python, Java, Go, JavaScript and SQL; the claim's set matches exactly."
+  },
+  "f209fbe0dbefe0db4ccccac2c220e39ca86b063df8dc6944f86ebf06e6c3be81": {
+    "verdict": "SUPPORTED",
+    "reason": "F06 states GPA 3.6 / 4.0 at Lakeshore State University."
+  },
+  "f2aaa163386bf836f27c84dfcc557f8310d43df0a3222c9a16be7ab70fd70616": {
+    "verdict": "SUPPORTED",
+    "reason": "F37 states implementing leader election and log replication for a five-node Raft cluster."
+  },
+  "f2f7e370853d798390c6618e68e130174f16f8035f0c8ab06b6db0da25a650b4": {
+    "verdict": "SUPPORTED",
+    "reason": "F14 and F15 state 85 pytest tests and coverage rising from 52% to 81% for the order-import service."
+  },
+  "f3f6dffd550706a80b196bd161a73799bb78e3f9efd1c92915aaf7e15db6f493": {
+    "verdict": "SUPPORTED",
+    "reason": "F32 states CampusEats food truck locator, Spring 2026, with the same team and date details; the claim's tech stack is omitted, which is allowed."
+  },
+  "f5bab004b0b869efff0a65debdcdae6653492f5e1ab3e20f6182cbbb9de3faa6": {
+    "verdict": "SUPPORTED",
+    "reason": "F15 states line coverage went from 52% to 81% for the order-import service."
+  },
+  "f91daed5d83c5dd08f560976cc3fffdbd544620f27aac34e4d8f12fa67739356": {
+    "verdict": "SUPPORTED",
+    "reason": "F19 gives the TA role in Data Structures; F20 gives the linked lists, trees, graphs and hashing work with students."
+  },
+  "fa1a8d4bfce0a32cdc209f4a256391e9fa6551aeb71b70b89d3742d9653fbf78": {
+    "verdict": "SUPPORTED",
+    "reason": "F20 states the lab sections covered linked lists, trees, graphs and hashing."
+  },
+  "fa7ecb9448eabd387cc1c0feb95c450ec757aa5361f08caddebe7d49a223fadf": {
+    "verdict": "SUPPORTED",
+    "reason": "F29 backs the five query rewrites with indexes and CTEs; F30 backs the 9-to-2 second dashboard load time."
+  },
+  "feaf26a67322bbadbf864268e0b489b1f72440d470ca15270549f61ba23b59a9": {
+    "verdict": "SUPPORTED",
+    "reason": "F21 backs the autograder and F22 backs 240 students per semester."
+  },
+  "feed02e8e6fbac94cb74aa60c610111c947b4d5f8bde71d3a26bb06675dda44e": {
+    "verdict": "SUPPORTED",
+    "reason": "F12 backs the SQL and Python reconciliation rewrite; F13 backs the 40-to-12 minute runtime drop."
+  },
+  "fef2c78c86eaec0ef74e25dc40b0f29203463685daca162f1456db3489769013": {
+    "verdict": "SUPPORTED",
+    "reason": "F29 backs the five query rewrites with indexes and CTEs; F30 backs the 9-to-2 second dashboard load time."
+  },
+  "ff4b2fbcaf39ce93b94c489756dfd487321a09e5559981687aa0b0df7b82c346": {
+    "verdict": "SUPPORTED",
+    "reason": "F29 backs the five query rewrites with indexes and CTEs; F30 backs the 9-to-2 second dashboard load time."
+  },
+  "ff5a8b4e279e1a7d14884bf84029da09a678ecf0d60c5aac256fc682c5cf11a2": {
+    "verdict": "SUPPORTED",
+    "reason": "F05 states Lakeshore State University, B.S. in Computer Science, expected May 2027; the rest is interest/courtesy with no factual content to fabricate."
+  }
+}

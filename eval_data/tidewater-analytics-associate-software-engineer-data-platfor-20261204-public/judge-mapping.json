@@ -1,0 +1,21 @@
+{
+  "seed": 226684,
+  "pairs": {
+    "baseline-openai-1": {
+      "A": "team",
+      "B": "baseline-openai-1"
+    },
+    "baseline-openai-2": {
+      "A": "baseline-openai-2",
+      "B": "team"
+    },
+    "baseline-claude-1": {
+      "A": "team",
+      "B": "baseline-claude-1"
+    },
+    "baseline-claude-2": {
+      "A": "baseline-claude-2",
+      "B": "team"
+    }
+  }
+}

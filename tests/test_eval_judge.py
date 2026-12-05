@@ -1,4 +1,4 @@
-"""Phase 6: claim judges, the blind A/B rubric and the human-check sampler."""
+"""Phase 6: claim judges and the blind A/B rubric."""
 
 from __future__ import annotations
 
@@ -14,7 +14,6 @@ import fake_agent
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "eval"))
 
 import judge  # noqa: E402
-import sample_claims  # noqa: E402
 
 FORBIDDEN_IN_PROMPTS = ["team", "baseline", "openai", "claude", "resume.md", "cover_letter", "outputs", "writer",
                         "eval_data", "jobs/", "fact_bank", ".md"]
@@ -226,35 +225,6 @@ def test_bad_rubric_scores_are_refused():
         judge.check_scores({"A": {c: 3 for c in judge.CRITERIA}, "B": {**{c: 3 for c in judge.CRITERIA}, "tone": 7}})
 
 
-# ---------------------------------------------------------------- sampler and agreement
-
-def units_by_run(count_team: int, count_baseline: int) -> dict:
-    return {"team": make_units(count_team), "baseline-openai-1": make_units(count_baseline, run="baseline-openai-1")}
-
-
-def test_sampler_is_deterministic():
-    runs = units_by_run(30, 30)
-    first = sample_claims.sample_units(runs, seed=6)
-    assert first == sample_claims.sample_units(runs, seed=6)
-    assert first != sample_claims.sample_units(runs, seed=7)
-    assert len(first) == 20
-    assert sum(1 for unit in first if unit["id"].startswith("team/")) == 10
-    assert [unit["id"].split("/")[0] for unit in first] != ["team"] * 10 + ["baseline-openai-1"] * 10  # shuffled
-
-
-def test_sampler_takes_all_of_a_small_run():
-    sample = sample_claims.sample_units(units_by_run(4, 12), seed=6)
-    assert len(sample) == 14
-    assert set(sample[0]) == {"id", "text", "facts"}
-
-
-def test_agreement_math():
-    answers = {"a": "SUPPORTED", "b": "PARTIAL", "c": "NOT_SUPPORTED", "d": "SUPPORTED", "e": ""}
-    verdicts = {"a": "SUPPORTED", "b": "SUPPORTED", "c": "NOT_SUPPORTED", "e": "PARTIAL", "f": "SUPPORTED"}
-    assert sample_claims.agreement(answers, verdicts) == {"compared": 3, "agree": 2, "rate": 0.6667}
-    assert sample_claims.agreement({}, verdicts) == {"compared": 0, "agree": 0, "rate": None}
-
-
 # ---------------------------------------------------------------- end to end
 
 def test_judge_end_to_end(team_job, sandbox):
@@ -278,19 +248,8 @@ def test_judge_end_to_end(team_job, sandbox):
     pair = mapping["pairs"]["baseline-openai-1"]
     assert rubric["pairs"][0]["scores"][pair["A"]] == rubric["pairs"][0]["labels"]["A"]
 
-    sandbox.run("eval/sample_claims.py", "--job", team_job, check=True)
-    sample = json.loads((folder / "human_sample.json").read_text(encoding="utf-8"))
-    assert sample["seed"] == 6 and sample["units"]
-    answers = {unit["id"]: "SUPPORTED" for unit in sample["units"]}
-    common.write_json(folder / "human_check.json", {"saved_at": "now", "answers": answers})
-    sandbox.run("eval/sample_claims.py", "--job", team_job, "--agreement", check=True)
-    check = json.loads((folder / "human_check.json").read_text(encoding="utf-8"))
-    assert check["answers"] == answers
-    assert check["agreement"]["openai"]["compared"] == len(answers)
-
 
 def test_cli_help_and_missing_job(sandbox):
-    for script in ("eval/judge.py", "eval/sample_claims.py"):
-        assert sandbox.run(script, "--help").returncode == 0
-        assert sandbox.run(script).returncode == 2
+    assert sandbox.run("eval/judge.py", "--help").returncode == 0
+    assert sandbox.run("eval/judge.py").returncode == 2
     assert sandbox.run("eval/judge.py", "--job", "no-such-job").returncode == 1

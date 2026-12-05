@@ -28,3 +28,7 @@ __pycache__/
 web/.next/
 web/.env.local
 web/next-env.d.ts
+
+# Redacted public copies (scripts/redact_job.py)
+!/jobs/tidewater-analytics-associate-software-engineer-data-platfor-20261204-public/
+!/eval_data/tidewater-analytics-associate-software-engineer-data-platfor-20261204-public/

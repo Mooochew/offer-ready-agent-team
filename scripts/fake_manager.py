@@ -14,7 +14,8 @@ Procedure (PLAN.md "One full run"):
    T04r2), up to round 3 (2 revision rounds); a REVISE in round 3 closes the track with
    known issues.
 5. Both tracks closed: run finish_job.py (final/, summary.md, clear ACTIVE).
-A blocked task stops the job's progress until a human steps in.
+A blocked or cancelled task closes its track with known issues (its reason goes into summary.md);
+a blocked T01 closes both tracks. So a run always finishes without a human stepping in.
 """
 
 from __future__ import annotations
@@ -33,6 +34,7 @@ import task as task_lib  # noqa: E402
 NEW_JOB = re.compile(r"New client job:\s*jobs/([a-z0-9-]+)/request\.md")
 PING = re.compile(r"\[auto\]\s+(T0[1-5](?:r[2-9])?)\s+(done|blocked|cancelled)")
 TRACKS = [("T02", "T04"), ("T03", "T05")]
+STOPPED = ("blocked", "cancelled")
 
 
 def say(text: str) -> None:
@@ -40,7 +42,7 @@ def say(text: str) -> None:
 
 
 def track_next(slug: str, tasks: dict, author_base: str, review_base: str) -> tuple[str, str | None]:
-    """(state, task to create) for one author/reviewer track. state: open | closed | stuck."""
+    """(state, task to create) for one author/reviewer track. state: open | closed."""
     for round_number in range(1, common.MAX_ROUND + 1):
         author_id = task_lib.task_id_for(author_base, round_number)
         review_id = task_lib.task_id_for(review_base, round_number)
@@ -48,16 +50,16 @@ def track_next(slug: str, tasks: dict, author_base: str, review_base: str) -> tu
         if author_id not in tasks:
             return "open", author_id
         author = tasks[author_id]
-        if author.status in ("blocked", "cancelled"):
-            return "stuck", None
+        if author.status in STOPPED:
+            return "closed", None  # ships with known issues; finish_job lists the reason
         if author.status != "done":
             return "open", None
 
         if review_id not in tasks:
             return "open", review_id
         review = tasks[review_id]
-        if review.status in ("blocked", "cancelled"):
-            return "stuck", None
+        if review.status in STOPPED:
+            return "closed", None
         if review.status != "done":
             return "open", None
 
@@ -77,6 +79,8 @@ def next_actions(slug: str) -> list[tuple[str, str]]:
 
     if "T01" not in tasks:
         return [("dispatch", "T01")]
+    if tasks["T01"].status in STOPPED:
+        return [("finish", slug)]  # nothing to tailor without the map: both tracks close
     if tasks["T01"].status != "done":
         return []
 
@@ -132,9 +136,8 @@ class FakeManager:
             say(f"new job {self.slug}")
         elif ping:
             self.slug = self.slug or common.read_active()
-            if ping.group(2) == "blocked":
-                say(f"{ping.group(1)} is blocked; waiting for a human (Cancel or fix and restart it)")
-                return
+            if ping.group(2) in STOPPED:
+                say(f"{ping.group(1)} is {ping.group(2)}; closing its track with known issues")
         else:
             say("(fake manager) not a job or ping line; ignoring")
             return

@@ -1,0 +1,157 @@
+{
+  "slug": "tidewater-analytics-associate-software-engineer-data-platfor-20261204",
+  "backend": "openai",
+  "run": 2,
+  "model": "gpt-6-luna",
+  "finished_at": "2026-12-04T21:49:43",
+  "duration_s": 43.8,
+  "prompt_sha256": "3849e4fae4ea9fb2f8bb1845b1bf5e79732344f2d5f8e096cd02d8e38ffb3a2c",
+  "split": {
+    "written": [
+      "outputs/coach/cheat_sheet.md",
+      "outputs/coach/problems/p01.md",
+      "outputs/coach/problems/p02.md",
+      "outputs/coach/problems/p03.md",
+      "outputs/coach/problems/p04.md",
+      "outputs/coach/questions.md",
+      "outputs/coach/solutions/p01.py",
+      "outputs/coach/solutions/p02.py",
+      "outputs/coach/solutions/p03.py",
+      "outputs/coach/solutions/p04.py",
+      "outputs/coach/tests/test_p01.py",
+      "outputs/coach/tests/test_p02.py",
+      "outputs/coach/tests/test_p03.py",
+      "outputs/coach/tests/test_p04.py",
+      "outputs/writer/changelog.md",
+      "outputs/writer/cover_letter.md",
+      "outputs/writer/outreach.md",
+      "outputs/writer/resume.md",
+      "outputs/writer/star_answers.md"
+    ],
+    "missing": [],
+    "unexpected": []
+  },
+  "validation": {
+    "ok": false,
+    "roles": {
+      "writer": {
+        "ok": false,
+        "checks": [
+          {
+            "role": "writer",
+            "check": "resume.md exists",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "role": "writer",
+            "check": "cover_letter.md exists",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "role": "writer",
+            "check": "outreach.md exists",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "role": "writer",
+            "check": "star_answers.md exists",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "role": "writer",
+            "check": "resume <= 600 words",
+            "ok": true,
+            "detail": "441 words"
+          },
+          {
+            "role": "writer",
+            "check": "cover letter <= 350 words",
+            "ok": true,
+            "detail": "147 words"
+          },
+          {
+            "role": "writer",
+            "check": "LinkedIn note 1-300 chars",
+            "ok": true,
+            "detail": "236 chars"
+          },
+          {
+            "role": "writer",
+            "check": "outreach has a follow-up",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "role": "writer",
+            "check": "5 STAR answers",
+            "ok": true,
+            "detail": "5 found"
+          },
+          {
+            "role": "writer",
+            "check": "every claim unit cited with a real ID",
+            "ok": false,
+            "detail": "61/62 cited, 0 unknown"
+          }
+        ]
+      },
+      "coach": {
+        "ok": true,
+        "checks": [
+          {
+            "role": "coach",
+            "check": "4 problems",
+            "ok": true,
+            "detail": "4 found"
+          },
+          {
+            "role": "coach",
+            "check": "p01 has statement, solution and tests",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "role": "coach",
+            "check": "p02 has statement, solution and tests",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "role": "coach",
+            "check": "p03 has statement, solution and tests",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "role": "coach",
+            "check": "p04 has statement, solution and tests",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "role": "coach",
+            "check": "5 questions",
+            "ok": true,
+            "detail": "5 found"
+          },
+          {
+            "role": "coach",
+            "check": "cheat_sheet.md exists",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "role": "coach",
+            "check": "the Coach's pytest passes",
+            "ok": true,
+            "detail": "20 passed in 0.08s"
+          }
+        ]
+      }
+    }
+  }
+}
