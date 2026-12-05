@@ -5,6 +5,7 @@ Team agents (Career Manager, Job Analyst, Application Writer, Interview Coach, H
 These notes are for development sessions that build Offer Ready.
 
 - Design: `docs/PLAN.md`. Phase plans: `docs/agent-plans/phase-N.md`. Run one with `/phase N`.
+- Start a new session with `docs/HANDOFF.md` (current state and next step).
 - Anything that differs from the plan goes in `docs/DEVIATIONS.md`. Read it first. The big one: this build runs natively on Windows, not in WSL.
 - Python interpreter: `.venv/Scripts/python` on Windows (`.venv/bin/python` on Linux/macOS). Where a phase plan says `.venv/bin/...`, use the Windows path.
 
