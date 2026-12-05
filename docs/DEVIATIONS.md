@@ -64,3 +64,10 @@ Role files tell agents to run `python scripts/...`. `launch.py` puts the venv fi
 - **Smoke test:** `scripts/smoke_web.py` (wrapped by `smoke_web.sh`) builds the app, makes a sandbox in the system temp folder, launches the fake team on the local backend, runs `next start` on port 3917 and makes 62 checks, then tears everything down.
   - Next answers a slug that is a dot segment (`..`, even URL-encoded) with a 308 to the normalized URL before any route runs. The smoke test counts that as refused. Other bad slugs get 400 from the route.
 - **You do after (Windows paths):** `.venv/Scripts/python scripts/make_sandbox.py %TEMP%\or-ui`. Then in PowerShell, with `$env:REPO_ROOT="$env:TEMP\or-ui"; $env:OFFER_READY_FAKE_MODELS="1"; $env:HERDR_BACKEND="local"`, run `.venv/Scripts/python scripts/launch.py --fake` and `cd web; npm run dev`. Open http://localhost:3000.
+
+## D-8. Invented test data instead of real postings and resume
+
+At your request, the dry runs and demo use invented data, not your resume or real employers:
+- **Resume:** Jordan Avery, a fictional graduating CS student (`profile/uploads/jordan_avery_resume.md`; `profile/` is git-ignored). Contact details use `example.com` and a 555 number.
+- **Postings:** `postings/harborline.md` (Harborline Logistics, backend new-grad) and `postings/tidewater.md` (Tidewater Analytics, data platform). Both companies are invented, and both are committed because nothing in them is private.
+- **`postings/companies.txt`:** both names, so `lint_roles.py` keeps them out of the role files' examples. The `epic.md`/`viasat.md` whitelist lines stay in `.gitignore`, unused.

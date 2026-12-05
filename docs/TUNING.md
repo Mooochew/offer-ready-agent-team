@@ -25,8 +25,8 @@ Order (each is `[stateful]`, one real agent):
 
 ```
 .venv/Scripts/python scripts/launch.py --real analyst
-.venv/Scripts/python scripts/dry_run.py analyst <epic-job>
+.venv/Scripts/python scripts/dry_run.py analyst <harborline-job>
 .venv/Scripts/python scripts/launch.py --close
 ```
 Then repeat for writer, coach, hiring_manager and code_qa. Finish with the Manager:
-`launch.py --real manager`, then `dry_run.py manager --posting postings/epic.md --keywords tmp/epic_keywords.json`.
+`launch.py --real manager`, then `dry_run.py manager --posting postings/tidewater.md --keywords tmp/tidewater_keywords.json`.
