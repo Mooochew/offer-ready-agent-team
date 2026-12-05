@@ -17,6 +17,14 @@ For the next Claude Code session that builds this repo. Read this file first, th
 
 Tests: `.venv/Scripts/python -m pytest -q` gives 150 passed, 1 deselected (about 2 min). The deselected test is the Herdr one: `pytest -m herdr` runs it and opens a space in the user's Herdr window.
 
+## What's left for the assignment (assignment.txt) to be done
+
+1. The remaining dry runs: writer, coach, hiring_manager, code_qa, then the manager (below).
+2. One full run with every agent real on one posting (the plan's Phase 5 "showcase job"; there's no plan file). It must show at least one REVISE, then a revision, then PASS. This is what the demo video films.
+3. Phase 6: the single-prompt baseline (OpenAI and Claude), scoring, and the Compare page. This is the assignment's "demonstration of value" requirement. `JUDGE_MODEL` must be chosen with the user.
+4. Phase 7: a README (scenario, team design, how to run it, the prompt-engineering techniques used, and honest results: where the team did better or worse). There is no root README yet.
+5. The user's parts: a GitHub repo (no remote yet; push when asked), the 1-2 minute video, and tags.
+
 ## The immediate next step: the remaining real dry runs
 
 Each dry run is `[stateful]`: run it once, keep its log. The order and commands are in `docs/TUNING.md` ("Dry runs"). The job to use already exists and is the active job:
