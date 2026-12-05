@@ -156,7 +156,7 @@ class Spike:
             env = {}
             self.workspace_id, pane = herdr_client.create_workspace("spike", REPO, env)
             self.panes["plain"] = pane
-        herdr_client.run(pane, herdr_client.pane_command([common.python_bin(), "-c", "import sys\nfor l in sys.stdin: print('got', l.strip(), flush=True)"], BACKEND))
+        herdr_client.run(pane, herdr_client.pane_command([common.python_bin(), "-c", "import sys; [print('got', l.strip(), flush=True) for l in sys.stdin]"], BACKEND))
         time.sleep(3)
         listed = [p for p in herdr_client.list_panes() if p["pane_id"] == pane]
         waited = herdr_client.wait_status(pane, "idle", 5)
