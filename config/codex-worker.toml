@@ -1,6 +1,7 @@
-# Codex profile for the three Codex team agents. scripts/setup.ps1 merges it into ~/.codex/config.toml.
-# The model is pinned so runs stay comparable. Change it to the model you want, then rerun setup.
-[profiles.offer-ready-worker]
-model = "gpt-5-codex"
+# Codex profile for the three Codex team agents (used as `codex --profile offer-ready-worker`).
+# scripts/setup.ps1 copies it to ~/.codex/offer-ready-worker.config.toml (Codex 0.17x keeps each
+# profile in its own file). The model is pinned so runs stay comparable (gpt-6-luna is the ChatGPT-login
+# default; gpt-5-codex is refused for ChatGPT accounts). Change it, then rerun setup.
+model = "gpt-6-luna"
 approval_policy = "on-request"
 sandbox_mode = "workspace-write"

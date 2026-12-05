@@ -7,7 +7,7 @@
   It never prints the API key.
 
   - Python venv in .venv and pip install -r requirements.txt (pandoc comes from pypandoc_binary).
-  - Merges config/codex-worker.toml into ~/.codex/config.toml without clobbering other settings.
+  - Copies config/codex-worker.toml to ~/.codex/offer-ready-worker.config.toml (Codex's per-profile file).
   - Logs Codex in with OPENAI_API_KEY from .env, only if `codex login status` fails.
   - Reports versions of herdr, claude, codex, node, python, pandoc, and how to install what's missing.
 #>
@@ -52,28 +52,34 @@ if (Test-Path (Join-Path $repoRoot 'web\package.json')) {
     }
 }
 
-# 4. Codex profile merge (keeps every other line of the user's config).
+# 4. Codex profile. Codex 0.17x reads each profile from its own file (~/.codex/<name>.config.toml)
+#    and refuses --profile while config.toml still holds a legacy [profiles.<name>] table.
 $codexDir = Join-Path $HOME '.codex'
 $codexConfig = Join-Path $codexDir 'config.toml'
+$profileFile = Join-Path $codexDir 'offer-ready-worker.config.toml'
 $profileText = Get-Content (Join-Path $repoRoot 'config\codex-worker.toml') -Raw
-$existing = if (Test-Path $codexConfig) { Get-Content $codexConfig -Raw } else { '' }
-if ($existing -match '\[profiles\.offer-ready-worker\]') {
-    Write-Check 'codex profile' 'ok' 'offer-ready-worker present'
+New-Item -ItemType Directory -Force $codexDir | Out-Null
+$current = if (Test-Path $profileFile) { Get-Content $profileFile -Raw } else { $null }
+if ($current -eq $profileText) {
+    Write-Check 'codex profile' 'ok' $profileFile
 } else {
-    New-Item -ItemType Directory -Force $codexDir | Out-Null
-    Add-Content -Path $codexConfig -Value ("`n" + $profileText) -Encoding utf8
-    Write-Check 'codex profile' 'merged' $codexConfig
+    [System.IO.File]::WriteAllText($profileFile, $profileText)
+    Write-Check 'codex profile' 'written' $profileFile
+}
+if ((Test-Path $codexConfig) -and ((Get-Content $codexConfig -Raw) -match '(?m)^\[profiles\.offer-ready-worker\]')) {
+    Write-Check 'codex profile' 'ACTION' "remove the old [profiles.offer-ready-worker] table from $codexConfig (Codex refuses --profile while it is there)"
 }
 
 # 5. Codex login, only if needed. The key goes through stdin, never the console.
 if (Get-Command codex -ErrorAction SilentlyContinue) {
-    codex login status *> $null
+    # cmd swallows codex's stderr; PowerShell 5.1 would turn it into a terminating error under Stop.
+    cmd /c "codex login status >nul 2>&1"
     if ($LASTEXITCODE -eq 0) {
         Write-Check 'codex login' 'ok'
     } else {
         $keyLine = Get-Content .env -ErrorAction SilentlyContinue | Where-Object { $_ -match '^OPENAI_API_KEY=' } | Select-Object -First 1
         if ($keyLine) {
-            ($keyLine -replace '^OPENAI_API_KEY=', '') | codex login --with-api-key *> $null
+            ($keyLine -replace '^OPENAI_API_KEY=', '') | cmd /c "codex login --with-api-key >nul 2>&1"
             Write-Check 'codex login' 'done'
         } else {
             Write-Check 'codex login' 'MISSING' 'add OPENAI_API_KEY to .env and rerun'
@@ -82,9 +88,17 @@ if (Get-Command codex -ErrorAction SilentlyContinue) {
     }
 }
 
-# 6. Tool versions
+# 6. Tool versions. Herdr: the desktop app ships hc + herdr-app (not on PATH); the older CLI is `herdr`.
+$hc = Join-Path $env:LOCALAPPDATA 'Programs\herdr-core\hc.exe'
+$herdrApp = Join-Path $env:LOCALAPPDATA 'Programs\herdr-app\herdr-app.exe'
+if ((Test-Path $hc) -and (Test-Path $herdrApp)) {
+    Write-Check 'herdr' 'ok' ("desktop app, " + (& $hc --version | Select-Object -First 1))
+} elseif (Get-Command herdr -ErrorAction SilentlyContinue) {
+    Write-Check 'herdr' 'ok' ("CLI " + (& herdr --version 2>$null | Select-Object -First 1))
+} else {
+    Write-Check 'herdr' 'MISSING' 'install the Herdr app from https://herdr.dev'
+}
 $tools = [ordered]@{
-    'herdr'  = 'powershell -ExecutionPolicy Bypass -c "irm https://herdr.dev/install.ps1 | iex"'
     'claude' = 'npm i -g @anthropic-ai/claude-code   (then run `claude` once to log in)'
     'codex'  = 'npm i -g @openai/codex'
     'node'   = 'https://nodejs.org (LTS)'
