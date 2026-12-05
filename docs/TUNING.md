@@ -13,6 +13,7 @@ One entry per change to a role file, the protocol, a template or the allowlist, 
 | 2026-12-04 | writer | Few-shot example was healthcare, close to the dev posting's domain | Switched to an invented retail example | review round 1 |
 | 2026-12-04 | review template | The format-rules comment sat after the issues and would be parsed into the last issue | Comment moved to the top | review round 1 |
 | 2026-12-04 | nudge (Codex panes) | First real Analyst dry run: Codex 0.174 answers `/new` with a "Where should the new conversation run?" menu; the dispatch line was typed into it, picked "new Git worktree" (no .venv there) and lost the slug | nudge presses Enter at the menu (keeps the current folder) before sending; regression tests with a fake menu | analyst dry run 1 |
+| 2026-12-04 | herdr_client (hc) | Analyst dry run 2: after the /new menu, the dispatch line was pasted but its Enter was dropped; the line sat in the input box (turn never started) | `HcBackend.run` confirms the agent starts working within 8 s and presses Enter once more if not; fails loudly otherwise | analyst dry run 2 |
 
 ## Dry runs
 

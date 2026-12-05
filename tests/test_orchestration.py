@@ -511,3 +511,33 @@ def test_backend_choice_honors_env(monkeypatch):
         assert type(herdr_client.backend_for(name)).__name__ == {"hc": "HcBackend", "herdr": "HerdrCliBackend", "local": "LocalBackend"}[name]
     monkeypatch.setenv("HC_BIN", "C:/definitely/missing/hc.exe")
     assert herdr_client.hc_bin() is None
+
+
+def test_hc_presses_enter_when_a_typed_line_is_not_submitted(monkeypatch):
+    backend = herdr_client.HcBackend()
+    backend.SUBMIT_SECONDS = 0.5
+    calls = []
+    state = {"status": {"app": "codex", "state": "idle"}, "turn": 0}
+
+    def fake_hc(*args, **kwargs):
+        calls.append(args[:2])
+        if args[0] == "keys":  # Enter submits the line that sat in the input box
+            state["status"] = {"app": "codex", "state": "working"}
+
+    monkeypatch.setattr(backend, "_hc", fake_hc)
+    monkeypatch.setattr(backend, "_get", lambda pane_id: dict(state))
+    backend.run("t1", "You are the Job Analyst. Do the task.")
+    assert calls == [("send", "t1"), ("keys", "t1")]
+
+    calls.clear()
+    backend.run("t1", "/new")  # slash commands start no turn: never re-pressed
+    assert calls == [("send", "t1")]
+
+
+def test_hc_reports_a_line_that_never_starts(monkeypatch):
+    backend = herdr_client.HcBackend()
+    backend.SUBMIT_SECONDS = 0.3
+    monkeypatch.setattr(backend, "_hc", lambda *args, **kwargs: None)
+    monkeypatch.setattr(backend, "_get", lambda pane_id: {"status": {"app": "codex", "state": "done"}, "turn": 3})
+    with pytest.raises(herdr_client.HerdrError, match="never started"):
+        backend.run("t1", "Do the task.")

@@ -424,7 +424,31 @@ class HcBackend:
 
     def run(self, pane_id: str, text: str) -> None:
         # hc refuses to type into a `blocked` agent (a permission or question is open); that surfaces as an error.
+        before = self._get(pane_id) or {}
         self._hc("send", pane_id, text, "--json")
+        if before.get("status") is None or text.startswith("/"):
+            return  # a plain program, or a slash command (/clear, /new): no turn to confirm
+        if self._turn_started(pane_id, before):
+            return
+        # A freshly reset agent can take the paste but drop its Enter; the line then sits in the input box.
+        self.keys(pane_id, ["enter"])
+        if not self._turn_started(pane_id, before):
+            raise HerdrError(f"{pane_id}: the line was typed but the agent never started working on it")
+
+    SUBMIT_SECONDS = 8
+
+    def _turn_started(self, pane_id: str, before: dict) -> bool:
+        status_before = self._status_of(before)
+        deadline = time.monotonic() + self.SUBMIT_SECONDS
+        while time.monotonic() < deadline:
+            entry = self._get(pane_id) or {}
+            status = self._status_of(entry)
+            if entry.get("turn", 0) > before.get("turn", 0) or status in ("working", "blocked"):
+                return True
+            if status == "done" and status_before != "done":  # a turn so short it finished between polls
+                return True
+            time.sleep(0.3)
+        return False
 
     def keys(self, pane_id: str, names: list[str]) -> None:
         self._hc("keys", pane_id, *names, "--json")
