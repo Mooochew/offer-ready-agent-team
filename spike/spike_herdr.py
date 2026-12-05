@@ -2,7 +2,8 @@
 
   .venv/Scripts/python spike/spike_herdr.py [--skip-agents]
 
-Runs checks 1-9 from docs/agent-plans/phase-0.md in a scratch workspace labelled `spike` and
+Runs checks 1-9 from docs/agent-plans/phase-0.md in a scratch workspace labelled `spike` (with the
+installed Herdr: the desktop app's `hc` backend, else the older `herdr` CLI) and
 writes spike/RESULTS.md (PASS/FAIL, evidence, and the fallback for each failure). It calls
 real agents, so run it once. --skip-agents runs only the checks that need no Claude/Codex.
 All Herdr calls go through scripts/herdr_client.py.
@@ -21,10 +22,14 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
-os.environ["HERDR_BACKEND"] = "herdr"
 
 import common  # noqa: E402
 import herdr_client  # noqa: E402
+
+# The real Herdr that is installed: the desktop app (hc) if present, else the older herdr CLI.
+if os.environ.get("HERDR_BACKEND", "").lower() not in ("hc", "herdr"):
+    os.environ["HERDR_BACKEND"] = "hc" if herdr_client.hc_bin() and herdr_client.herdr_app_bin() else "herdr"
+BACKEND = os.environ["HERDR_BACKEND"]
 
 FALLBACKS = {
     1: "Build the R1 worker_loop.py fallback in Phase 2 (claude -p per task).",
@@ -70,8 +75,8 @@ class Spike:
         env = {"PATH": str(Path(common.python_bin()).parent) + os.pathsep + os.environ.get("PATH", "")}
         self.workspace_id, root_pane = herdr_client.create_workspace("spike", REPO, env)
         self.panes["claude"] = root_pane
-        self.panes["codex"] = herdr_client.split(root_pane, "right", REPO, env, backend="herdr")
-        self.panes["plain"] = herdr_client.split(root_pane, "down", REPO, env, backend="herdr")
+        self.panes["codex"] = herdr_client.split(root_pane, "right", REPO, env)
+        self.panes["plain"] = herdr_client.split(root_pane, "down", REPO, env)
         model = os.environ.get("CLAUDE_MODEL")
         claude_argv = ["claude", "--permission-mode", "acceptEdits"] + (["--model", model] if model else [])
         herdr_client.run(self.panes["claude"], " ".join(claude_argv))
@@ -122,7 +127,8 @@ class Spike:
         if not node:
             self.record(7, "Node execFile reaches Herdr", False, "node not found")
             return
-        result = subprocess.run([node, str(script)], capture_output=True, text=True, timeout=60)
+        program = [herdr_client.hc_bin(), "ls", "--json"] if BACKEND == "hc" else ["herdr", "pane", "list"]
+        result = subprocess.run([node, str(script), *program], capture_output=True, text=True, timeout=60)
         self.record(7, "Node execFile reaches Herdr", result.returncode == 0, result.stdout + result.stderr)
 
     def check_flags(self) -> None:
@@ -150,10 +156,10 @@ class Spike:
             env = {}
             self.workspace_id, pane = herdr_client.create_workspace("spike", REPO, env)
             self.panes["plain"] = pane
-        herdr_client.run(pane, herdr_client.pane_command([common.python_bin(), "-c", "import sys\nfor l in sys.stdin: print('got', l.strip(), flush=True)"], "herdr"))
+        herdr_client.run(pane, herdr_client.pane_command([common.python_bin(), "-c", "import sys\nfor l in sys.stdin: print('got', l.strip(), flush=True)"], BACKEND))
         time.sleep(3)
         listed = [p for p in herdr_client.list_panes() if p["pane_id"] == pane]
-        waited = herdr_client.HerdrCliBackend().wait_agent(pane, ["idle", "done"], 5)
+        waited = herdr_client.wait_status(pane, "idle", 5)
         status = listed[0]["status"] if listed else "missing"
         self.record(9, "What Herdr reports for a plain Python process", True,
                     f"pane list status: {status}; agent wait idle returned: {waited}. "
@@ -162,13 +168,13 @@ class Spike:
 
     def close(self) -> None:
         if self.workspace_id:
-            herdr_client.HerdrCliBackend().close_workspace(self.workspace_id)
+            herdr_client.close_workspace(self.workspace_id)
             remaining = [p for p in herdr_client.list_panes() if p.get("workspace_id") == self.workspace_id]
             self.record(6, "`herdr workspace close <id>` closes the spike workspace", not remaining,
                         f"herdr workspace close {self.workspace_id}; panes left: {len(remaining)}")
 
     def write_results(self) -> None:
-        lines = ["# Phase 0 spike results", "", f"Run {common.now_iso()} on {sys.platform}, Herdr backend.", ""]
+        lines = ["# Phase 0 spike results", "", f"Run {common.now_iso()} on {sys.platform}, Herdr backend `{BACKEND}`.", ""]
         for number in sorted(self.results):
             status, title, evidence = self.results[number]
             lines += [f"## Check {number}: {status} - {title}", "", "```", evidence, "```", ""]

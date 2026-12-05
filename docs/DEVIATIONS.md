@@ -15,15 +15,20 @@ Every place this build differs from `docs/PLAN.md` or a phase plan, and why.
 - Python is 3.10.11, not 3.11+. Nothing here needs 3.11.
 - `.claude/settings.json` keeps the plan's allowlist and adds the Windows interpreter paths.
 
-## D-2. Herdr not installed yet: there is a local pane backend (Phases 0, 2, 4)
+## D-2. Herdr: the desktop app (`hc`), plus a local stand-in for tests (Phases 0, 2, 4)
 
-**Plan:** the Phase 0 spike proves Herdr with real agents, and the Phase 2 integration test runs the fake team in Herdr.
-**Build:** installing Herdr (`irm https://herdr.dev/install.ps1 | iex`, or downloading the release zip) was blocked by the agent's permission policy, so Claude could not install it. `scripts/herdr_client.py` has two backends:
-- `herdr`: the real Herdr CLI, written against the v0.9.5 CLI reference. `pane run`, `pane read`, `pane split --direction`, `workspace create --label --cwd`, `agent wait --until idle --timeout`, `workspace close`.
-- `local`: a pure-Python pane host (`scripts/local_pane.py`). Each pane is a detached process that feeds typed lines to its program's stdin and records its output. It exists so that tests and the fake team run on any machine, with no Herdr.
+**Plan:** the Phase 0 spike proves Herdr with real agents, and the Phase 2 integration test runs the fake team in Herdr. The plan was written against the older `herdr` terminal CLI (v0.9.5).
+**Build:** you installed the current Herdr desktop app. It has no `herdr` command. It ships `hc` (herdr-core 0.1.23, which runs and keeps the terminals) and `herdr-app` (which arranges the window), both under `%LOCALAPPDATA%\Programs\`, not on PATH. `scripts/herdr_client.py` has three backends, chosen by `HERDR_BACKEND` or, by default, the first one installed:
+- `hc` (used on this machine):
+  - `herdr-app do space.new` / `pane.split` builds one visible space named `offer-ready` in the layout from PLAN.md. Each pane starts a PowerShell that sets the pane's environment (herdr-app has no per-terminal env), and `launch.py` types the program into it.
+  - `hc send` / `read` / `get` / `ls` / `kill` handle typing, reading, status and cleanup. Pane IDs are hc terminal IDs (`t7`).
+  - Claude Code reports its status to hc (`{"app": "claude-code", "state": "idle"}`). Whether Codex does is checked by the spike (see TUNING.md).
+  - `hc send` refuses to type into an agent that is `blocked` on a permission or question, so a stuck agent shows up as a dispatch error, not a lost line.
+  - Verified: `pytest -m herdr` runs the full fake team hands-off in real Herdr panes (about 20 s) and leaves no terminals behind.
+- `herdr`: the older CLI, written against the v0.9.5 reference. It was never run here. Kept for Linux/macOS users of that version.
+- `local`: a pure-Python pane host (`scripts/local_pane.py`). Each pane is a detached process that feeds typed lines to its program's stdin and records its output. Tests and the web smoke test use it, so they run anywhere and never touch your Herdr window.
 
-`HERDR_BACKEND=herdr|local` chooses. Empty means `herdr` if it's on PATH, otherwise `local`. Tests always use `local`; the `@pytest.mark.herdr` test uses the real CLI and is skipped while Herdr is missing.
-**To do once Herdr is installed:** run `setup.ps1`, then `.venv/Scripts/python spike/spike_herdr.py` (Phase 0 checks), then `pytest -m herdr`. Fix any CLI-shape differences in `herdr_client.py` only.
+`pytest` leaves the Herdr test out by default (`-m "not herdr"` in pytest.ini), because it opens a space in your window. Run it with `pytest -m herdr`.
 
 ## D-3. Repo layout and docs
 

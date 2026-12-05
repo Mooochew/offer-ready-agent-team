@@ -1,16 +1,18 @@
 """End to end: launch the fake team in a sandbox, submit, and let it run hands-off.
 
-The `local` variant runs everywhere. The `herdr` variant (pytest -m herdr) uses real Herdr and
-is skipped while Herdr isn't installed (docs/DEVIATIONS.md D-2).
+The `local` variant runs everywhere. The `herdr` variant (pytest -m herdr) uses the real Herdr
+that is installed (the desktop app's `hc` backend, else the older `herdr` CLI) and is skipped
+when there is none. It opens an "offer-ready" space in the Herdr window while it runs.
 """
 
 from __future__ import annotations
 
 import json
-import shutil
 import time
 
 import pytest
+
+import herdr_client
 
 EXPECTED_TASKS = ["T01", "T02", "T03", "T04", "T05", "T02r2", "T03r2", "T04r2", "T05r2"]
 
@@ -32,8 +34,10 @@ def wait_until(predicate, timeout: float, poll: float = 1.0) -> bool:
 @pytest.fixture
 def launched(sandbox, request):
     backend = request.param
-    if backend == "herdr" and not shutil.which("herdr"):
-        pytest.skip("Herdr is not installed")
+    if backend == "herdr":
+        if not herdr_client.herdr_available():
+            pytest.skip("Herdr is not installed")
+        backend = "hc" if herdr_client.hc_bin() and herdr_client.herdr_app_bin() else "herdr"
     sandbox.env["HERDR_BACKEND"] = backend
     sandbox.env["FAKE_AGENT_DELAY"] = "0.3"
     sandbox.run("scripts/launch.py", "--fake", check=True)

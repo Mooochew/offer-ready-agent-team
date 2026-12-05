@@ -460,3 +460,30 @@ def test_no_new_tasks_for_cancelled_job(job, sandbox):
     sandbox.run("scripts/cancel_job.py", check=True)
     with pytest.raises(task_lib.TaskError, match="cancelled"):
         task_lib.create_task(job, "T01")
+
+
+# ---------------------------------------------------------------- hc backend (Herdr desktop app), no Herdr needed
+
+def test_hc_shell_sets_env_and_folder_before_the_first_prompt(tmp_path):
+    argv = herdr_client.HcBackend.shell_argv(tmp_path / "it's here", {"REPO_ROOT": "C:/x/o'brien", "PATH": "a;b"})
+    assert argv[:5] == ["powershell.exe", "-NoLogo", "-NoProfile", "-NoExit", "-Command"]
+    script = argv[5]
+    assert "$env:REPO_ROOT = 'C:/x/o''brien'" in script and "$env:PATH = 'a;b'" in script
+    assert script.endswith("Set-Location -LiteralPath '" + str(tmp_path / "it''s here") + "'")
+
+
+def test_hc_status_parsing():
+    status_of = herdr_client.HcBackend._status_of
+    assert status_of({"status": {"app": "claude-code", "state": "idle"}}) == "idle"
+    assert status_of({"status": "Working"}) == "working"
+    assert status_of({"status": None}) == "unknown"
+    assert status_of({}) == "unknown"
+
+
+def test_backend_choice_honors_env(monkeypatch):
+    for name in ("hc", "herdr", "local"):
+        monkeypatch.setenv("HERDR_BACKEND", name)
+        assert herdr_client.backend_name() == name
+        assert type(herdr_client.backend_for(name)).__name__ == {"hc": "HcBackend", "herdr": "HerdrCliBackend", "local": "LocalBackend"}[name]
+    monkeypatch.setenv("HC_BIN", "C:/definitely/missing/hc.exe")
+    assert herdr_client.hc_bin() is None

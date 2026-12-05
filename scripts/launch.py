@@ -146,6 +146,8 @@ def launch(real_roles: set[str]) -> int:
     print(f"launched workspace {workspace_id} ({backend} backend): {summary}")
     if backend == "herdr":
         print("attach with: herdr")
+    elif backend == "hc":
+        print(f"open the Herdr app and pick the '{WORKSPACE_LABEL}' space")
     return 0
 
 

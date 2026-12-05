@@ -15,9 +15,13 @@ One entry per change to a role file, the protocol, a template or the allowlist, 
 
 ## Dry runs
 
-None with real agents yet. They need Herdr, Claude Code and Codex installed (docs/DEVIATIONS.md D-2). The mechanism is proven with a fake agent: `tests/test_team.py::test_dry_run_with_fake_agent`.
+None with real agents yet. Herdr (desktop app), Claude Code and Codex are now installed and signed in. The fake team runs in real Herdr panes (`pytest -m herdr`). The mechanism is proven with a fake agent: `tests/test_team.py::test_dry_run_with_fake_agent`.
 
-Order, once the tools are installed (each is `[stateful]`, one real agent):
+Before the first real run:
+1. Trust the repo folder in Codex once: run `codex` in the repo folder and pick "Trust and continue". Claude Code's trust is already accepted.
+2. Run the Phase 0 spike once: `.venv/Scripts/python spike/spike_herdr.py`. Its checks 3 and 4 show whether Codex reports idle/working to Herdr. If it doesn't, nudges to Codex panes time out waiting for idle, and herdr_client needs a fallback for Codex (to be decided from the spike's evidence).
+
+Order (each is `[stateful]`, one real agent):
 
 ```
 .venv/Scripts/python scripts/launch.py --real analyst
